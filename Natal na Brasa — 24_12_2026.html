@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Natal na Brasa — 24/12/2026</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --blue-bg: #e3efff;
+      --blue-border: #bfdbfe;
+      --blue-primary: #1d4ed8;
+      --blue-text: #1e40af;
+      --pink-bg: #fde7f3;
+      --pink-border: #fbcfe8;
+      --pink-primary: #be185d;
+      --pink-text: #9d174d;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    html.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --blue-bg: rgba(59, 130, 246, 0.16);
+      --blue-border: rgba(147, 197, 253, 0.3);
+      --blue-primary: #60a5fa;
+      --blue-text: #93c5fd;
+      --pink-bg: rgba(236, 72, 153, 0.16);
+      --pink-border: rgba(249, 168, 212, 0.3);
+      --pink-primary: #f472b6;
+      --pink-text: #f9a8d4;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    /* Header & Top Progress */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .header-progress-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--blue-bg);
+      color: var(--blue-primary);
+    }
+
+    /* Desktop Top Nav */
+    .desktop-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .desktop-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .desktop-nav-btn {
+      min-height: 46px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .desktop-nav-btn.active {
+      color: var(--blue-primary);
+      border-bottom-color: var(--blue-primary);
+    }
+
+    /* Active Timers Sticky Bar */
+    .active-timers-bar {
+      display: none;
+      background: var(--blue-bg);
+      border-top: 1px solid var(--blue-border);
+    }
+
+    .active-timers-bar.visible {
+      display: block;
+    }
+
+    .active-timers-bar.alarming {
+      background: var(--pink-bg);
+      border-top-color: var(--pink-border);
+    }
+
+    .active-timers-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bar-timer-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      text-align: left;
+    }
+
+    .bar-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--blue-primary);
+      flex-shrink: 0;
+    }
+
+    .active-timers-bar.alarming .bar-dot {
+      background: var(--pink-primary);
+      animation: pulse 1s infinite;
+    }
+
+    .bar-timer-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--blue-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .active-timers-bar.alarming .bar-timer-title {
+      color: var(--pink-text);
+    }
+
+    .bar-timer-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .bar-timer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .bar-time {
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    /* Main Content */
+    .main-content {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 104px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .group-heading {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 20px 0 10px 4px;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--blue-primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue-primary);
+      white-space: nowrap;
+    }
+
+    /* Filter Pills */
+    .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .filter-pill {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--blue-primary);
+      border-color: var(--blue-primary);
+      color: #ffffff;
+    }
+
+    html.dark .filter-pill.active {
+      color: #0f172a;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s, background-color 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--blue-primary);
+      color: #ffffff;
+    }
+
+    html.dark .btn-primary {
+      color: #0f172a;
+    }
+
+    .btn-blue-soft {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+
+    .btn-pink-soft {
+      background: var(--pink-bg);
+      color: var(--pink-text);
+      border: 1px solid var(--pink-border);
+    }
+
+    .btn-outline {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-blue {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+
+    .badge-pink {
+      background: var(--pink-bg);
+      color: var(--pink-text);
+      border: 1px solid var(--pink-border);
+    }
+
+    .badge-neutral {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Step Cards (Roteiro) */
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .step-card.done {
+      opacity: 0.68;
+      border-color: var(--blue-border);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      margin-top: 2px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .check-btn.checked {
+      background: var(--blue-primary);
+      border-color: var(--blue-primary);
+      color: #ffffff;
+    }
+
+    html.dark .check-btn.checked {
+      color: #0f172a;
+    }
+
+    .step-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .step-time {
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--blue-primary);
+    }
+
+    .step-title {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .step-card.done .step-title {
+      text-decoration: line-through;
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .step-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-left: 40px;
+    }
+
+    /* Recipes */
+    .recipe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .recipe-summary {
+      width: 100%;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .recipe-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .recipe-card.open .recipe-body {
+      display: block;
+    }
+
+    .recipe-card.open .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .chevron-icon {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    .ing-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 16px;
+    }
+
+    .ing-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.88rem;
+    }
+
+    .ing-item:last-child {
+      border-bottom: none;
+    }
+
+    .ing-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .steps-ol {
+      padding-left: 20px;
+      margin: 8px 0 16px;
+      font-size: 0.88rem;
+    }
+
+    .steps-ol li {
+      margin-bottom: 8px;
+    }
+
+    .tip-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--pink-bg);
+      border: 1px solid var(--pink-border);
+      font-size: 0.84rem;
+      color: var(--text);
+      margin-top: 12px;
+    }
+
+    .tip-box strong {
+      color: var(--pink-text);
+    }
+
+    /* Timers */
+    .timer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .timer-card.alarming {
+      border-color: var(--pink-primary);
+      background: var(--pink-bg);
+    }
+
+    .timer-display {
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin: 8px 0 12px;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .preset-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--blue-primary);
+      background: var(--blue-bg);
+    }
+
+    /* Inputs & Forms */
+    .input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.9rem;
+    }
+
+    .input:focus {
+      outline: 2px solid var(--blue-primary);
+      outline-offset: 1px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* Videos & Tables */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-thumb-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    .video-thumb-wrap img,
+    .video-thumb-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+
+    .video-play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .play-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background: rgba(29, 78, 216, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .video-info {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Shopping List */
+    .shop-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shop-row:last-child {
+      border-bottom: none;
+    }
+
+    .shop-row.done .shop-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .shop-text {
+      flex: 1;
+      font-size: 0.9rem;
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .mobile-nav-btn {
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 2px;
+    }
+
+    .mobile-nav-btn.active {
+      color: var(--blue-primary);
+    }
+
+    .mobile-nav-btn.active .nav-pill {
+      background: var(--blue-bg);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    html.dark .toast {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: block;
+      }
+      .mobile-nav {
+        display: none;
+      }
+      .main-content {
+        padding-bottom: 48px;
+      }
+      .presets-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .videos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .toast {
+        bottom: 24px;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Natal na Brasa — 24/12/2026</h1>
+          <p class="brand-sub">14 pessoas &middot; Cupim, Chester e Tender na Churrasqueira</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span class="header-progress-pill" id="header-progress-pill">0%</span>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Alternar tema claro e escuro">
+          <svg id="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Navegação desktop">
+      <div class="desktop-nav-inner" id="desktop-nav"></div>
+    </nav>
+
+    <!-- Active Timers Sticky Bar -->
+    <div id="active-timers-bar" class="active-timers-bar">
+      <div class="active-timers-bar-inner">
+        <button type="button" class="bar-timer-info" id="bar-go-timers">
+          <span class="bar-dot"></span>
+          <div style="min-width:0;">
+            <div class="bar-timer-title" id="bar-timer-title">Timer ativo</div>
+            <div class="bar-timer-sub" id="bar-timer-sub">Toque para abrir o painel</div>
+          </div>
+        </button>
+        <div class="bar-timer-right">
+          <span class="bar-time" id="bar-timer-time">00:00</span>
+          <button type="button" class="btn btn-sm btn-outline" id="bar-action-btn">Ver</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ABA 1: ROTEIRO -->
+    <section id="tab-roteiro" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Roteiro Anti-Cansaço</h2>
+            <p class="section-sub">De 22/12/2026 a 24/12/2026 &middot; Cupim Natalino sem marinada prévia.</p>
+          </div>
+          <span class="progress-label" id="roteiro-progress-text">0 de 0</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-fill" id="roteiro-progress-bar" style="width:0%"></div>
+        </div>
+        <div class="filters-row" id="roteiro-filters"></div>
+      </div>
+      <div id="roteiro-list"></div>
+    </section>
+
+    <!-- ABA 2: RECEITAS -->
+    <section id="tab-receitas" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">Receitas Completas (14 Pessoas)</h2>
+        <p class="section-sub">Cupim Natalino, Chester, Tender e acompanhamentos (sem sobremesas e sem pimentões).</p>
+        <div class="filters-row" id="receitas-filters"></div>
+      </div>
+      <div id="receitas-list"></div>
+    </section>
+
+    <!-- ABA 3: CRONÔMETRO -->
+    <section id="tab-cronometro" class="tab-panel">
+      <div class="card">
+        <div class="card-header" style="margin-bottom:0; align-items:center;">
+          <div>
+            <h2 class="section-title">Multi-Timers da Churrasqueira</h2>
+            <p class="section-sub">Acompanhe Cupim, Chester e Tender simultaneamente com alerta sonoro.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-blue-soft" id="btn-test-sound">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Testar Som
+            </button>
+            <button type="button" class="btn btn-sm btn-pink-soft" id="btn-stop-alarm" style="display:none;">
+              Parar Alarme
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="group-heading">Cronômetros Ativos</h3>
+      <div id="active-timers-list"></div>
+
+      <div class="card">
+        <h3 class="section-title" style="font-size:0.98rem; margin-bottom:10px;">Presets Rápidos (1 Toque)</h3>
+        <div class="presets-grid" id="presets-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title" style="font-size:0.98rem; margin-bottom:10px;">Criar Cronômetro Personalizado</h3>
+        <form id="custom-timer-form">
+          <div class="form-row-2">
+            <div>
+              <label class="form-label" for="ct-name">Nome do preparo</label>
+              <input class="input" id="ct-name" type="text" placeholder="Ex.: Reduzir caldo do Cupim" required>
+            </div>
+            <div>
+              <label class="form-label" for="ct-mins">Minutos</label>
+              <input class="input" id="ct-mins" type="number" min="1" max="600" value="15" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Iniciar Cronômetro</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ABA 4: REFERÊNCIAS E VÍDEOS -->
+    <section id="tab-referencias" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">Vídeos de Referência</h2>
+        <p class="section-sub">Toque na miniatura para carregar o player aqui ou abra direto no YouTube.</p>
+      </div>
+      <div class="videos-grid" id="videos-grid"></div>
+
+      <div class="card">
+        <h2 class="section-title">Guia Técnico: Temperaturas Internas</h2>
+        <p class="section-sub">Meça sempre na parte mais grossa da carne, sem encostar no osso.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Corte</th>
+                <th>Temperatura Alvo</th>
+                <th>Ponto e Observação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cupim Natalino</strong></td>
+                <td><span class="badge badge-pink">93 °C – 96 °C</span></td>
+                <td>Para desmanchar. Teste do garfo: deve ceder sem resistência.</td>
+              </tr>
+              <tr>
+                <td><strong>Chester (Peito)</strong></td>
+                <td><span class="badge badge-blue">74 °C</span></td>
+                <td>Suculento, sem ressecar.</td>
+              </tr>
+              <tr>
+                <td><strong>Chester (Coxa/Sobrecoxa)</strong></td>
+                <td><span class="badge badge-blue">82 °C</span></td>
+                <td>Macia e soltando do osso.</td>
+              </tr>
+              <tr>
+                <td><strong>Tender com Osso</strong></td>
+                <td><span class="badge badge-blue">60 °C – 65 °C</span></td>
+                <td>Já é pré-cozido; apenas aquecer até o osso sem ressecar.</td>
+              </tr>
+              <tr>
+                <td><strong>Fraldinha / Ancho (Almoço)</strong></td>
+                <td><span class="badge badge-pink">55 °C – 58 °C</span></td>
+                <td>Ao ponto suculento. Descanso de 5 min.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Tabela do Teste da Mão</h2>
+        <p class="section-sub">Posicione a palma da mão na altura da grelha e conte os segundos suportáveis:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Intensidade</th>
+                <th>Tempo na Mão</th>
+                <th>Uso no Cardápio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-pink">Brasa Forte</span></td>
+                <td><strong>2 – 3 segundos</strong></td>
+                <td>Selagem inicial do Cupim (5 min cada lado) e Almoço rápido (fraldinha/ancho, linguiça, pão de alho).</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-blue">Brasa Média</span></td>
+                <td><strong>5 – 6 segundos</strong></td>
+                <td>Dourar o Chester, laquear o Cupim (10–15 min) e caramelizar o Tender com glacê.</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-neutral">Brasa Branda</span></td>
+                <td><strong>8 – 10 segundos</strong></td>
+                <td>Andar alto (calor indireto) para cozimento lento do Cupim, Chester e Tender embrulhados.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 5: COMPRAS -->
+    <section id="tab-compras" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="section-title">Lista de Compras (14 Pessoas)</h2>
+            <p class="section-sub">Cupim, Chester, Tender e acompanhamentos &middot; Sem sobremesas e sem pimentões.</p>
+          </div>
+          <span class="progress-label" id="compras-progress-text">0 de 0</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-fill" id="compras-progress-bar" style="width:0%"></div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <input class="input" id="compras-search" type="search" placeholder="Buscar item na lista...">
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:12px;">
+          <div class="filters-row" id="compras-filters" style="margin-top:0;"></div>
+          <button type="button" class="btn btn-sm btn-outline" id="btn-reset-compras">Desmarcar tudo</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <form id="add-compra-form" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input class="input" id="new-compra-input" type="text" placeholder="Adicionar item extra (ex.: gelo, guardanapos)..." style="flex:1; min-width:200px;" required>
+          <button type="submit" class="btn btn-primary">Adicionar</button>
+        </form>
+      </div>
+
+      <div id="compras-list"></div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação inferior"></nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'natal_brasa_cupim_v5';
+
+      // =======================================================================
+      // ICONS (Minimalist SVGs — ZERO EMOJIS)
+      // =======================================================================
+      const ICONS = {
+        roteiro: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        receitas: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+        cronometro: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M12 2v3"/></svg>',
+        referencias: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+        compras: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>',
+        check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+        chevron: '<svg class="chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+        clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+        book: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+        play: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+        external: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>',
+        trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>'
+      };
+
+      const TABS = [
+        { id: 'roteiro', label: 'Roteiro' },
+        { id: 'receitas', label: 'Receitas' },
+        { id: 'cronometro', label: 'Cronômetro' },
+        { id: 'referencias', label: 'Referências' },
+        { id: 'compras', label: 'Compras' }
+      ];
+
+      // =======================================================================
+      // DATA: ROTEIRO (22/12/2026 a 24/12/2026)
+      // =======================================================================
+      const ROTEIRO_GROUPS = [
+        {
+          day: '22/12/2026',
+          heading: '22/12/2026 — Pré-preparo',
+          steps: [
+            {
+              id: 's1', time: '18h00', location: 'Geladeira', tone: 'blue',
+              title: 'Descongelamento do Chester e conferência de insumos',
+              desc: 'Passar o Chester (~3,5 kg) para a geladeira em assadeira funda (36h–48h) e conferir insumos: carvão 10–12 kg, papel-alumínio grosso 45 cm, celofane culinário, vinho tinto seco e temperos.',
+              recipeId: 'r2'
+            }
+          ]
+        },
+        {
+          day: '23/12/2026',
+          heading: '23/12/2026 — Véspera (Adiantar para descansar no dia 24)',
+          steps: [
+            {
+              id: 's2', time: '15h00', location: 'Cozinha', tone: 'pink',
+              title: 'Cozinhar e desfiar o peito de frango (1 kg) para o Salpicão',
+              desc: 'Cozinhar com temperos, desfiar ainda morno, esfriar e guardar fechado na geladeira.',
+              recipeId: 'r7',
+              timers: [{ label: 'Frango do Salpicão', minutes: 25 }]
+            },
+            {
+              id: 's3', time: '16h00', location: 'Cozinha', tone: 'pink',
+              title: 'Pré-cozinhar miúdos do Chester (moela e coração)',
+              desc: 'Cozinhar moela e coração por 25–30 min na pressão com sal e louro, picar miudinho e gelar. Guardar o fígado cru limpo separado para refogar rápido em 24/12/2026.',
+              recipeId: 'r5',
+              timers: [{ label: 'Miúdos na Pressão', minutes: 30 }]
+            },
+            {
+              id: 's4', time: '17h00', location: 'Forno', tone: 'pink',
+              title: 'Fazer Caponata de Berinjela no forno (sem pimentão)',
+              desc: 'Assar berinjelas com 3 tomates maduros firmes sem sementes, cebola, alho, azeitonas, azeite e vinagre. Esfriar e refrigerar.',
+              recipeId: 'r9',
+              timers: [{ label: 'Caponata no Forno', minutes: 45 }]
+            },
+            {
+              id: 's5', time: '18h30', location: 'Cozinha', tone: 'blue',
+              title: 'Pasta de Gorgonzola, Glacê do Tender e Kit do Cupim',
+              desc: 'Preparar Pasta de Gorgonzola e Glacê do Tender (mel, mostarda Dijon e suco de laranja). Separar o kit do Cupim (alecrim, tomilho, louro, alho inteiro, vinho tinto seco) e debulhar a romã (ou caramelizar cebolas pérola).',
+              recipeId: 'r1'
+            }
+          ]
+        },
+        {
+          day: '24/12/2026',
+          heading: '24/12/2026 — Manhã Tranquila',
+          steps: [
+            {
+              id: 's6', time: '09h30', location: 'Cozinha', tone: 'blue',
+              title: 'Salpicão, Batatas Bolinha pré-cozidas e Vinagrete',
+              desc: 'Montar o Salpicão (sem batata palha) e gelar; pré-cozinhar 2 kg de batatas bolinha al dente e temperar com azeite, manteiga e alecrim; preparar vinagrete (sem pimentão) e higienizar folhas verdes do almoço.',
+              recipeId: 'r7',
+              timers: [{ label: 'Pré-cozimento Batatas', minutes: 20 }]
+            },
+            {
+              id: 's7', time: '10h45', location: 'Cozinha', tone: 'blue',
+              title: 'Manteiga de ervas no Chester e pausa de descanso',
+              desc: 'Passar manteiga de ervas sob e sobre a pele do Chester e mantê-lo pronto na geladeira. Organizar a bancada da churrasqueira e fazer uma pausa de descanso antes do fogo.',
+              recipeId: 'r2'
+            }
+          ]
+        },
+        {
+          day: '24/12/2026',
+          heading: '24/12/2026 — Almoço (Brasa Rápida)',
+          steps: [
+            {
+              id: 's8', time: '11h30', location: 'Churrasqueira', tone: 'pink',
+              title: 'Acender a churrasqueira e fazer arroz do almoço',
+              desc: 'Formar brasa forte sem labaredas e cozinhar 300 g de arroz branco para o almoço.',
+              timers: [{ label: 'Formação da Brasa', minutes: 40 }]
+            },
+            {
+              id: 's9', time: '12h30 – 14h30', location: 'Churrasqueira', tone: 'pink',
+              title: 'Servir Almoço na Brasa Rápida (8 a 10 pessoas)',
+              desc: 'Fraldinha ou ancho (1,8 a 2 kg), linguiça fina (1 kg), pão de alho, queijo coalho, vinagrete sem pimentão, salada verde e arroz branco.',
+              recipeId: 'r4'
+            }
+          ]
+        },
+        {
+          day: '24/12/2026',
+          heading: '24/12/2026 — Tarde (Belisquetes e Assamento Lento)',
+          steps: [
+            {
+              id: 's10', time: '15h00', location: 'Churrasqueira', tone: 'blue',
+              title: 'Reabastecer carvão e montar Mesa de Belisquetes Frios',
+              desc: 'Criar zona de brasa forte para selar o cupim e depois brasa mansa indireta. Servir queijos, frios, caponata sem pimentão, pasta de gorgonzola, azeitonas, pães/torradas, uvas, damascos e castanhas.',
+              recipeId: 'r9'
+            },
+            {
+              id: 's11', time: '15h15', location: 'Churrasqueira', tone: 'pink',
+              title: 'Selagem do Cupim Natalino (brasa forte)',
+              desc: 'Temperar o cupim (1,5 a 1,8 kg) com sal de parrilla, pimenta-do-reino e alho amassado. Selar em brasa forte por 5 min de cada lado para dourar e selar os sucos.',
+              recipeId: 'r1',
+              timers: [{ label: 'Selar Cupim (lado)', minutes: 5 }]
+            },
+            {
+              id: 's12', time: '15h30', location: 'Churrasqueira', tone: 'pink',
+              title: 'Cozimento Lento do Cupim no Alumínio (2h30 a 3h30)',
+              desc: 'Embrulhar em 4–5 voltas de alumínio grosso com alecrim, tomilho, 2 folhas de louro, alho inteiro e 1 xícara de vinho tinto seco (ou laranja + Dijon). Subir ao andar alto e virar a cada 40 min.',
+              recipeId: 'r1',
+              timers: [
+                { label: 'Cupim no Alumínio', minutes: 180 },
+                { label: 'Virar o Cupim', minutes: 40 }
+              ]
+            },
+            {
+              id: 's13', time: '16h00', location: 'Churrasqueira', tone: 'pink',
+              title: 'Entrar com o Chester no andar alto (~2h30 fechado)',
+              desc: 'Embalar em celofane/alumínio e levar ao andar alto (~1h45 se espalmado).',
+              recipeId: 'r2',
+              timers: [{ label: 'Chester no Celofane', minutes: 150 }]
+            },
+            {
+              id: 's14', time: '17h30', location: 'Churrasqueira', tone: 'pink',
+              title: 'Entrar com o Tender com Osso no andar alto (~1h30 fechado)',
+              desc: 'Embrulhar em alumínio com 1/2 xícara de suco de laranja para aquecer até o osso sem ressecar.',
+              recipeId: 'r3',
+              timers: [{ label: 'Tender no Alumínio', minutes: 90 }]
+            }
+          ]
+        },
+        {
+          day: '24/12/2026',
+          heading: '24/12/2026 — Noite (Finalização e Ceia)',
+          steps: [
+            {
+              id: 's15', time: '18h15', location: 'Cozinha', tone: 'blue',
+              title: 'Arroz Festivo e Farofa em 2 Versões com Miúdos',
+              desc: 'Cozinhar 700 g de arroz com uvas-passas claras hidratadas e amêndoas tostadas (reservar parte para o cupim). Fazer a base única da farofa (bacon, manteiga, cebola, castanhas e miúdos do Chester), dividir em 2 travessas e incorporar banana-da-terra dourada em uma delas.',
+              recipeId: 'r5'
+            },
+            {
+              id: 's16', time: '18h45', location: 'Churrasqueira', tone: 'pink',
+              title: 'Desembrulhar Chester e fazer teste do garfo no Cupim',
+              desc: 'Abrir o Chester para dourar pincelando manteiga. Testar o Cupim com um garfo: deve ceder sem resistência (93 °C a 96 °C).',
+              recipeId: 'r2'
+            },
+            {
+              id: 's17', time: '19h15', location: 'Churrasqueira', tone: 'pink',
+              title: 'Finalização do Cupim (Reservar Caldo + Laquear 10–15 min)',
+              desc: 'Abrir o alumínio RESERVANDO TODO O CALDO (coar e reduzir no fogão 5–8 min; opcional misturar um pouco com Dijon à parte). Voltar o cupim à grelha por 10–15 min pincelando manteiga + mel/melado + mostarda escura.',
+              recipeId: 'r1',
+              timers: [{ label: 'Laquear Cupim', minutes: 15 }]
+            },
+            {
+              id: 's18', time: '19h30', location: 'Churrasqueira', tone: 'pink',
+              title: 'Descanso (Chester + Cupim) e Caramelizar Tender + Batatas',
+              desc: 'Retirar Chester e Cupim cobertos frouxamente com alumínio. Desembrulhar o Tender, riscar em losangos, espetar cravos, pincelar glacê e caramelizar por 30–40 min. Colocar pacotes de batatas bolinha na grelha.',
+              recipeId: 'r3',
+              timers: [{ label: 'Caramelizar Tender', minutes: 35 }]
+            },
+            {
+              id: 's19', time: '20h15', location: 'Cozinha', tone: 'blue',
+              title: 'Descanso do Tender (15 min) e Montagem da Ceia',
+              desc: 'Fatiar/lascar o Cupim na travessa, regar com o caldo reduzido, decorar com amêndoas laminadas tostadas, alecrim fresco e sementes de romã (ou cebolas pérola). Trinchar Chester, fatiar Tender e colocar batata palha à parte do salpicão.',
+              timers: [{ label: 'Descanso das Carnes', minutes: 15 }]
+            },
+            {
+              id: 's20', time: '20h45 / 21h00', location: 'Mesa', tone: 'blue',
+              title: 'Servir a Ceia de Natal',
+              desc: 'Mesa completa, carnes suculentas e tudo pronto sem correria.'
+            }
+          ]
+        }
+      ];
+
+      // =======================================================================
+      // DATA: RECEITAS (9 receitas completas — SEM sobremesas, SEM pimentões, SEM copa-lombo)
+      // =======================================================================
+      const RECIPES = [
+        {
+          id: 'r1',
+          cat: 'carnes',
+          catLabel: 'Carnes na Brasa',
+          title: '1. Cupim Natalino na Brasa com Vinho Tinto e Crosta Laqueada',
+          temp: '93 °C – 96 °C (desmanchando)',
+          timers: [
+            { label: 'Selar Cupim (lado)', minutes: 5 },
+            { label: 'Cupim no Alumínio', minutes: 180 },
+            { label: 'Laquear Cupim', minutes: 15 }
+          ],
+          ingredients: [
+            '1 peça de cupim de 1,5 kg a 1,8 kg',
+            'Selagem: sal de parrilla, pimenta-do-reino moída e 4 dentes de alho amassados',
+            'Pacote de cozimento: 1 xícara (240 ml) de vinho tinto seco (ou suco de laranja natural + 2 colheres de sopa de mostarda Dijon)',
+            'Pacote de cozimento: ramos generosos de alecrim, tomilho fresco, 2 folhas de louro e 6 dentes de alho inteiros',
+            '4 a 5 voltas de papel-alumínio grosso (45 cm) ou celofane culinário',
+            'Glaceado (Laqueado): 2 colheres (sopa) de manteiga derretida + 1 colher (sopa) de mel ou melado de cana + 1 colher (sopa) de mostarda escura',
+            'Opcional à mesa: 2 colheres (sopa) de mostarda Dijon misturadas com um pouco do caldo assado',
+            'Decoração comestível: amêndoas laminadas tostadas (ou nozes picadas), folhas frescas de alecrim e sementes de romã (ou cebolas pérola caramelizadas)'
+          ],
+          steps: [
+            'Selagem inicial (15h15): Tempere a peça com sal de parrilla, pimenta-do-reino e alho amassado. Leve à brasa forte por cerca de 5 minutos de cada lado apenas para dourar e selar os sucos.',
+            'Cozimento lento natalino (15h30): Coloque o cupim sobre 4 a 5 voltas de papel-alumínio grosso (formando uma cestinha) com alecrim, tomilho, 2 folhas de louro, dentes de alho inteiros e 1 xícara (240 ml) de vinho tinto seco. Feche muito bem para não vazar líquido.',
+            'Leve ao andar alto da churrasqueira (calor indireto/brando) por 2h30 a 3h30, virando a peça a cada 40 minutos, até espetar um garfo e sentir a carne cedendo sem resistência (93 °C a 96 °C).',
+            'Finalização (19h15): Abra o papel-alumínio com cuidado e RESERVE TODO O CALDO formado dentro! Coe e reduza esse caldo numa panelinha no fogão por 5 a 8 minutos.',
+            'Volte o cupim para a grelha em brasa média por 10 a 15 minutos, pincelando o glaceado (manteiga derretida + mel/melado + mostarda escura) até formar uma crosta escura, dourada e brilhante.',
+            'Descanso e apresentação: Deixe descansar coberto frouxamente por 15–30 min. Sirva inteiro ou em fatias grossas / lascas grandes, regado com o caldo reduzido e decorado com amêndoas tostadas, alecrim fresco e sementes de romã (ou cebolas pérola).'
+          ],
+          tip: 'Como o Tender já é adocicado, pegue leve no mel/melado do cupim para ele ficar mais salgado, aromático e marcante. Sirva um potinho de mostarda Dijon misturada com parte do caldo assado ao lado.'
+        },
+        {
+          id: 'r2',
+          cat: 'carnes',
+          catLabel: 'Carnes na Brasa',
+          title: '2. Chester na Brasa com Manteiga de Ervas (~3,5 kg)',
+          temp: 'Peito 74 °C / Coxa 82 °C',
+          timers: [{ label: 'Chester no Celofane', minutes: 150 }],
+          ingredients: [
+            '1 Chester (~3,5 kg) descongelado na geladeira por 36h–48h',
+            '150 g de manteiga com sal em ponto de pomada',
+            'Alecrim e tomilho frescos picados + 3 dentes de alho ralados',
+            'Raspas de 1 laranja + 1 laranja cortada em 4 (se assar inteiro)',
+            'Celofane culinário para churrasco ou papel-alumínio grosso'
+          ],
+          steps: [
+            'Retire o saquinho de miúdos da cavidade e reserve para a Farofa (pré-cozinhe moela e coração em 23/12/2026).',
+            'Em 24/12/2026 às 10h45, seque muito bem a pele com papel-toalha. Solte a pele do peito com cuidado e espalhe metade da manteiga de ervas por baixo da pele e o restante por fora. Mantenha na geladeira até a hora de assar.',
+            'Às 16h00, embale em celofane culinário ou alumínio e leve ao andar alto (brasa branda) por ~2h30 (ou ~1h45 se optar por abrir espalmado / spatchcock retirando a espinha dorsal).',
+            'Às 18h45, desembrulhe, desça para brasa média e doure por ~45 min pincelando manteiga derretida.',
+            'Retire às 19h30 e descanse coberto frouxamente com alumínio antes de trinchar.'
+          ],
+          tip: 'Abrir o Chester espalmado (spatchcock) reduz o tempo de brasa, doura a pele por igual e protege o peito de ressecar.'
+        },
+        {
+          id: 'r3',
+          cat: 'carnes',
+          catLabel: 'Carnes na Brasa',
+          title: '3. Tender com Osso Glaceado na Brasa (2,5 kg a 3 kg)',
+          temp: '60 °C – 65 °C no centro',
+          timers: [
+            { label: 'Tender no Alumínio', minutes: 90 },
+            { label: 'Caramelizar Tender', minutes: 35 }
+          ],
+          ingredients: [
+            '1 peça de tender com osso (2,5 kg a 3 kg)',
+            '1/2 xícara de suco de laranja (para o pacote de alumínio)',
+            'Glacê: 4 colheres (sopa) de mel + 3 colheres (sopa) de mostarda Dijon + suco de 1 laranja',
+            'Cravos-da-índia para espetar nos losangos'
+          ],
+          steps: [
+            'Em 23/12/2026, misture os ingredientes do glacê e guarde em pote fechado na geladeira.',
+            'Em 24/12/2026 às 17h30, embrulhe o tender em alumínio grosso com 1/2 xícara de suco de laranja e leve ao andar alto por ~1h30 para aquecer até o osso.',
+            'Às 19h30 (com a grelha livre), desembrulhe, faça cortes superficiais em losango, espete 1 cravo em cada cruzamento e pincele o glacê.',
+            'Caramelize em brasa média por 30 a 40 min, pincelando a cada 10 min até ficar brilhante.',
+            'Retire às 20h15 e descanse 15 min antes de fatiar.'
+          ],
+          tip: 'Como o tender já vem pré-cozido, não ultrapasse 65 °C internos para preservar a suculência.'
+        },
+        {
+          id: 'r4',
+          cat: 'carnes',
+          catLabel: 'Carnes na Brasa',
+          title: '4. Almoço na Brasa Rápida (Fraldinha/Ancho e Petiscos)',
+          temp: '55 °C – 58 °C (ao ponto)',
+          timers: [],
+          ingredients: [
+            '1,8 kg a 2 kg de fraldinha ou ancho',
+            '1 kg de linguiça fina (toscana ou cuiabana)',
+            '2 pacotes de pão de alho + 2 pacotes de queijo coalho',
+            'Sal grosso ou sal de parrilla',
+            'Vinagrete (sem pimentão): 4 tomates maduros firmes, 2 cebolas, cheiro-verde, azeite, vinagre e sal',
+            '2 maços de folhas verdes + 300 g de arroz branco cozido'
+          ],
+          steps: [
+            'Em brasa forte (2–3 s no teste da mão), asse primeiro linguiça fina, queijo coalho e pão de alho.',
+            'Sele a fraldinha ou ancho até 55–58 °C internos (ao ponto suculento).',
+            'Descanse a carne por 5 min antes de fatiar contra as fibras e sirva com vinagrete sem pimentão, salada verde e arroz branco.'
+          ],
+          tip: 'Manter o almoço leve e rápido preserva a energia para a ceia e não repete os sabores das carnes da noite.'
+        },
+        {
+          id: 'r5',
+          cat: 'acomp',
+          catLabel: 'Acompanhamentos',
+          title: '5. Farofa Natalina em 2 Versões com Miúdos do Chester',
+          temp: null,
+          timers: [{ label: 'Miúdos na Pressão', minutes: 30 }],
+          ingredients: [
+            '1 kg de farinha de mandioca (biju ou flocada)',
+            'Miúdos do Chester (moela, coração e fígado) limpos e bem picados',
+            '300 g de bacon em cubos pequenos',
+            '3 bananas-da-terra maduras, mas firmes, em cubos (para a Travessa 2)',
+            '200 g de manteiga com sal',
+            '2 cebolas picadas + 4 dentes de alho',
+            '200 g de mix de castanhas/nozes picadas + cheiro-verde, sal e pimenta'
+          ],
+          steps: [
+            'Em 23/12/2026: pré-cozinhe moela e coração por 25–30 min na pressão com sal e louro; pique miudinho e guarde na geladeira. Mantenha o fígado cru limpo separado.',
+            'Em 24/12/2026 às 18h15: doure a banana-da-terra em frigideira à parte com 2 colheres (sopa) de manteiga sem desmanchar e reserve.',
+            'Em panela grande, doure o bacon, junte moela e coração pré-cozidos para dourar bem e refogue o fígado picado rapidamente (2–3 min).',
+            'Acrescente o restante da manteiga, doure cebola e alho, junte castanhas/nozes e incorpore a farinha em fogo baixo por ~5 min para ficar crocante. Finalize com cheiro-verde.',
+            'Divida em 2 travessas: Travessa 1 (Tradicional com miúdos, bacon e castanhas — SEM banana) e Travessa 2 (misture delicadamente a banana-da-terra dourada).'
+          ],
+          tip: 'A crocância da farofa de castanhas e bacon faz um contraste impecável com o cupim desmanchando.'
+        },
+        {
+          id: 'r6',
+          cat: 'acomp',
+          catLabel: 'Acompanhamentos',
+          title: '6. Arroz Festivo com Uvas-Passas Claras e Amêndoas',
+          temp: null,
+          timers: [],
+          ingredients: [
+            '700 g de arroz branco cru (300 g do pacote vão para o almoço)',
+            '150 g de uvas-passas claras',
+            '120 g de amêndoas laminadas tostadas (reserve 80 g do pacote para decorar o Cupim)',
+            '3 colheres (sopa) de manteiga com sal, alho, cebola e sal'
+          ],
+          steps: [
+            'Toste as amêndoas laminadas em frigideira seca até dourarem levemente (separe parte para a decoração do Cupim).',
+            'Cozinhe o arroz branco normalmente.',
+            'Hidrate as uvas-passas claras em água morna por 10 min, escorra bem e passe rapidamente na manteiga.',
+            'Misture as uvas-passas claras e as amêndoas ao arroz quente na travessa.'
+          ],
+          tip: 'Hidratar as passas claras antes de passar na manteiga garante maciez e brilho.'
+        },
+        {
+          id: 'r7',
+          cat: 'acomp',
+          catLabel: 'Acompanhamentos',
+          title: '7. Salpicão Tradicional de Natal (Cremoso)',
+          temp: null,
+          timers: [{ label: 'Frango do Salpicão', minutes: 25 }],
+          ingredients: [
+            '1 kg de peito de frango cozido e desfiado (feito em 23/12/2026)',
+            '2 cenouras raladas + 2 maçãs verdes em cubinhos regadas com limão',
+            '1 lata de milho verde escorrida',
+            '1 vidro de maionese (500 g) + 1 caixa de creme de leite',
+            'Salsinha, cebolinha, azeite, sal e pimenta-do-reino',
+            '2 pacotes de batata palha (140 g cada) — servir à parte'
+          ],
+          steps: [
+            'Em 24/12/2026 às 09h30, misture frango desfiado, cenoura, maçã verde com limão, milho e cheiro-verde.',
+            'Incorpore maionese e creme de leite, ajuste sal e pimenta e leve à geladeira.',
+            'Sirva a batata palha em potinhos ao lado na hora da ceia.'
+          ],
+          tip: 'Sem pimentão e sem misturar a batata palha antes da hora: fica cremoso e sempre crocante.'
+        },
+        {
+          id: 'r8',
+          cat: 'acomp',
+          catLabel: 'Acompanhamentos',
+          title: '8. Batatas Bolinha na Brasa com Alecrim',
+          temp: null,
+          timers: [{ label: 'Pré-cozimento Batatas', minutes: 20 }],
+          ingredients: [
+            '2 kg de batata bolinha com casca',
+            '4 colheres (sopa) de azeite + 2 colheres (sopa) de manteiga',
+            '4 dentes de alho amassados + ramos de alecrim fresco + sal'
+          ],
+          steps: [
+            'Em 24/12/2026 às 09h30, pré-cozinhe as batatas com casca em água e sal até ficarem al dente (15–20 min).',
+            'Escorra bem, tempere com azeite, manteiga, alho, alecrim e sal, e embale em 2 pacotes fechados de papel-alumínio.',
+            'Às 19h30, leve à grelha junto com o Tender por 30–35 min.'
+          ],
+          tip: 'Dê um leve aperto em cada batata antes de fechar o alumínio para absorver melhor o azeite e o alecrim.'
+        },
+        {
+          id: 'r9',
+          cat: 'entradas',
+          catLabel: 'Entradas e Molhos',
+          title: '9. Caponata de Berinjela (sem pimentão) & Pasta de Gorgonzola',
+          temp: null,
+          timers: [{ label: 'Caponata no Forno', minutes: 45 }],
+          ingredients: [
+            'Caponata: 2 berinjelas grandes em cubos + 3 tomates maduros firmes sem sementes em cubos (substitui o pimentão)',
+            'Caponata: 2 cebolas fatiadas + 4 dentes de alho + 150 g de azeitonas sem caroço',
+            'Caponata: 1/2 xícara de azeite + 3 colheres (sopa) de vinagre + sal e pimenta',
+            'Pasta: 150 g de gorgonzola + 1 caixa de creme de leite + cheiro-verde'
+          ],
+          steps: [
+            'Em 23/12/2026: misture os ingredientes da caponata numa assadeira grande e asse a 200 °C por ~45 min, mexendo na metade. Esfrie e guarde em pote fechado.',
+            'Em 23/12/2026: amasse o gorgonzola com o creme de leite até ficar cremoso, junte cheiro-verde e gele.',
+            'Em 24/12/2026 às 15h00, sirva na mesa fria de belisquetes com pães italianos, torradas, queijos, frios, uvas, damascos e castanhas.'
+          ],
+          tip: 'Preparadas na véspera, tanto a caponata sem pimentão quanto a pasta de gorgonzola ganham muito mais sabor.'
+        }
+      ];
+
+      // =======================================================================
+      // DATA: PRESETS DE CRONÔMETRO
+      // =======================================================================
+      const TIMER_PRESETS = [
+        { label: 'Selar Cupim (lado)', minutes: 5 },
+        { label: 'Virar o Cupim', minutes: 40 },
+        { label: 'Cupim no Alumínio', minutes: 180 },
+        { label: 'Laquear Cupim', minutes: 15 },
+        { label: 'Chester no Celofane', minutes: 150 },
+        { label: 'Tender no Alumínio', minutes: 90 },
+        { label: 'Caramelizar Tender', minutes: 35 },
+        { label: 'Descanso das Carnes', minutes: 15 }
+      ];
+
+      // =======================================================================
+      // DATA: VÍDEOS DO YOUTUBE (CARREGAMENTO SOB DEMANDA)
+      // =======================================================================
+      const VIDEOS = [
+        { id: 'YZOpihaamHU', title: 'Cupim desmanchando no papel alumínio', channel: 'Doutor Churras', note: 'Técnica de papel-alumínio para cupim desmanchando na brasa.' },
+        { id: 'FuaDnrrsA6M', title: 'Cupim no celofane feito na churrasqueira', channel: 'Doutor Churras', note: 'Como embalar sem vazar líquido no cozimento lento.' },
+        { id: 'pnY-nK1zaOM', title: 'Cupim com Manteiga na Churrasqueira', channel: 'Receitas de Pai', note: 'Referência de suculência e finalização dourada.' },
+        { id: 'CfntledHkCQ', title: 'Chester na Churrasqueira com Glaze de Mel', channel: 'Netão Bom Beef', note: 'Controle de temperatura para peito suculento e pele dourada.' },
+        { id: 'f2nao1HPbZ8', title: 'Chester na churrasqueira (Natal)', channel: 'Doutor Churras', note: 'Resumo prático para acertar a ave na brasa.' },
+        { id: 'br1FM_r0Qes', title: 'Tender na Churrasqueira', channel: 'Doutor Churrasko', note: 'Aquecimento sem ressecar e caramelização do glacê.' },
+        { id: 't1k59uaQNbA', title: 'Farofa de banana da terra com bacon', channel: 'Receitas que amo', note: 'Ponto da banana-da-terra sem desmanchar para a Travessa 2.' },
+        { id: 'XIbvY_or6GE', title: 'Salpicão de Frango de Natal', channel: 'Isamara Amâncio', note: 'Textura cremosa equilibrada.' },
+        { id: 'fxKekcgRGMk', title: 'Caponata de Berinjela Fácil', channel: 'Isamara Amâncio', note: 'Nota: omitir os pimentões e usar 3 tomates maduros firmes sem sementes.' }
+      ];
+
+      // =======================================================================
+      // DATA: LISTA DE COMPRAS (14 PESSOAS — SEM SOBREMESAS, SEM PIMENTÕES, SEM COPA-LOMBO)
+      // =======================================================================
+      const COMPRAS_DEFAULT = [
+        {
+          sector: 'Açougue e Carnes',
+          items: [
+            '1 peça de cupim (1,5 kg a 1,8 kg)',
+            '1 Chester (~3,5 kg com miúdos)',
+            '1 peça de tender com osso (2,5 kg a 3 kg)',
+            '1,8 kg a 2 kg de fraldinha ou ancho (almoço)',
+            '1 kg de linguiça fina (almoço)',
+            '1 kg de peito de frango (salpicão)',
+            '300 g de bacon em cubos (farofa)'
+          ]
+        },
+        {
+          sector: 'Frios, Laticínios e Padaria',
+          items: [
+            '2 pacotes de pão de alho',
+            '2 pacotes de queijo coalho',
+            '700 g de queijos variados (tábua da tarde)',
+            '400 g de frios fatiados (salame, copa ou parma)',
+            '150 g de queijo gorgonzola (pasta)',
+            '2 pães italianos ou baguetes',
+            '2 pacotes de torradas ou grissinis',
+            '400 g de manteiga com sal',
+            '2 caixas de creme de leite'
+          ]
+        },
+        {
+          sector: 'Hortifrúti e Ervas (Sem Pimentões)',
+          items: [
+            '2 kg de batata bolinha',
+            '3 bananas-da-terra maduras, mas firmes',
+            '1 kg de uvas sem semente',
+            '1 romã (ou 300 g de cebolas pérola para decoração do cupim)',
+            '4 laranjas',
+            '2 maçãs verdes',
+            '2 cenouras',
+            '2 berinjelas',
+            '3 tomates maduros firmes (caponata sem sementes)',
+            '4 tomates + 4 cebolas + 2 cabeças de alho',
+            '2 maços de folhas verdes',
+            'Alecrim fresco (generoso para cupim, batatas e decoração)',
+            'Tomilho fresco, folhas de louro, salsinha e cebolinha'
+          ]
+        },
+        {
+          sector: 'Mercearia, Adega e Temperos',
+          items: [
+            '1 garrafa de vinho tinto seco (1 xícara para o cupim)',
+            '1 kg de arroz branco',
+            '200 g de amêndoas laminadas (arroz + decoração do cupim)',
+            '150 g de uvas-passas claras',
+            '1 kg de farinha de mandioca (biju ou flocada)',
+            '300 g de damascos secos',
+            '600 g de mix de castanhas/nozes',
+            '1 vidro de maionese (500 g)',
+            '1 lata de milho verde',
+            '2 pacotes de batata palha (140 g cada)',
+            '300 g de azeitonas sem caroço',
+            '1 pote de mel ou melado de cana (~250 g)',
+            '1 vidro de mostarda escura (glaceado do cupim)',
+            '1 vidro de mostarda Dijon (molho extra do cupim e glacê do tender)',
+            'Cravo-da-índia',
+            'Sal de parrilla, sal grosso, sal fino e pimenta-do-reino',
+            'Azeite de oliva e vinagre'
+          ]
+        },
+        {
+          sector: 'Insumos de Churrasco',
+          items: [
+            '10 kg a 12 kg de carvão',
+            '2 rolos largos (45 cm) de papel-alumínio grosso',
+            '1 rolo ou pacote de celofane culinário',
+            'Barbante culinário',
+            '1 pacote de lascas de lenha frutífera (opcional)'
+          ]
+        }
+      ];
+
+      // =======================================================================
+      // STATE MANAGEMENT (Safe localStorage in try/catch)
+      // =======================================================================
+      const DEFAULT_STATE = {
+        theme: 'light',
+        activeTab: 'roteiro',
+        roteiroFilter: 'all',
+        receitasFilter: 'all',
+        comprasFilter: 'all',
+        comprasSearch: '',
+        completedSteps: {},
+        checkedIngredients: {},
+        openRecipes: { r1: true },
+        checkedCompras: {},
+        customCompras: [],
+        timers: []
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return Object.assign({}, DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, DEFAULT_STATE, parsed);
+        } catch (e) {
+          return Object.assign({}, DEFAULT_STATE);
+        }
+      }
+
+      let state = loadState();
+      let toastTimeout = null;
+      let audioCtx = null;
+      let alarmInterval = null;
+      let resetComprasPending = false;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage errors gracefully
+        }
+      }
+
+      // =======================================================================
+      // TOAST, AUDIO & VIBRATION
+      // =======================================================================
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2600);
+      }
+
+      function playBeep() {
+        try {
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        } catch (e) {}
+
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          [880, 1174.66].forEach(function (freq, idx) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.18 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.18 + 0.16);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.18);
+            osc.stop(now + idx * 0.18 + 0.17);
+          });
+        } catch (e) {}
+      }
+
+      function startAlarmLoop() {
+        if (alarmInterval) return;
+        playBeep();
+        alarmInterval = setInterval(playBeep, 1800);
+      }
+
+      function stopAlarmLoop() {
+        if (alarmInterval) {
+          clearInterval(alarmInterval);
+          alarmInterval = null;
+        }
+        state.timers.forEach(function (t) {
+          if (t.alarming) t.alarming = false;
+        });
+        saveState();
+        renderTimers();
+        updateActiveTimerBar();
+      }
+
+      // =======================================================================
+      // THEME
+      // =======================================================================
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
+        document.getElementById('icon-sun').style.display = isDark ? 'block' : 'none';
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+      });
+
+      // =======================================================================
+      // NAVIGATION
+      // =======================================================================
+      function renderNav() {
+        const desktopNav = document.getElementById('desktop-nav');
+        const mobileNav = document.getElementById('mobile-nav');
+        desktopNav.innerHTML = '';
+        mobileNav.innerHTML = '';
+
+        TABS.forEach(function (tab) {
+          const isActive = state.activeTab === tab.id;
+
+          const dBtn = document.createElement('button');
+          dBtn.type = 'button';
+          dBtn.className = 'desktop-nav-btn' + (isActive ? ' active' : '');
+          dBtn.innerHTML = ICONS[tab.id] + '<span>' + tab.label + '</span>';
+          dBtn.addEventListener('click', function () { switchTab(tab.id); });
+          desktopNav.appendChild(dBtn);
+
+          const mBtn = document.createElement('button');
+          mBtn.type = 'button';
+          mBtn.className = 'mobile-nav-btn' + (isActive ? ' active' : '');
+          mBtn.innerHTML = '<span class="nav-pill">' + ICONS[tab.id] + '</span><span>' + tab.label + '</span>';
+          mBtn.addEventListener('click', function () { switchTab(tab.id); });
+          mobileNav.appendChild(mBtn);
+        });
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        saveState();
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+        });
+        renderNav();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // =======================================================================
+      // TAB 1: ROTEIRO
+      // =======================================================================
+      const ROTEIRO_FILTERS = [
+        { id: 'all', label: 'Todos' },
+        { id: '22/12/2026', label: '22/12/2026' },
+        { id: '23/12/2026', label: '23/12/2026' },
+        { id: '24/12/2026', label: '24/12/2026' }
+      ];
+
+      function renderRoteiro() {
+        const filtersEl = document.getElementById('roteiro-filters');
+        filtersEl.innerHTML = '';
+        ROTEIRO_FILTERS.forEach(function (f) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill' + (state.roteiroFilter === f.id ? ' active' : '');
+          btn.textContent = f.label;
+          btn.addEventListener('click', function () {
+            state.roteiroFilter = f.id;
+            saveState();
+            renderRoteiro();
+          });
+          filtersEl.appendChild(btn);
+        });
+
+        let total = 0;
+        let done = 0;
+        ROTEIRO_GROUPS.forEach(function (g) {
+          g.steps.forEach(function (s) {
+            total++;
+            if (state.completedSteps[s.id]) done++;
+          });
+        });
+
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById('roteiro-progress-text').textContent = done + ' de ' + total + ' (' + pct + '%)';
+        document.getElementById('roteiro-progress-bar').style.width = pct + '%';
+        document.getElementById('header-progress-pill').textContent = pct + '%';
+
+        const listEl = document.getElementById('roteiro-list');
+        listEl.innerHTML = '';
+
+        ROTEIRO_GROUPS.forEach(function (group) {
+          if (state.roteiroFilter !== 'all' && state.roteiroFilter !== group.day) return;
+
+          const h = document.createElement('h3');
+          h.className = 'group-heading';
+          h.textContent = group.heading;
+          listEl.appendChild(h);
+
+          group.steps.forEach(function (step) {
+            const isDone = !!state.completedSteps[step.id];
+            const card = document.createElement('div');
+            card.className = 'step-card' + (isDone ? ' done' : '');
+
+            const badgeClass = step.tone === 'pink' ? 'badge-pink' : 'badge-blue';
+            card.innerHTML =
+              '<div class="step-top">' +
+                '<button type="button" class="check-btn' + (isDone ? ' checked' : '') + '" aria-label="Marcar etapa como concluída">' + ICONS.check + '</button>' +
+                '<div class="step-body">' +
+                  '<div class="step-meta">' +
+                    '<span class="step-time">' + step.time + '</span>' +
+                    '<span class="badge ' + badgeClass + '">' + step.location + '</span>' +
+                  '</div>' +
+                  '<h4 class="step-title">' + step.title + '</h4>' +
+                  '<p class="step-desc">' + step.desc + '</p>' +
+                '</div>' +
+              '</div>';
+
+            card.querySelector('.check-btn').addEventListener('click', function () {
+              state.completedSteps[step.id] = !state.completedSteps[step.id];
+              saveState();
+              renderRoteiro();
+            });
+
+            if (step.recipeId || (step.timers && step.timers.length)) {
+              const actions = document.createElement('div');
+              actions.className = 'step-actions';
+
+              if (step.recipeId) {
+                const rBtn = document.createElement('button');
+                rBtn.type = 'button';
+                rBtn.className = 'btn btn-sm btn-blue-soft';
+                rBtn.innerHTML = ICONS.book + '<span>Ver Receita</span>';
+                rBtn.addEventListener('click', function () {
+                  openRecipeFromRoteiro(step.recipeId);
+                });
+                actions.appendChild(rBtn);
+              }
+
+              if (step.timers && step.timers.length) {
+                step.timers.forEach(function (tm) {
+                  const tBtn = document.createElement('button');
+                  tBtn.type = 'button';
+                  tBtn.className = 'btn btn-sm btn-pink-soft';
+                  const lbl = tm.minutes >= 60 ? (tm.minutes / 60) + 'h' : tm.minutes + ' min';
+                  tBtn.innerHTML = ICONS.clock + '<span>Timer: ' + lbl + '</span>';
+                  tBtn.addEventListener('click', function () {
+                    addTimer(tm.label, tm.minutes * 60);
+                    showToast('Timer iniciado: ' + tm.label);
+                  });
+                  actions.appendChild(tBtn);
+                });
+              }
+
+              card.appendChild(actions);
+            }
+
+            listEl.appendChild(card);
+          });
+        });
+      }
+
+      function openRecipeFromRoteiro(recipeId) {
+        state.receitasFilter = 'all';
+        state.openRecipes[recipeId] = true;
+        saveState();
+        switchTab('receitas');
+        renderReceitas();
+        setTimeout(function () {
+          const el = document.getElementById('recipe-' + recipeId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+      }
+
+      // =======================================================================
+      // TAB 2: RECEITAS
+      // =======================================================================
+      const RECEITAS_FILTERS = [
+        { id: 'all', label: 'Todas' },
+        { id: 'carnes', label: 'Carnes na Brasa' },
+        { id: 'acomp', label: 'Acompanhamentos' },
+        { id: 'entradas', label: 'Entradas e Molhos' }
+      ];
+
+      function renderReceitas() {
+        const filtersEl = document.getElementById('receitas-filters');
+        filtersEl.innerHTML = '';
+        RECEITAS_FILTERS.forEach(function (f) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill' + (state.receitasFilter === f.id ? ' active' : '');
+          btn.textContent = f.label;
+          btn.addEventListener('click', function () {
+            state.receitasFilter = f.id;
+            saveState();
+            renderReceitas();
+          });
+          filtersEl.appendChild(btn);
+        });
+
+        const listEl = document.getElementById('receitas-list');
+        listEl.innerHTML = '';
+
+        RECIPES.forEach(function (rec) {
+          if (state.receitasFilter !== 'all' && state.receitasFilter !== rec.cat) return;
+
+          const isOpen = !!state.openRecipes[rec.id];
+          const card = document.createElement('article');
+          card.id = 'recipe-' + rec.id;
+          card.className = 'recipe-card' + (isOpen ? ' open' : '');
+
+          const summary = document.createElement('button');
+          summary.type = 'button';
+          summary.className = 'recipe-summary';
+          summary.innerHTML =
+            '<div style="min-width:0;">' +
+              '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">' +
+                '<span class="badge badge-blue">' + rec.catLabel + '</span>' +
+                (rec.temp ? '<span class="badge badge-pink">Alvo: ' + rec.temp + '</span>' : '') +
+              '</div>' +
+              '<h3 style="margin:0; font-size:0.98rem; font-weight:700;">' + rec.title + '</h3>' +
+            '</div>' +
+            ICONS.chevron;
+
+          summary.addEventListener('click', function () {
+            state.openRecipes[rec.id] = !state.openRecipes[rec.id];
+            saveState();
+            renderReceitas();
+          });
+
+          const body = document.createElement('div');
+          body.className = 'recipe-body';
+
+          const ingHeading = document.createElement('h4');
+          ingHeading.style.cssText = 'margin:14px 0 4px; font-size:0.82rem; text-transform:uppercase; color:var(--text-muted);';
+          ingHeading.textContent = 'Ingredientes (toque para marcar)';
+          body.appendChild(ingHeading);
+
+          const ul = document.createElement('ul');
+          ul.className = 'ing-list';
+          rec.ingredients.forEach(function (ing, idx) {
+            const key = rec.id + '_' + idx;
+            const checked = !!state.checkedIngredients[key];
+            const li = document.createElement('li');
+            li.className = 'ing-item' + (checked ? ' checked' : '');
+            li.innerHTML =
+              '<button type="button" class="check-btn' + (checked ? ' checked' : '') + '" aria-label="Marcar ingrediente">' + ICONS.check + '</button>' +
+              '<span>' + ing + '</span>';
+            li.querySelector('.check-btn').addEventListener('click', function () {
+              state.checkedIngredients[key] = !state.checkedIngredients[key];
+              saveState();
+              renderReceitas();
+            });
+            ul.appendChild(li);
+          });
+          body.appendChild(ul);
+
+          const prepHeading = document.createElement('h4');
+          prepHeading.style.cssText = 'margin:14px 0 6px; font-size:0.82rem; text-transform:uppercase; color:var(--text-muted);';
+          prepHeading.textContent = 'Modo de Preparo';
+          body.appendChild(prepHeading);
+
+          const ol = document.createElement('ol');
+          ol.className = 'steps-ol';
+          rec.steps.forEach(function (st) {
+            const li = document.createElement('li');
+            li.textContent = st;
+            ol.appendChild(li);
+          });
+          body.appendChild(ol);
+
+          if (rec.timers && rec.timers.length) {
+            const tRow = document.createElement('div');
+            tRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;';
+            rec.timers.forEach(function (tm) {
+              const tBtn = document.createElement('button');
+              tBtn.type = 'button';
+              tBtn.className = 'btn btn-sm btn-pink-soft';
+              tBtn.innerHTML = ICONS.clock + '<span>' + tm.label + ' (' + tm.minutes + ' min)</span>';
+              tBtn.addEventListener('click', function () {
+                addTimer(tm.label, tm.minutes * 60);
+                showToast('Timer iniciado: ' + tm.label);
+              });
+              tRow.appendChild(tBtn);
+            });
+            body.appendChild(tRow);
+          }
+
+          if (rec.tip) {
+            const tip = document.createElement('div');
+            tip.className = 'tip-box';
+            tip.innerHTML = '<strong>Dica de Chef:</strong> ' + rec.tip;
+            body.appendChild(tip);
+          }
+
+          card.appendChild(summary);
+          card.appendChild(body);
+          listEl.appendChild(card);
+        });
+      }
+
+      // =======================================================================
+      // TAB 3: CRONÔMETRO MULTI-TIMERS
+      // =======================================================================
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        const pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+        return (h > 0 ? pad(h) + ':' : '') + pad(m) + ':' + pad(r);
+      }
+
+      function addTimer(label, totalSeconds) {
+        if (!totalSeconds || totalSeconds <= 0) return;
+        const now = Date.now();
+        state.timers.unshift({
+          id: 't_' + now + '_' + Math.floor(Math.random() * 1000),
+          label: label,
+          totalSec: totalSeconds,
+          remainingSec: totalSeconds,
+          running: true,
+          alarming: false,
+          endAt: now + totalSeconds * 1000
+        });
+        saveState();
+        renderTimers();
+        updateActiveTimerBar();
+      }
+
+      function tickTimers() {
+        const now = Date.now();
+        let anyAlarming = false;
+        let changed = false;
+
+        state.timers.forEach(function (t) {
+          if (t.running && t.endAt) {
+            const rem = Math.ceil((t.endAt - now) / 1000);
+            if (rem <= 0) {
+              t.remainingSec = 0;
+              t.running = false;
+              t.endAt = null;
+              t.alarming = true;
+              changed = true;
+              showToast('Tempo encerrado: ' + t.label);
+            } else if (rem !== t.remainingSec) {
+              t.remainingSec = rem;
+            }
+          }
+          if (t.alarming) anyAlarming = true;
+        });
+
+        if (anyAlarming) {
+          startAlarmLoop();
+        } else if (alarmInterval) {
+          clearInterval(alarmInterval);
+          alarmInterval = null;
+        }
+
+        if (changed) saveState();
+        updateTimerDisplaysOnly();
+        updateActiveTimerBar();
+      }
+
+      function updateTimerDisplaysOnly() {
+        state.timers.forEach(function (t) {
+          const el = document.getElementById('disp-' + t.id);
+          if (el) el.textContent = formatSeconds(t.remainingSec);
+        });
+        const stopBtn = document.getElementById('btn-stop-alarm');
+        const hasAlarm = state.timers.some(function (t) { return t.alarming; });
+        if (stopBtn) stopBtn.style.display = hasAlarm ? 'inline-flex' : 'none';
+      }
+
+      function updateActiveTimerBar() {
+        const bar = document.getElementById('active-timers-bar');
+        const active = state.timers.filter(function (t) { return t.running || t.alarming; });
+
+        if (!active.length) {
+          bar.classList.remove('visible', 'alarming');
+          return;
+        }
+
+        const alarmingTimer = active.find(function (t) { return t.alarming; });
+        const primary = alarmingTimer || active.slice().sort(function (a, b) { return a.remainingSec - b.remainingSec; })[0];
+
+        bar.classList.add('visible');
+        bar.classList.toggle('alarming', !!alarmingTimer);
+
+        document.getElementById('bar-timer-title').textContent = alarmingTimer ? 'ALARME: ' + primary.label : primary.label;
+        document.getElementById('bar-timer-sub').textContent =
+          active.length > 1 ? '+' + (active.length - 1) + ' outro(s) timer(s) rodando' : 'Toque para gerenciar';
+        document.getElementById('bar-timer-time').textContent = formatSeconds(primary.remainingSec);
+        document.getElementById('bar-action-btn').textContent = alarmingTimer ? 'Silenciar' : 'Ver';
+      }
+
+      function renderTimers() {
+        const container = document.getElementById('active-timers-list');
+        container.innerHTML = '';
+
+        if (!state.timers.length) {
+          container.innerHTML = '<div class="card" style="text-align:center; color:var(--text-muted); font-size:0.88rem;">Nenhum cronômetro ativo. Escolha um preset abaixo ou crie um personalizado.</div>';
+          return;
+        }
+
+        state.timers.forEach(function (t) {
+          const card = document.createElement('div');
+          card.className = 'timer-card' + (t.alarming ? ' alarming' : '');
+
+          const statusText = t.alarming ? 'Tempo encerrado!' : (t.running ? 'Em andamento' : 'Pausado');
+          const badgeClass = t.alarming ? 'badge-pink' : (t.running ? 'badge-blue' : 'badge-neutral');
+
+          card.innerHTML =
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+              '<strong style="font-size:0.95rem;">' + t.label + '</strong>' +
+              '<span class="badge ' + badgeClass + '">' + statusText + '</span>' +
+            '</div>' +
+            '<div class="timer-display" id="disp-' + t.id + '">' + formatSeconds(t.remainingSec) + '</div>' +
+            '<div class="timer-controls"></div>';
+
+          const controls = card.querySelector('.timer-controls');
+
+          if (t.alarming) {
+            const stopB = document.createElement('button');
+            stopB.type = 'button';
+            stopB.className = 'btn btn-sm btn-primary';
+            stopB.textContent = 'Parar Alarme';
+            stopB.addEventListener('click', stopAlarmLoop);
+            controls.appendChild(stopB);
+          } else {
+            const toggleB = document.createElement('button');
+            toggleB.type = 'button';
+            toggleB.className = 'btn btn-sm ' + (t.running ? 'btn-outline' : 'btn-primary');
+            toggleB.textContent = t.running ? 'Pausar' : 'Continuar';
+            toggleB.addEventListener('click', function () {
+              if (t.running) {
+                t.running = false;
+                t.endAt = null;
+              } else {
+                if (t.remainingSec <= 0) t.remainingSec = t.totalSec;
+                t.running = true;
+                t.endAt = Date.now() + t.remainingSec * 1000;
+              }
+              saveState();
+              renderTimers();
+              updateActiveTimerBar();
+            });
+            controls.appendChild(toggleB);
+          }
+
+          const add5B = document.createElement('button');
+          add5B.type = 'button';
+          add5B.className = 'btn btn-sm btn-blue-soft';
+          add5B.textContent = '+5 min';
+          add5B.addEventListener('click', function () {
+            t.remainingSec += 300;
+            t.totalSec += 300;
+            t.alarming = false;
+            if (t.running) t.endAt = Date.now() + t.remainingSec * 1000;
+            saveState();
+            renderTimers();
+            updateActiveTimerBar();
+          });
+          controls.appendChild(add5B);
+
+          const resetB = document.createElement('button');
+          resetB.type = 'button';
+          resetB.className = 'btn btn-sm btn-outline';
+          resetB.textContent = 'Reiniciar';
+          resetB.addEventListener('click', function () {
+            t.remainingSec = t.totalSec;
+            t.running = false;
+            t.alarming = false;
+            t.endAt = null;
+            saveState();
+            renderTimers();
+            updateActiveTimerBar();
+          });
+          controls.appendChild(resetB);
+
+          const delB = document.createElement('button');
+          delB.type = 'button';
+          delB.className = 'btn btn-sm btn-pink-soft';
+          delB.innerHTML = ICONS.trash + '<span>Remover</span>';
+          delB.addEventListener('click', function () {
+            state.timers = state.timers.filter(function (x) { return x.id !== t.id; });
+            saveState();
+            renderTimers();
+            updateActiveTimerBar();
+          });
+          controls.appendChild(delB);
+
+          container.appendChild(card);
+        });
+      }
+
+      function renderPresets() {
+        const grid = document.getElementById('presets-grid');
+        grid.innerHTML = '';
+        TIMER_PRESETS.forEach(function (p) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-btn';
+          const timeLbl = p.minutes >= 60 ? (p.minutes / 60) + 'h00' : p.minutes + ' min';
+          btn.innerHTML =
+            '<span style="font-size:0.86rem; font-weight:600;">' + p.label + '</span>' +
+            '<span class="badge badge-blue">' + timeLbl + '</span>';
+          btn.addEventListener('click', function () {
+            addTimer(p.label, p.minutes * 60);
+            showToast('Timer iniciado: ' + p.label);
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      document.getElementById('custom-timer-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('ct-name').value.trim();
+        const mins = parseInt(document.getElementById('ct-mins').value, 10) || 0;
+        if (!name || mins <= 0) {
+          showToast('Informe um nome e minutos maiores que zero.');
+          return;
+        }
+        addTimer(name, mins * 60);
+        document.getElementById('ct-name').value = '';
+        showToast('Timer iniciado: ' + name);
+      });
+
+      document.getElementById('btn-test-sound').addEventListener('click', function () {
+        playBeep();
+        showToast('Som de alerta testado.');
+      });
+      document.getElementById('btn-stop-alarm').addEventListener('click', stopAlarmLoop);
+      document.getElementById('bar-go-timers').addEventListener('click', function () { switchTab('cronometro'); });
+      document.getElementById('bar-action-btn').addEventListener('click', function () {
+        const hasAlarm = state.timers.some(function (t) { return t.alarming; });
+        if (hasAlarm) {
+          stopAlarmLoop();
+        } else {
+          switchTab('cronometro');
+        }
+      });
+
+      // =======================================================================
+      // TAB 4: REFERÊNCIAS E VÍDEOS
+      // =======================================================================
+      function renderVideos() {
+        const grid = document.getElementById('videos-grid');
+        grid.innerHTML = '';
+
+        VIDEOS.forEach(function (v) {
+          const card = document.createElement('article');
+          card.className = 'video-card';
+
+          const thumbWrap = document.createElement('div');
+          thumbWrap.className = 'video-thumb-wrap';
+          thumbWrap.innerHTML =
+            '<img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + v.title + '" loading="lazy">' +
+            '<button type="button" class="video-play-overlay" aria-label="Carregar vídeo ' + v.title + '">' +
+              '<span class="play-circle">' + ICONS.play + '</span>' +
+            '</button>';
+
+          thumbWrap.querySelector('button').addEventListener('click', function () {
+            thumbWrap.innerHTML =
+              '<iframe src="https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0" ' +
+              'title="' + v.title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+          });
+
+          const info = document.createElement('div');
+          info.className = 'video-info';
+          info.innerHTML =
+            '<span class="badge badge-blue" style="align-self:flex-start;">' + v.channel + '</span>' +
+            '<h3 style="margin:0; font-size:0.95rem; font-weight:700;">' + v.title + '</h3>' +
+            '<p style="margin:0; font-size:0.82rem; color:var(--text-muted); flex:1;">' + v.note + '</p>' +
+            '<a href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="text-decoration:none; margin-top:4px;">' +
+              ICONS.external + '<span>Abrir no YouTube</span>' +
+            '</a>';
+
+          card.appendChild(thumbWrap);
+          card.appendChild(info);
+          grid.appendChild(card);
+        });
+      }
+
+      // =======================================================================
+      // TAB 5: COMPRAS
+      // =======================================================================
+      const COMPRAS_FILTERS = [
+        { id: 'all', label: 'Todos' },
+        { id: 'pending', label: 'Pendentes' }
+      ];
+
+      function renderCompras() {
+        const filtersEl = document.getElementById('compras-filters');
+        filtersEl.innerHTML = '';
+        COMPRAS_FILTERS.forEach(function (f) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill' + (state.comprasFilter === f.id ? ' active' : '');
+          btn.textContent = f.label;
+          btn.addEventListener('click', function () {
+            state.comprasFilter = f.id;
+            saveState();
+            renderCompras();
+          });
+          filtersEl.appendChild(btn);
+        });
+
+        const allGroups = COMPRAS_DEFAULT.map(function (g, gi) {
+          return {
+            sector: g.sector,
+            items: g.items.map(function (text, ii) {
+              return { id: 'c_' + gi + '_' + ii, text: text, custom: false };
+            })
+          };
+        });
+
+        if (state.customCompras.length) {
+          allGroups.unshift({
+            sector: 'Itens Extras Adicionados',
+            items: state.customCompras.map(function (c) {
+              return { id: c.id, text: c.text, custom: true };
+            })
+          });
+        }
+
+        let total = 0;
+        let done = 0;
+        allGroups.forEach(function (g) {
+          g.items.forEach(function (item) {
+            total++;
+            if (state.checkedCompras[item.id]) done++;
+          });
+        });
+
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById('compras-progress-text').textContent = done + ' de ' + total + ' (' + pct + '%)';
+        document.getElementById('compras-progress-bar').style.width = pct + '%';
+
+        const query = (state.comprasSearch || '').toLowerCase().trim();
+        const listEl = document.getElementById('compras-list');
+        listEl.innerHTML = '';
+
+        allGroups.forEach(function (group) {
+          const visibleItems = group.items.filter(function (item) {
+            const isDone = !!state.checkedCompras[item.id];
+            if (state.comprasFilter === 'pending' && isDone) return false;
+            if (query && item.text.toLowerCase().indexOf(query) === -1) return false;
+            return true;
+          });
+
+          if (!visibleItems.length) return;
+
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = '<h3 style="margin:0 0 8px; font-size:0.95rem; font-weight:700; color:var(--blue-primary);">' + group.sector + '</h3>';
+
+          visibleItems.forEach(function (item) {
+            const isDone = !!state.checkedCompras[item.id];
+            const row = document.createElement('div');
+            row.className = 'shop-row' + (isDone ? ' done' : '');
+            row.innerHTML =
+              '<button type="button" class="check-btn' + (isDone ? ' checked' : '') + '" aria-label="Marcar item como comprado">' + ICONS.check + '</button>' +
+              '<span class="shop-text">' + item.text + '</span>';
+
+            row.querySelector('.check-btn').addEventListener('click', function () {
+              state.checkedCompras[item.id] = !state.checkedCompras[item.id];
+              saveState();
+              renderCompras();
+            });
+
+            if (item.custom) {
+              const delBtn = document.createElement('button');
+              delBtn.type = 'button';
+              delBtn.className = 'icon-btn';
+              delBtn.style.cssText = 'min-width:36px; min-height:36px;';
+              delBtn.setAttribute('aria-label', 'Remover item extra');
+              delBtn.innerHTML = ICONS.trash;
+              delBtn.addEventListener('click', function () {
+                state.customCompras = state.customCompras.filter(function (c) { return c.id !== item.id; });
+                delete state.checkedCompras[item.id];
+                saveState();
+                renderCompras();
+              });
+              row.appendChild(delBtn);
+            }
+
+            card.appendChild(row);
+          });
+
+          listEl.appendChild(card);
+        });
+
+        if (!listEl.children.length) {
+          listEl.innerHTML = '<div class="card" style="text-align:center; color:var(--text-muted); font-size:0.88rem;">Nenhum item encontrado para este filtro.</div>';
+        }
+      }
+
+      document.getElementById('compras-search').addEventListener('input', function (e) {
+        state.comprasSearch = e.target.value;
+        renderCompras();
+      });
+
+      document.getElementById('add-compra-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('new-compra-input');
+        const text = input.value.trim();
+        if (!text) return;
+        state.customCompras.unshift({ id: 'cx_' + Date.now(), text: text });
+        input.value = '';
+        saveState();
+        renderCompras();
+        showToast('Item adicionado à lista.');
+      });
+
+      document.getElementById('btn-reset-compras').addEventListener('click', function () {
+        const btn = this;
+        if (!resetComprasPending) {
+          resetComprasPending = true;
+          btn.textContent = 'Toque novamente para confirmar';
+          btn.classList.add('btn-pink-soft');
+          setTimeout(function () {
+            resetComprasPending = false;
+            btn.textContent = 'Desmarcar tudo';
+            btn.classList.remove('btn-pink-soft');
+          }, 3500);
+          return;
+        }
+        resetComprasPending = false;
+        btn.textContent = 'Desmarcar tudo';
+        btn.classList.remove('btn-pink-soft');
+        state.checkedCompras = {};
+        saveState();
+        renderCompras();
+        showToast('Todos os itens foram desmarcados.');
+      });
+
+      // =======================================================================
+      // INITIALIZATION
+      // =======================================================================
+      applyTheme();
+      renderNav();
+      switchTab(state.activeTab || 'roteiro');
+      renderRoteiro();
+      renderReceitas();
+      renderPresets();
+      renderTimers();
+      renderVideos();
+      renderCompras();
+      updateActiveTimerBar();
+      setInterval(tickTimers, 1000);
+    })();
+  </script>
+</body>
+</html>
