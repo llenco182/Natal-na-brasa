@@ -516,7 +516,7 @@
       margin-right: 4px;
     }
 
-    /* Shopping list — individual cards */
+    /* Checklist / Caixas */
     .shop-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .stat-box {
       background: var(--bg-soft);
@@ -563,7 +563,6 @@
     .shop-main { flex: 1; min-width: 0; }
     .shop-name { font-size: 14.5px; font-weight: 700; word-break: break-word; }
     .shop-usage { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .shop-price-tag { font-size: 12.5px; color: var(--ok); font-weight: 800; margin-top: 3px; }
     .shop-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .mini-icon-btn {
@@ -579,45 +578,27 @@
     .mini-icon-btn.del { color: var(--danger); border-color: rgba(166, 28, 40, 0.25); }
 
     .market-mode .shop-item { padding: 13px 12px; }
-    .market-price-input {
-      width: 90px;
-      min-height: 36px;
-      padding: 5px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 13.5px;
-      text-align: right;
-    }
 
-    /* Collapsible Already Bought Reference */
-    details.bought-ref {
-      background: var(--bg-elev);
+    /* Reheat boxes */
+    .reheat-grid {
+      display: grid;
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .reheat-item {
+      background: var(--bg-soft);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--ok);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      margin-top: 14px;
-      box-shadow: var(--shadow);
+      border-left: 3px solid var(--crimson);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
     }
-    details.bought-ref summary {
-      cursor: pointer;
-      font-weight: 800;
-      font-size: 14px;
-      color: var(--ok);
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .reheat-item strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--pine);
     }
-    details.bought-ref summary::-webkit-details-marker { display: none; }
-    .bought-list {
-      margin: 10px 0 0;
-      padding-left: 18px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .bought-list li { margin-bottom: 5px; }
+    [data-theme="dark"] .reheat-item strong { color: var(--gold-bright); }
 
     /* Timers */
     .timer-card {
@@ -784,7 +765,7 @@
         </div>
         <div style="min-width:0">
           <h1 class="brand-title">Natal na Brasa</h1>
-          <p class="brand-sub">24/12/2026 &middot; Almoço 6p &middot; Ceia 14p (21h00) &middot; Cupim, Chester e Tender</p>
+          <p class="brand-sub">24/12/2026 &middot; Almoço 6p (12h30) &middot; Ceia 14p (20h20–21h) &middot; Cupim, Chester e Paleta</p>
         </div>
       </div>
       <div class="header-actions">
@@ -811,19 +792,10 @@
     <section class="view active" id="view-roteiro">
       <div class="card card-festive">
         <div class="section-head">
-          <h2 class="section-title">Roteiro de Preparo</h2>
-          <div style="display:flex;align-items:center;gap:6px">
-            <label for="ceiaTimeSelect" class="muted" style="font-weight:700">Ceia:</label>
-            <select id="ceiaTimeSelect" class="select" style="width:auto;min-height:34px;padding:4px 8px;font-weight:700">
-              <option value="-60">20h00</option>
-              <option value="-30">20h30</option>
-              <option value="0" selected>21h00</option>
-              <option value="30">21h30</option>
-              <option value="60">22h00</option>
-            </select>
-          </div>
+          <h2 class="section-title">Roteiro Final — Plano de Batalha</h2>
+          <span class="badge badge-crimson">Sem fogão na churrasqueira</span>
         </div>
-        <p class="muted" style="margin:0 0 8px">Almoço 24/12 para 6 pessoas e Ceia para 14 pessoas às 21h00. Toque em qualquer card com receita vinculada para abrir o preparo diretamente.</p>
+        <p class="muted" style="margin:0 0 8px"><strong>Quarta 23/12:</strong> tudo preparado em casa (fogão e forno). <strong>Quinta 24/12:</strong> tudo desce de uma vez nas caixas às 9h30 — só brasa, montagem e reaquecimento na brasa indireta com termômetro de espeto.</p>
         <div class="progress-wrap">
           <div class="progress-top">
             <span id="roteiroProgressLabel">0 de 0 etapas concluídas</span>
@@ -838,8 +810,7 @@
 
       <div class="chips" id="dayFilterChips">
         <button type="button" class="chip active" data-day="all">Todos os dias</button>
-        <button type="button" class="chip" data-day="22">Ter 22/12</button>
-        <button type="button" class="chip" data-day="23">Qua 23/12</button>
+        <button type="button" class="chip" data-day="23">Qua 23/12 (Casa)</button>
         <button type="button" class="chip" data-day="24a">Qui 24/12 Manhã/Almoço</button>
         <button type="button" class="chip" data-day="24b">Qui 24/12 Tarde/Ceia</button>
       </div>
@@ -856,14 +827,10 @@
 
       <div class="card card-gold">
         <div class="section-head">
-          <h2 class="section-title">Receitas &amp; Escalonador</h2>
-          <div style="display:flex;align-items:center;gap:6px">
-            <button type="button" class="btn btn-sm" id="btnGuestsMinus">-</button>
-            <strong id="guestsDisplay" style="min-width:108px;text-align:center;font-size:13.5px">Ceia: 14 pessoas</strong>
-            <button type="button" class="btn btn-sm" id="btnGuestsPlus">+</button>
-          </div>
+          <h2 class="section-title">Receitas &amp; Preparos</h2>
+          <span class="badge badge-pine">Almoço 6p &middot; Ceia 14p</span>
         </div>
-        <p class="muted" style="margin:0">Almoço calculado para 6 pessoas; receitas da ceia escalam conforme o seletor acima. Ingredientes e passo a passo têm checkboxes salvos automaticamente.</p>
+        <p class="muted" style="margin:0">Todos os preparos de quarta (em casa) e finalizações/reaquecimento de quinta (na churrasqueira, sem fogão). Ingredientes e passo a passo têm checkboxes salvos automaticamente.</p>
       </div>
 
       <div class="chips" id="recipeCatChips">
@@ -876,80 +843,59 @@
       <div id="recipesList"></div>
     </section>
 
-    <!-- TAB 3: COMPRAS -->
+    <!-- TAB 3: CAIXAS & CHECKLIST (DESCER UMA VEZ SÓ) -->
     <section class="view" id="view-compras">
       <div class="card card-pine">
         <div class="section-head">
-          <h2 class="section-title">Lista de Compras por Parada</h2>
-          <button type="button" class="pill-toggle" id="btnMarketMode">Modo Mercado: OFF</button>
+          <h2 class="section-title">Checklist das Caixas (Quinta 24/12)</h2>
+          <button type="button" class="pill-toggle" id="btnMarketMode">Só pendentes: OFF</button>
         </div>
+        <p class="muted" style="margin:0 0 10px">Tudo desce uma única vez às <strong>9h30</strong> para a área da churrasqueira — ninguém sobe e desce. Inclui a pendência de quarta (comprar 2 pães italianos).</p>
 
         <div class="shop-summary">
           <div class="stat-box">
-            <div class="stat-label">Pendentes</div>
+            <div class="stat-label">Conferidos</div>
             <div class="stat-val" id="shopCountStat">0/0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Carrinho</div>
-            <div class="stat-val" id="shopTotalStat">R$ 0,00</div>
+            <div class="stat-label">Caixa Térmica</div>
+            <div class="stat-val" id="shopTermicaStat">0/0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Por pessoa (14)</div>
-            <div class="stat-val" id="shopPerPersonStat">R$ 0,00</div>
+            <div class="stat-label">Caixa Seca</div>
+            <div class="stat-val" id="shopSecaStat">0/0</div>
           </div>
         </div>
 
         <div class="btn-row" style="margin-bottom:10px">
           <button type="button" class="btn btn-primary" id="btnOpenAddShop" style="flex:1">+ Novo Item</button>
-          <button type="button" class="btn btn-crimson" id="btnOpenShareShop" style="flex:1">Compartilhar</button>
-          <button type="button" class="btn" id="btnOpenCompare">Comparar R$/kg</button>
+          <button type="button" class="btn btn-crimson" id="btnOpenShareShop" style="flex:1">Compartilhar Lista</button>
         </div>
 
         <div class="grid-2" style="margin-bottom:8px">
-          <input type="search" id="shopSearch" class="input" placeholder="Buscar item, parada ou receita..." />
+          <input type="search" id="shopSearch" class="input" placeholder="Buscar item ou caixa..." />
           <select id="shopFilter" class="select">
             <option value="all">Mostrar: Todos</option>
             <option value="pending">Só pendentes</option>
-            <option value="done">Só comprados</option>
+            <option value="done">Só conferidos</option>
           </select>
         </div>
 
         <div class="chips" id="shopSectorChips" style="margin-bottom:8px">
-          <button type="button" class="chip active" data-sector="all">Todas paradas</button>
-          <button type="button" class="chip" data-sector="Oba (Terça 22/12)">Oba (22/12)</button>
-          <button type="button" class="chip" data-sector="Carrefour (Terça 22/12 — Retirada)">Carrefour</button>
-          <button type="button" class="chip" data-sector="Atacadão Vale Sul (Terça noite — Secos)">Atacadão Vale Sul</button>
-          <button type="button" class="chip" data-sector="Conferir na Despensa">Despensa</button>
-          <button type="button" class="chip" data-sector="Extras">Extras</button>
+          <button type="button" class="chip active" data-sector="all">Tudo</button>
+          <button type="button" class="chip" data-sector="Quarta 23/12 — Pendências">Quarta 23/12</button>
+          <button type="button" class="chip" data-sector="Caixa Térmica (Quinta 9h30)">Caixa Térmica</button>
+          <button type="button" class="chip" data-sector="Caixa Seca (Quinta 9h30)">Caixa Seca</button>
+          <button type="button" class="chip" data-sector="À Parte (Carvão e Bebidas)">Carvão e Bebidas</button>
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="muted" style="font-size:12px">Apenas itens a comprar ou conferir. Já comprados ficam no resumo abaixo.</span>
+          <span class="muted" style="font-size:12px">Toque no card para marcar como embalado/conferido. Lápis edita, lixeira exclui.</span>
           <button type="button" class="btn btn-sm" id="btnResetShop">Restaurar padrão</button>
         </div>
       </div>
 
       <div id="shopContainer"></div>
-
-      <!-- Collapsible Reference for Already Purchased / Scheduled Delivery -->
-      <details class="bought-ref">
-        <summary>
-          <span>Já Comprado &amp; Entrega Quarta 23/12 (Referência)</span>
-          <span class="badge badge-pine">Não pendente</span>
-        </summary>
-        <p class="muted" style="margin:8px 0 4px"><strong>Já comprados em casa:</strong></p>
-        <ul class="bought-list">
-          <li>Chester (~3,5 kg), Tender com osso, Cupim (peça única ~2,5 kg) e 2 Anchos (~1,5 kg cada — 1 no almoço de 24/12 e 2º reserva para 25/12).</li>
-          <li>Mix de castanhas, Mostarda Dijon, Celofane culinário (para o Cupim) e Barbante (para Cupim e amarrar coxas do Chester); sem lascas de lenha.</li>
-        </ul>
-        <p class="muted" style="margin:10px 0 4px"><strong>Pedido Atacadão (entrega quarta 23/12, janela 9h–18h — guardar gelados primeiro):</strong></p>
-        <ul class="bought-list">
-          <li><strong>Gelados/frios:</strong> Linguiça cuiabana (1 kg — guardar metade para 25/12), peito de frango (1 kg), pão de alho, queijo coalho, brie, parmesão e salame.</li>
-          <li><strong>Hortifrúti:</strong> Batata bolinha (2 kg), uva, berinjela (2 un. — soma +1 do Oba = 3), alho e cheiro-verde.</li>
-          <li><strong>Mercearia:</strong> Arroz, uva-passa, farinha, damasco, maionese Hellmann's, batata palha Yoki e azeitonas.</li>
-          <li><strong>Churrasco e bebidas:</strong> Carvão (16 kg), papel-alumínio, acendedor e 24 Heineken.</li>
-        </ul>
-      </details>
     </section>
 
     <!-- TAB 4: CRONÔMETRO -->
@@ -959,11 +905,11 @@
           <h2 class="section-title">Cronômetros da Churrasqueira</h2>
           <button type="button" class="btn btn-sm" id="btnTestBeep">Testar som</button>
         </div>
-        <p class="muted" style="margin:0 0 10px">Dispare vários alertas simultâneos (virar cupim de 2,5 kg, tempo do chester, regar tender a cada 15 min, descanso) com alerta sonoro e vibração.</p>
+        <p class="muted" style="margin:0 0 10px">Dispare alertas simultâneos (girar cupim, pincelar glacê na paleta a cada 15 min, reaquecer arroz/farofa e descanso) com som e vibração.</p>
 
         <div class="field">
           <label for="customTimerName">Novo cronômetro personalizado</label>
-          <input type="text" id="customTimerName" class="input" placeholder="Ex.: Virar o Cupim 2,5 kg" />
+          <input type="text" id="customTimerName" class="input" placeholder="Ex.: Girar Cupim (3 peças)" />
         </div>
         <div class="grid-3" style="margin-bottom:10px">
           <div>
@@ -988,31 +934,50 @@
       <div id="activeTimersList"></div>
     </section>
 
-    <!-- TAB 5: COZINHA, MAPA DA GRELHA & VÍDEOS -->
+    <!-- TAB 5: BRASA, REAQUECIMENTO, MAPA DA GRELHA & FERRAMENTAS -->
     <section class="view" id="view-ferramentas">
-      <div class="card card-festive">
-        <h2 class="section-title" style="margin-bottom:4px">Mapa da Grelha (Logística de Espaço)</h2>
-        <p class="muted" style="margin:0 0 6px">Fluxo contínuo das 11h00 às 19h30 (carvão de 16 kg já garantido no pedido de 23/12). Horários da tarde/noite seguem a Ceia do Roteiro.</p>
-        <div id="grillMapTable"></div>
+      <div class="card card-festive" id="cardReaquecimento">
+        <h2 class="section-title" style="margin-bottom:4px">Como Reaquecer na Brasa (Sem Fogão)</h2>
+        <p class="muted" style="margin:0 0 6px">Tudo pronto de quarta em casa; na quinta a finalização é 100% na brasa indireta.</p>
+        <div class="reheat-grid">
+          <div class="reheat-item">
+            <strong>Arroz Festivo (18h30 &middot; 20–30 min &middot; &gt;60°C no centro)</strong>
+            Travessa de alumínio descartável (ou panela com tampa): borrifar um pouco de água por cima, espalhar nozinhas de manteiga e tampar bem vedado com papel alumínio. Brasa indireta por 20–30 min, mexendo uma vez no meio. O vapor reaquece sem ressecar. Pronto acima de 60°C no centro.
+          </div>
+          <div class="reheat-item">
+            <strong>Farofa Natalina (19h00 &middot; 10–15 min &middot; ABERTA)</strong>
+            <strong>Sem tampar</strong>, para não amolecer com o vapor. Frigideira de ferro ou travessa de alumínio aberta na beirada da brasa, com um pouco de manteiga, mexendo de vez em quando por 10–15 min, até voltar soltinha e crocante.
+          </div>
+          <div class="reheat-item">
+            <strong>Batatas Bolinha Pré-cozidas (18h30 &middot; ABERTA)</strong>
+            Travessa de alumínio aberta na brasa indireta até dourar, virando uma vez.
+          </div>
+          <div class="reheat-item">
+            <strong>Glacê da Paleta (18h15 &middot; Beirada da brasa)</strong>
+            Pote na beirada da brasa só para amolecer antes de pincelar na paleta a cada 15 min.
+          </div>
+        </div>
       </div>
 
       <div class="card card-gold">
-        <div class="section-head">
-          <h2 class="section-title">Calculadora de Carvão &amp; Bebidas</h2>
-          <button type="button" class="btn btn-sm btn-primary" id="btnPushDrinksToShop">+ Enviar p/ Extras</button>
-        </div>
-        <p class="muted" style="margin:0 0 8px">Referência: você já tem <strong>16 kg de carvão</strong> e <strong>24 Heineken</strong> no pedido de 23/12. Use abaixo para estimar gelo, vinhos ou bebidas extras.</p>
-        <div class="grid-2" style="margin-bottom:10px">
-          <div>
-            <label class="muted" for="calcPessoas" style="font-size:12px;font-weight:700">Convidados</label>
-            <input type="number" id="calcPessoas" class="input" min="2" max="80" value="14" />
-          </div>
-          <div>
-            <label class="muted" for="calcHoras" style="font-size:12px;font-weight:700">Horas de brasa</label>
-            <input type="number" id="calcHoras" class="input" min="2" max="14" value="9" />
-          </div>
-        </div>
-        <div id="calcOutput"></div>
+        <h2 class="section-title" style="margin-bottom:4px">Mapa da Grelha — Quinta 24/12</h2>
+        <p class="muted" style="margin:0 0 6px">Carvão disponível: 2 sacos de 8 kg (16 kg). Horários completos na área da churrasqueira.</p>
+        <div id="grillMapTable"></div>
+      </div>
+
+      <div class="card card-festive">
+        <h2 class="section-title" style="margin-bottom:6px">Temperaturas Internas (Termômetro de Espeto)</h2>
+        <table>
+          <thead>
+            <tr><th>Preparo</th><th>Meta Interna</th><th>Observação</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Cupim (~2,5 kg, 3 peças)</strong></td><td><strong>95°C internos</strong></td><td>Embrulhado (celofane + alumínio) desde 10h30. Como são 3 peças menores, tirar cada uma conforme o termômetro e descansar embrulhado.</td></tr>
+            <tr><td><strong>Chester (~3,6 kg)</strong></td><td><strong>74°C peito / 80°C coxa</strong></td><td>Brasa indireta desde 16h30, aberto, sem celofane. Dourar às 19h00; descansar 15–20 min coberto às 19h30.</td></tr>
+            <tr><td><strong>Paleta Suína Defumada (3,782 kg)</strong></td><td><strong>60°C a 65°C no centro</strong></td><td>Já cozida. Brasa indireta desde 17h00, sem pacote de alumínio. Glacê a cada 15 min a partir das 18h15.</td></tr>
+            <tr><td><strong>Arroz Festivo (reaquecimento)</strong></td><td><strong>Acima de 60°C no centro</strong></td><td>Travessa tampada bem vedada com papel alumínio na brasa indireta (20–30 min).</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="card card-pine">
@@ -1038,29 +1003,12 @@
         <div id="convResult" style="font-weight:800;font-size:16px;color:var(--pine)">1 xícara (chá) = 240 ml</div>
       </div>
 
-      <div class="card card-festive">
-        <h2 class="section-title" style="margin-bottom:6px">Temperaturas, Teste da Mão &amp; Corte</h2>
-        <table>
-          <thead>
-            <tr><th>Corte</th><th>Ponto Ideal</th><th>Descanso &amp; Fatiamento</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Cupim (~2,5 kg)</strong></td><td><strong>95°C internos</strong></td><td>Finaliza só no celofane e alumínio. Descanse embrulhado, fatie contra a fibra e regue com o próprio caldo reduzido.</td></tr>
-            <tr><td><strong>Chester</strong></td><td>74°C peito / 80°C coxa</td><td>Brasa indireta no andar alto, sem celofane, peito p/ cima e forma embaixo. Descanse 15–20 min antes de trinchar.</td></tr>
-            <tr><td><strong>Tender com Osso</strong></td><td>60°C a 65°C</td><td>Brasa indireta sem alumínio (~1h30, não passar de 2h), pincelando glacê a cada 15 min. Descanse 15 min e decore com cerejas em calda.</td></tr>
-            <tr><td><strong>Ancho (~1,5 kg)</strong></td><td>54°C a 58°C</td><td>Descanse 3 min na tábua e corte contra as fibras. (2º ancho fica reservado para 25/12.)</td></tr>
-            <tr><td><strong>Tulipa e Coração</strong></td><td>74°C internos</td><td>Assar em brasa média (grelha ou espeto) até dourar bem sem ressecar.</td></tr>
-          </tbody>
-        </table>
-        <p class="muted" style="margin:10px 0 0"><strong>Teste da mão na altura da grelha:</strong> Brasa forte (selar cupim e ancho) = 2 a 3 s. Brasa média (tulipa, coração e batatas) = 5 a 6 s. Brasa mansa/indireta (andar alto: cupim, chester e tender) = 8 a 10 s.</p>
-      </div>
-
       <div class="card card-pine">
         <div class="section-head">
           <h2 class="section-title">Notas Rápidas do Anfitrião</h2>
           <span class="muted" id="notesStatus">Salvo no celular</span>
         </div>
-        <textarea id="hostNotes" class="input" rows="4" placeholder="Anote quem traz bebidas, restrições de convidados, recados ou horário de retirada no Carrefour..."></textarea>
+        <textarea id="hostNotes" class="input" rows="4" placeholder="Anote lembretes de quarta, recados ou observações do dia 24/12..."></textarea>
       </div>
 
       <div class="card">
@@ -1083,54 +1031,40 @@
       <span>Receitas</span>
     </button>
     <button type="button" class="nav-btn" data-tab="compras">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-      <span>Compras</span>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+      <span>Caixas</span>
     </button>
     <button type="button" class="nav-btn" data-tab="cronometro">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><polyline points="12 9 12 13 15 15"></polyline><line x1="9" y1="2" x2="15" y2="2"></line></svg>
       <span>Timer</span>
     </button>
     <button type="button" class="nav-btn" data-tab="ferramentas">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
-      <span>Cozinha</span>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 4 4 9a4 4 0 1 1-8 0c0-2 1-4 2-5 0 2 1 3 2 3-1-2-1-4 0-7z"></path><line x1="5" y1="21" x2="19" y2="21"></line></svg>
+      <span>Brasa</span>
     </button>
   </nav>
 
-  <!-- Modal: Add / Edit Shopping Item -->
+  <!-- Modal: Add / Edit Box Item -->
   <div class="modal-backdrop" id="modalShopEdit">
     <div class="modal-box">
       <h3 class="modal-title" id="modalShopEditTitle">Editar item</h3>
       <input type="hidden" id="editShopId" />
       <div class="field">
-        <label for="editShopName">Nome e quantidade do item</label>
-        <input type="text" id="editShopName" class="input" placeholder="Ex.: Tulipa de frango (1 kg)" />
+        <label for="editShopName">Nome do item</label>
+        <input type="text" id="editShopName" class="input" placeholder="Ex.: Travessas de alumínio descartáveis" />
       </div>
       <div class="field">
-        <label for="editShopUsage">Onde será usado (opcional)</label>
-        <input type="text" id="editShopUsage" class="input" placeholder="Ex.: Almoço na brasa (6p)" />
+        <label for="editShopUsage">Detalhe / observação (opcional)</label>
+        <input type="text" id="editShopUsage" class="input" placeholder="Ex.: Para reaquecer arroz e farofa" />
       </div>
       <div class="field">
-        <label for="editShopSector">Parada / Local</label>
+        <label for="editShopSector">Caixa / Grupo</label>
         <select id="editShopSector" class="select">
-          <option value="Oba (Terça 22/12)">Oba (Terça 22/12)</option>
-          <option value="Carrefour (Terça 22/12 — Retirada)">Carrefour (Terça 22/12 — Retirada)</option>
-          <option value="Atacadão Vale Sul (Terça noite — Secos)">Atacadão Vale Sul (Terça noite — Secos)</option>
-          <option value="Conferir na Despensa">Conferir na Despensa</option>
-          <option value="Extras">Extras</option>
+          <option value="Quarta 23/12 — Pendências">Quarta 23/12 — Pendências</option>
+          <option value="Caixa Térmica (Quinta 9h30)">Caixa Térmica (Quinta 9h30)</option>
+          <option value="Caixa Seca (Quinta 9h30)">Caixa Seca (Quinta 9h30)</option>
+          <option value="À Parte (Carvão e Bebidas)">À Parte (Carvão e Bebidas)</option>
         </select>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label for="editShopPrice">Valor pago / estimado (R$)</label>
-          <input type="number" id="editShopPrice" class="input" step="0.01" min="0" placeholder="0,00" />
-        </div>
-        <div class="field">
-          <label for="editShopKgPrice">Auxiliar: R$/kg × kg</label>
-          <div style="display:flex;gap:4px">
-            <input type="number" id="editShopKgPrice" class="input" step="0.01" placeholder="R$/kg" style="padding:6px" />
-            <input type="number" id="editShopKgWeight" class="input" step="0.05" placeholder="kg" style="padding:6px" />
-          </div>
-        </div>
       </div>
       <div class="btn-row" style="justify-content:flex-end;margin-top:8px">
         <button type="button" class="btn" data-close-modal="modalShopEdit">Cancelar</button>
@@ -1139,26 +1073,20 @@
     </div>
   </div>
 
-  <!-- Modal: Share Shopping List -->
+  <!-- Modal: Share Checklist -->
   <div class="modal-backdrop" id="modalShare">
     <div class="modal-box">
-      <h3 class="modal-title">Compartilhar Lista de Compras</h3>
+      <h3 class="modal-title">Compartilhar Checklist das Caixas</h3>
       <div class="field">
         <label for="shareScope">O que incluir</label>
         <select id="shareScope" class="select">
-          <option value="pending">Apenas itens que faltam comprar</option>
-          <option value="all">Lista completa (marcados e pendentes)</option>
+          <option value="pending">Apenas itens pendentes</option>
+          <option value="all">Lista completa (conferidos e pendentes)</option>
         </select>
       </div>
       <div class="field">
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text)">
-          <input type="checkbox" id="shareIncludePrices" checked />
-          Incluir valores preenchidos e total do carrinho
-        </label>
-      </div>
-      <div class="field">
         <label for="sharePreview">Pré-visualização</label>
-        <textarea id="sharePreview" class="input" rows="7" readonly style="font-size:12.5px;line-height:1.4"></textarea>
+        <textarea id="sharePreview" class="input" rows="8" readonly style="font-size:12.5px;line-height:1.4"></textarea>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-primary" id="btnShareWhatsApp" style="flex:1">WhatsApp</button>
@@ -1174,37 +1102,11 @@
     </div>
   </div>
 
-  <!-- Modal: Price per kg Comparator -->
-  <div class="modal-backdrop" id="modalCompare">
-    <div class="modal-box">
-      <h3 class="modal-title">Comparador de Mercado (R$/kg ou R$/L)</h3>
-      <p class="muted" style="margin:0 0 10px">Compare duas embalagens ou marcas para saber qual tem o melhor custo por quilo ou litro.</p>
-      <div class="card" style="padding:10px;margin-bottom:8px">
-        <strong style="font-size:13px">Opção A</strong>
-        <div class="grid-2" style="margin-top:6px">
-          <input type="number" id="cmpAPrice" class="input" step="0.01" placeholder="Preço (R$)" />
-          <input type="number" id="cmpAWeight" class="input" step="1" placeholder="Peso em g ou ml" />
-        </div>
-      </div>
-      <div class="card" style="padding:10px;margin-bottom:10px">
-        <strong style="font-size:13px">Opção B</strong>
-        <div class="grid-2" style="margin-top:6px">
-          <input type="number" id="cmpBPrice" class="input" step="0.01" placeholder="Preço (R$)" />
-          <input type="number" id="cmpBWeight" class="input" step="1" placeholder="Peso em g ou ml" />
-        </div>
-      </div>
-      <div id="cmpResult" class="card card-pine" style="padding:10px;margin-bottom:10px;font-weight:700">Preencha preço e gramas/ml das duas opções.</div>
-      <div class="btn-row" style="justify-content:flex-end">
-        <button type="button" class="btn" data-close-modal="modalCompare">Fechar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Confirm Reset Shopping List -->
+  <!-- Modal: Confirm Reset Checklist -->
   <div class="modal-backdrop" id="modalConfirmReset">
     <div class="modal-box">
-      <h3 class="modal-title">Restaurar lista padrão?</h3>
-      <p class="muted" style="margin:0 0 14px">Isso volta os 33 itens organizados por parada (Oba, Carrefour, Atacadão Vale Sul e Conferir na Despensa) e limpa preços e marcações atuais.</p>
+      <h3 class="modal-title">Restaurar checklist padrão?</h3>
+      <p class="muted" style="margin:0 0 14px">Isso volta todos os itens originais das caixas de quinta (Caixa Térmica, Caixa Seca, Carvão e Bebidas e pendências de quarta) e limpa as marcações atuais.</p>
       <div class="btn-row" style="justify-content:flex-end">
         <button type="button" class="btn" data-close-modal="modalConfirmReset">Cancelar</button>
         <button type="button" class="btn btn-crimson" id="btnConfirmResetShop">Sim, restaurar</button>
@@ -1221,453 +1123,489 @@
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'natal_na_brasa_2026_v11';
+      var STORAGE_KEY = 'natal_na_brasa_2026_v13';
 
       /* ================= RECIPES ================= */
       var RECIPES = [
         {
-          id: 'r_cupim', cat: 'carnes', shortTitle: 'Cupim (~2,5 kg)', baseGuests: 14,
-          title: 'Cupim na Brasa (Peça Única ~2,5 kg — Celofane e Alumínio)',
-          badge: 'Destaque Ceia', temp: 'Meta: 95°C internos', time: '5h30 a 6h30 total',
-          note: 'Sem laqueado: o cupim finaliza só no celofane e alumínio, descansa embrulhado, é fatiado contra a fibra e regado com o próprio caldo reduzido.',
+          id: 'r_cupim', cat: 'carnes', shortTitle: 'Cupim (3 peças)',
+          title: 'Cupim Embrulhado (~2,5 kg no total — 3 peças)',
+          badge: 'Destaque Ceia', temp: 'Meta: 95°C internos', time: 'Entra 10h30',
+          note: 'O cupim (~2,5 kg no total) veio dividido em 3 peças menores — elas cozinham mais rápido que peça única. Acompanhe no termômetro de espeto e tire cada peça conforme bater 95°C internos.',
           timers: [
-            { label: 'Selar Cupim (5m)', min: 5 },
-            { label: 'Virar Cupim (50m)', min: 50 },
-            { label: 'Cupim 2,5kg (4h30)', min: 270 },
+            { label: 'Girar Cupim (55m)', min: 55 },
             { label: 'Descanso Carnes (20m)', min: 20 }
           ],
           ingredients: [
-            { q: 2.5, u: 'kg', t: 'peça única de cupim bovino bem marmorizada (já comprado)' },
-            { q: 2.5, u: 'col. sopa', t: 'de sal grosso' },
-            { q: 1, u: 'col. chá', t: 'de pimenta-do-reino moída na hora' },
-            { q: 6, u: 'dentes', t: 'de alho (2 amassados para selar + 4 inteiros para o pacote)' },
-            { q: 2, u: 'col. sopa', t: 'de azeite (para aderir o tempero na selagem)' },
-            { q: 3, u: 'ramos', t: 'de alecrim fresco' },
-            { q: 3, u: 'ramos', t: 'de tomilho fresco' },
-            { q: 1, u: 'unid.', t: 'celofane culinário + papel-alumínio grosso + barbante (já comprados)' }
+            'Cupim (~2,5 kg no total, dividido em 3 peças)',
+            'Alho',
+            'Sal grosso',
+            'Pimenta-do-reino',
+            'Óleo',
+            'Celofane e papel alumínio (para embrulhar)'
           ],
           steps: [
-            'Às 11h00: esfregue azeite, sal grosso, pimenta-do-reino e 2 dentes de alho amassados por toda a peça única de ~2,5 kg.',
-            'Sele na brasa forte (grelha baixa) por 5 minutos de cada lado apenas para dourar por fora e reter os sucos.',
-            'Envolva o cupim no celofane culinário junto com 4 dentes de alho inteiros, alecrim e tomilho, amarre bem as pontas com barbante e cubra com voltas de papel-alumínio grosso para proteger o pacote.',
-            'Leve ao andar alto da churrasqueira (brasa mansa) enquanto o almoço acontece embaixo.',
-            'Vire a peça a cada 50 a 60 minutos por cerca de 4h30 a 5h30, mantendo brasa mansa constante, até atingir 95°C internos no centro (garfo entrando sem resistência).',
-            'Ao bater 95°C internos (ou na retirada das 19h30), mantenha o cupim descansando embrulhado no celofane e alumínio até a hora de servir.',
-            'Na hora de montar a travessa (20h20): abra o pacote sobre uma assadeira para recolher todo o caldo natural. Reduza o caldo no fogão por alguns minutos e coe.',
-            'Fatie o cupim contra a fibra e sirva regado com o próprio caldo reduzido.'
+            'Quarta 23/12 (em casa): tempere as 3 peças de cupim com alho, sal grosso, pimenta-do-reino e óleo.',
+            'Embrulhe já na quarta em celofane e papel alumínio e deixe na geladeira.',
+            'Quinta 24/12 às 9h30: leve na caixa térmica para a área da churrasqueira.',
+            'Às 10h30: coloque o cupim embrulhado na brasa baixa/indireta, girando a cada 50–60 min.',
+            'Meça com o termômetro de espeto: como são 3 peças menores, retire cada uma conforme atingir 95°C internos e deixe descansar embrulhada.',
+            'Às 20h00: fatie e monte na travessa para servir entre 20h20 e 21h00.'
           ]
         },
         {
-          id: 'r_chester', cat: 'carnes', shortTitle: 'Chester na Brasa', baseGuests: 14,
-          title: 'Chester na Brasa Indireta (Sem Celofane)',
-          badge: 'Ave Natalina', temp: '74°C peito / 80°C coxa', time: '2h30 a 3h00',
-          note: 'Sem celofane: assa aberto na brasa indireta no andar alto a partir das 16h30, peito para cima e forma de alumínio embaixo para aparar os sucos.',
+          id: 'r_chester', cat: 'carnes', shortTitle: 'Chester (~3,6 kg)',
+          title: 'Chester na Brasa Indireta (~3,6 kg — Sem Celofane)',
+          badge: 'Ave Natalina', temp: '74°C peito / 80°C coxa', time: 'Entra 16h30',
+          note: 'Assa aberto na brasa indireta, sem celofane. Se vierem miúdos dentro do chester na quarta, separe-os para pré-cozinhar e usar na Farofa.',
           timers: [
-            { label: 'Chester Brasa 2h45', min: 165 },
+            { label: 'Descanso Carnes (15m)', min: 15 },
             { label: 'Descanso Carnes (20m)', min: 20 }
           ],
           ingredients: [
-            { q: 3.5, u: 'kg', t: 'Chester inteiro descongelado (retire e guarde os miúdos para a farofa)' },
-            { q: 100, u: 'g', t: 'de manteiga em ponto de pomada (dos 500 g do Oba — para a manteiga de ervas)' },
-            { q: 6, u: 'dentes', t: 'de alho (4 picados na manteiga de ervas + 2 inteiros na cavidade)' },
-            { q: 2, u: 'ramos', t: 'de alecrim fresco + 2 ramos de tomilho + salsinha picada (manteiga de ervas)' },
-            { q: 1, u: 'unid.', t: 'de cebola cortada ao meio (das 6 do Oba — para a cavidade)' },
-            { q: 2, u: 'col. sopa', t: 'de azeite + sal fino e pimenta-do-reino para a pele' },
-            { q: 1, u: 'unid.', t: 'barbante para amarrar as coxas + forma de alumínio para aparar embaixo' }
+            'Chester (~3,6 kg)',
+            'Manteiga de ervas: manteiga, alho, alecrim, tomilho e cheiro-verde',
+            'Barbante (para amarrar)'
           ],
           steps: [
-            'Terça 22/12 às 18h00: passe o Chester do freezer para uma assadeira na parte de baixo da geladeira para descongelar.',
-            'Quarta 23/12 (após a entrega): retire o saquinho de miúdos e reserve para a Farofa. Prepare a manteiga de ervas misturando 100 g de manteiga, alho picado, alecrim, tomilho e salsinha; guarde na geladeira.',
-            'Quinta 24/12 antes das 16h30: solte delicadamente a pele do peito com os dedos e espalhe a manteiga de ervas sob a pele do peito.',
-            'Recheie a cavidade com a cebola e os dentes de alho inteiros, amarre as coxas com barbante e passe azeite e sal por toda a pele.',
-            'Às 16h30: posicione no andar alto em brasa indireta, peito para cima, com uma forma de alumínio embaixo.',
-            'Asse por cerca de 2h30 a 3h00 até atingir 74°C no peito e 80°C na coxa (gire a ave se um lado dourar mais rápido).',
-            'Retire às 19h30 e deixe descansar 15 a 20 minutos coberto frouxamente com alumínio antes de trinchar.'
+            'Quarta 23/12 (em casa): tempere o chester (~3,6 kg) e separe os miúdos para a farofa, caso venham dentro da ave.',
+            'Prepare a manteiga de ervas (manteiga, alho, alecrim, tomilho e cheiro-verde) e espalhe sob a pele do chester.',
+            'Amarre o chester com barbante e deixe em assadeira na geladeira.',
+            'Quinta 24/12 às 9h30: leve na caixa térmica para a churrasqueira.',
+            'Às 16h30: coloque o chester na brasa indireta, aberto, sem celofane, até atingir 74°C no peito e 80°C na coxa.',
+            'Às 19h00: dourar o chester. Às 19h30: retirar e descansar 15–20 min coberto.',
+            'Às 20h00: fatiar e montar a travessa.'
           ]
         },
         {
-          id: 'r_tender', cat: 'carnes', shortTitle: 'Tender com Osso', baseGuests: 14,
-          title: 'Tender com Osso na Brasa Indireta (Sem Alumínio)',
-          badge: 'Suíno Natalino', temp: '60°C a 65°C interno', time: '~1h30 (máx. 2h)',
-          note: 'Sem pacote de alumínio! Tender já é cozido: entre às 17h30 na brasa indireta, pincele o glacê a cada 15 minutos e não passe de 2 horas de brasa.',
+          id: 'r_paleta', cat: 'carnes', shortTitle: 'Paleta Defumada',
+          title: 'Paleta Suína Cozida e Defumada (3,782 kg) com Glacê',
+          badge: 'Suíno Natalino', temp: 'Meta: 60–65°C no centro', time: 'Entra 17h00',
+          note: 'A paleta já é cozida e defumada: vai na brasa indireta SEM pacote de alumínio, apenas para aquecer e dourar até 60–65°C no centro. No glacê, use menos mostarda escura do que usaria de Dijon (é mais picante/amarga) — prove e compense no açúcar mascavo.',
           timers: [
-            { label: 'Tender Glacê 1h30', min: 90 },
-            { label: 'Regar Tender 15m', min: 15 },
-            { label: 'Descanso Carnes (20m)', min: 20 }
+            { label: 'Pincelar Paleta (15m)', min: 15 },
+            { label: 'Descanso Carnes (15m)', min: 15 }
           ],
           ingredients: [
-            { q: 2.8, u: 'kg', t: 'tender com osso pré-cozido (já comprado)' },
-            { q: 1, u: 'lata', t: 'de abacaxi em calda (rodelas presas com palitos + calda para o glacê)' },
-            { q: 1, u: 'vidro', t: 'de cerejas em calda (para decorar na hora de servir)' },
-            { q: 3, u: 'col. sopa', t: 'de mostarda Dijon (para o glacê)' },
-            { q: 3, u: 'col. sopa', t: 'de açúcar mascavo (para o glacê)' },
-            { q: 20, u: 'unid.', t: 'de cravos-da-índia (no glacê e/ou espetados no tender)' },
-            { q: 1, u: 'unid.', t: 'palitos de dente (para prender as rodelas de abacaxi)' }
+            'Paleta suína cozida e defumada (3,782 kg)',
+            'Glacê: calda do abacaxi em calda',
+            'Glacê: açúcar mascavo',
+            'Glacê: cravo',
+            'Glacê: mostarda escura (usar menos que Dijon; provar e compensar no açúcar)'
           ],
           steps: [
-            'Quarta 23/12 (após a entrega): prepare o glacê misturando a calda do abacaxi, açúcar mascavo, cravo-da-índia e mostarda Dijon (pode dar uma leve aquecida de 3 min para encorpar) e guarde na geladeira.',
-            'Quinta 24/12 antes das 17h30: risque a superfície do tender em losangos, prenda as rodelas de abacaxi com palitos e passe a primeira camada de glacê.',
-            'Às 17h30: leve direto à brasa indireta (sem fechar no alumínio).',
-            'Pincele o glacê a cada 15 minutos usando o cronômetro "Regar Tender 15m".',
-            'Asse por cerca de 1h30 no total (nunca passe de 2 horas de brasa, pois o tender já é cozido) até atingir 60°C a 65°C internos.',
-            'Retire entre 19h00 e 19h30, descanse 15 minutos coberto frouxamente, fatie fino contornando o osso e decore com as cerejas em calda.'
+            'Quarta 23/12 (em casa): prepare o glacê misturando a calda do abacaxi em calda, açúcar mascavo, cravo e mostarda escura (use menos mostarda escura que Dijon, prove e compense no açúcar mascavo). Guarde em pote na geladeira.',
+            'Quinta 24/12 às 9h30: leve a paleta e o pote de glacê na caixa térmica.',
+            'Às 17h00: coloque a paleta defumada (3,782 kg) na brasa indireta, sem pacote de alumínio — é só aquecer e dourar até 60–65°C no centro.',
+            'Às 18h15: coloque o pote de glacê na beirada da brasa só para amolecer e comece a pincelar a paleta a cada 15 min.',
+            'Às 19h00: faça a última pincelada de glacê.',
+            'Às 19h30: retire a paleta e deixe descansar 15–20 min coberta.',
+            'Às 20h00: fatie e monte a travessa.'
           ]
         },
         {
-          id: 'r_almoco', cat: 'carnes', shortTitle: 'Almoço na Brasa (6p)', baseGuests: 6, fixedGuests: true,
-          title: 'Almoço na Brasa (6 pessoas) + Vinagrete',
-          badge: 'Almoço 6 pessoas', temp: '54°C ancho / 74°C aves', time: '12h30 – 14h30',
-          note: 'Reservas para 25/12: o 2º ancho (~1,5 kg) fica guardado para o almoço do dia 25, se precisar, e vale assar metade da linguiça cuiabana (~500 g) no dia 24, guardando a outra metade para o dia 25.',
-          timers: [
-            { label: 'Formar Brasa (30m)', min: 30 },
-            { label: 'Tulipa / Coração (20m)', min: 20 }
-          ],
-          ingredients: [
-            { q: 1.5, u: 'kg', t: 'de ancho bovino (1 peça; o 2º ancho fica reservado para 25/12)' },
-            { q: 1, u: 'kg', t: 'de linguiça cuiabana (asse ~500 g no almoço e guarde metade para 25/12)' },
-            { q: 800, u: 'g', t: 'de coração de frango (Carrefour)' },
-            { q: 1, u: 'kg', t: 'de tulipa de frango (Oba)' },
-            { q: 1, u: 'pct', t: 'de pão de alho (pedido Atacadão)' },
-            { q: 1, u: 'pct', t: 'de queijo coalho (pedido Atacadão)' },
-            { q: 3, u: 'unid.', t: 'de banana-da-terra (das 5 do Oba — assadas com casca na brasa; outras 2 ficam p/ Farofa)' },
-            { q: 4, u: 'unid.', t: 'de tomates maduros firmes picados (vinagrete — dos 7 do Oba)' },
-            { q: 0.5, u: 'unid.', t: 'de cebola picadinha + cheiro-verde + azeite + vinagre + sal fino (vinagrete)' },
-            { q: 1, u: 'unid.', t: 'de limão Taiti + alho amassado + sal grosso + pimenta-do-reino + orégano (tempero coração/tulipa)' }
-          ],
-          steps: [
-            'Pela manhã (10h00): prepare o vinagrete picando tomates, cebola e cheiro-verde e temperando com azeite, vinagre e sal fino. Leve à geladeira.',
-            'Tempere a tulipa de frango (1 kg) e o coração de frango (800 g) com alho, suco de 1 limão Taiti, azeite, sal, pimenta-do-reino e orégano; deixe marinar na geladeira.',
-            'Às 12h30 (com o Cupim já assando no andar alto desde 11h00): comece assando pão de alho, queijo coalho e metade da linguiça cuiabana (~500 g) na grelha média.',
-            'Asse as tulipas e o coração de frango (em grelha fechada ou espetos) em brasa média por ~20 min virando sempre até dourar por completo (74°C internos).',
-            'Sele o 1º ancho (~1,5 kg) em brasa forte por 4 a 6 min de cada lado com sal grosso; descanse 3 min na tábua e fatie contra as fibras.',
-            'Coloque as 3 bananas-da-terra com casca na beirada da grelha por ~15 min até a casca escurecer e a polpa ficar macia.'
-          ]
-        },
-        {
-          id: 'r_farofa', cat: 'acompanhamentos', shortTitle: 'Farofa 2 Versões', baseGuests: 14,
-          title: 'Farofa Natalina em 2 Versões (com Miúdos do Chester)',
-          badge: 'Com e Sem Banana', temp: 'Fogo médio', time: '30 min',
-          note: 'Usa 200 g de manteiga (dos 500 g do Oba) para ficar úmida e saborosa, 200 g de bacon (dos ~360 g do Carrefour) e 2 bananas-da-terra separadas exclusivamente para a Versão 2.',
-          timers: [
-            { label: 'Cozinhar Miúdos (20m)', min: 20 }
-          ],
-          ingredients: [
-            { q: 1, u: 'kg', t: 'de farinha de mandioca (pedido Atacadão)' },
-            { q: 1, u: 'pacote', t: 'de miúdos do Chester (moela, coração e fígado)' },
-            { q: 200, u: 'g', t: 'de bacon em cubos pequenos (dos ~360 g do Carrefour)' },
-            { q: 200, u: 'g', t: 'de manteiga (dos 500 g do Oba — 140 g na base + 60 g p/ dourar a banana)' },
-            { q: 2, u: 'unid.', t: 'de cebolas grandes picadas (das 6 do Oba) + 4 dentes de alho picados' },
-            { q: 150, u: 'g', t: 'de castanha-de-caju xerém (Carrefour)' },
-            { q: 2, u: 'unid.', t: 'de banana-da-terra em cubos (das 5 do Oba — apenas para Versão 2)' },
-            { q: 1, u: 'maço', t: 'de cheiro-verde picado, sal fino e pimenta-do-reino' }
-          ],
-          steps: [
-            'Quarta 23/12 (após a entrega): limpe e pique bem a moela e o coração do Chester. Cozinhe em água com sal fino por 20 minutos até ficarem macios; escorra e guarde na geladeira. Reserve o fígado cru separado.',
-            'Quinta 24/12 às 18h00: em panela larga, doure os 200 g de bacon na própria gordura até ficar crocante.',
-            'Junte moela e coração pré-cozidos e o fígado picadinho; refogue em fogo alto por 4 minutos.',
-            'Acrescente 140 g de manteiga, cebola e alho e refogue até dourarem bem.',
-            'Misture a castanha-de-caju xerém, adicione a farinha de mandioca aos poucos em fogo médio e toste por 5 minutos mexendo sempre. Finalize com cheiro-verde, sal fino e pimenta-do-reino.',
-            'Divida em DUAS travessas: a primeira já está pronta como Farofa Tradicional (sem banana).',
-            'Na frigideira, derreta os 60 g restantes de manteiga, doure os cubos das 2 bananas-da-terra sem desmanchar e incorpore delicadamente à segunda travessa (Versão com Banana).'
-          ]
-        },
-        {
-          id: 'r_arroz', cat: 'acompanhamentos', shortTitle: 'Arroz Festivo', baseGuests: 14,
-          title: 'Arroz Festivo com Bacon (150 g) e Uva-Passa',
-          badge: 'Ceia', temp: 'Fogo baixo', time: '25 min',
-          note: 'Amêndoas laminadas entram apenas se encontrar no Oba; senão o arroz vai só com bacon bem dourado e uva-passa hidratada.',
-          timers: [
-            { label: 'Hidratar Passas (15m)', min: 15 }
-          ],
-          ingredients: [
-            { q: 700, u: 'g', t: 'de arroz branco (pedido Atacadão)' },
-            { q: 150, u: 'g', t: 'de bacon em cubinhos (dos ~360 g do Carrefour)' },
-            { q: 150, u: 'g', t: 'de uva-passa (pedido Atacadão)' },
-            { q: 120, u: 'g', t: 'de amêndoas laminadas (opcional — só se houver no Oba)' },
-            { q: 50, u: 'g', t: 'de manteiga (dos 100 g de reserva) + 1 col. sopa de óleo' },
-            { q: 0.5, u: 'unid.', t: 'de cebola picadinha (das 6 do Oba) + 3 dentes de alho + cheiro-verde + sal fino' }
-          ],
-          steps: [
-            'Deixe a uva-passa de molho em água morna por 15 minutos e escorra bem (fica macia e brilhante).',
-            'Se tiver amêndoas laminadas, toste-as em frigideira seca em fogo baixo por 2 a 3 min mexendo sempre e reserve.',
-            'Na panela do arroz, frite os 150 g de bacon com 1 colher de óleo até dourar bem. Retire o excesso de gordura se necessário, deixando o sabor no fundo.',
-            'Refogue cebola e alho na panela com o bacon, adicione o arroz, tempere com sal fino e cozinhe com água quente até ficar bem soltinho.',
-            'Salteie rapidamente as uvas-passas nos 50 g de manteiga por 1 minuto.',
-            'Solte o arroz quente com um garfo, incorpore as passas e o cheiro-verde e finalize com as amêndoas tostadas por cima (se houver).'
-          ]
-        },
-        {
-          id: 'r_salpicao', cat: 'acompanhamentos', shortTitle: 'Salpicão Cremoso', baseGuests: 14,
-          title: 'Salpicão Tradicional (Cenoura, Salsão e Maçã Verde)',
-          badge: 'Adiantar 23/12', temp: 'Servir gelado', time: '25 min',
-          timers: [
-            { label: 'Pressão Frango (15m)', min: 15 }
-          ],
-          ingredients: [
-            { q: 1, u: 'kg', t: 'de peito de frango cozido e desfiado (pedido Atacadão)' },
-            { q: 3, u: 'unid.', t: 'de cenouras raladas no ralo grosso (Oba)' },
-            { q: 3, u: 'talos', t: 'de salsão picados bem fininhos (do maço do Oba)' },
-            { q: 2, u: 'unid.', t: 'de maçãs verdes em cubos pequenos + suco de 1 limão Taiti (Oba)' },
-            { q: 150, u: 'g', t: 'de azeitonas picadas (pedido Atacadão)' },
-            { q: 400, u: 'g', t: 'de maionese Hellmann\'s (pedido Atacadão) + 2 col. sopa de azeite' },
-            { q: 1, u: 'pacote', t: 'de batata palha Yoki (servir à parte na hora da ceia)' },
-            { q: 0.5, u: 'maço', t: 'de cheiro-verde picado, sal fino e pimenta-do-reino' }
-          ],
-          steps: [
-            'Quarta 23/12 (após a entrega): cozinhe 1 kg de peito de frango na pressão por 15 minutos com sal fino, alho e folhas/talinhos do salsão. Escorra, desfie ainda morno e guarde na geladeira.',
-            'Quinta 24/12 às 09h00: pique as 2 maçãs verdes em cubos pequenos e misture imediatamente com o suco de 1 limão Taiti para não escurecerem.',
-            'Em tigela grande, una o frango desfiado frio, as 3 cenouras raladas, os 3 talos de salsão picados finos, azeitonas, maçã verde e cheiro-verde.',
-            'Incorpore a maionese Hellmann\'s e um fio de azeite, ajustando sal fino e pimenta-do-reino.',
-            'Cubra bem e leve à geladeira por pelo menos 4 horas. Sirva a batata palha Yoki à parte (ou coloque por cima só na hora de servir).'
-          ]
-        },
-        {
-          id: 'r_batata', cat: 'acompanhamentos', shortTitle: 'Batatas Bolinha (2 kg)', baseGuests: 14,
-          title: 'Batatas Bolinha na Brasa com Alecrim (2 kg)',
-          badge: 'Grelha', temp: 'Brasa média', time: '35 min',
-          timers: [
-            { label: 'Pré-cozinhar Batatas (12m)', min: 12 },
-            { label: 'Batatas Bolinha (25m)', min: 25 }
-          ],
-          ingredients: [
-            { q: 2, u: 'kg', t: 'de batata bolinha bem lavada com casca (pedido Atacadão)' },
-            { q: 60, u: 'ml', t: 'de azeite de oliva' },
-            { q: 50, u: 'g', t: 'de manteiga em cubinhos (dos 100 g de reserva)' },
-            { q: 4, u: 'dentes', t: 'de alho levemente amassados com casca' },
-            { q: 3, u: 'ramos', t: 'de alecrim fresco (Oba), sal grosso moído e pimenta-do-reino' }
-          ],
-          steps: [
-            'Quinta 24/12 às 09h00: cozinhe os 2 kg de batatas bolinha inteiras em água fervente com sal fino por 12 minutos (al dente, firmes) e escorra bem.',
-            'Tempere com azeite, sal grosso, pimenta-do-reino, alho amassado e ramos de alecrim.',
-            'Divida em 2 pacotes grandes de papel-alumínio duplo, espalhando os cubinhos de manteiga por cima antes de fechar bem.',
-            'Às 18h50: leve os pacotes à grelha média por 25 a 30 minutos, virando na metade do tempo.'
-          ]
-        },
-        {
-          id: 'r_caponata', cat: 'entradas', shortTitle: 'Caponata & Pasta', baseGuests: 14,
-          title: 'Caponata (3 Berinjelas) + Pasta de Gorgonzola',
-          badge: 'Fazer Qua 23/12', temp: 'Forno 200°C', time: '50 min',
-          note: 'Todo o gorgonzola (200 g) vai para a pasta com 300 g de cream cheese; não sirva gorgonzola em pedaço na tábua.',
-          timers: [
-            { label: 'Forno Caponata (45m)', min: 45 }
-          ],
-          ingredients: [
-            { q: 3, u: 'unid.', t: 'de berinjelas grandes em cubos médios com casca (2 Atacadão + 1 Oba)' },
-            { q: 3, u: 'unid.', t: 'de tomates maduros firmes sem sementes em cubos (dos 7 do Oba)' },
-            { q: 2, u: 'unid.', t: 'de cebolas grandes fatiadas (das 6 do Oba)' },
-            { q: 6, u: 'dentes', t: 'de alho inteiros descascados' },
-            { q: 150, u: 'g', t: 'de azeitonas fatiadas (pedido Atacadão)' },
-            { q: 180, u: 'ml', t: 'de azeite + 3 col. sopa de vinagre + 2 col. sopa de orégano + sal fino' },
-            { q: 200, u: 'g', t: 'de queijo gorgonzola (Carrefour — vai todo na pasta!)' },
-            { q: 300, u: 'g', t: 'de cream cheese (Carrefour — para a pasta)' }
-          ],
-          steps: [
-            'Em assadeira grande, espalhe as 3 berinjelas em cubos, os 3 tomates sem sementes, 2 cebolas fatiadas, 6 dentes de alho e azeitonas.',
-            'Regue com azeite, vinagre, orégano, sal fino e pimenta-do-reino, misturando bem.',
-            'Asse em forno a 200°C por 40 a 45 minutos, mexendo na metade do tempo até ficar macia e brilhante.',
-            'Deixe esfriar completamente e guarde em pote fechado na geladeira de 23/12 para 24/12.',
-            'Pasta de Gorgonzola: amasse muito bem os 200 g de gorgonzola com um garfo e misture os 300 g de cream cheese, pimenta-do-reino e 1 fio de azeite até ficar lisa e cremosa. Guarde tampada na geladeira.'
-          ]
-        },
-        {
-          id: 'r_mesa_tarde', cat: 'entradas', shortTitle: 'Mesa de Belisquetes', baseGuests: 14,
-          title: 'Mesa de Belisquetes Enxuta (15h00)',
-          badge: 'Montagem 10 min', temp: 'Frio / Ambiente', time: '10 min',
-          note: 'Servir metade, repor só se a mesa esvaziar; o restante fica para o dia 25. Todo o gorgonzola (200 g) vai na pasta — não vai em pedaço na tábua.',
+          id: 'r_almoco', cat: 'carnes', shortTitle: 'Almoço (6 pessoas)',
+          title: 'Almoço na Brasa (6 pessoas — 12h30)',
+          badge: 'Almoço 6p', temp: 'Brasa 12h30', time: '12h30',
+          note: 'O segundo ancho fica para o almoço de 25/12, se precisar. Tulipa (1 kg) e coxinha da asa já vêm temperadas — vão direto para a brasa. Vinagrete sem pimentão.',
           timers: [],
           ingredients: [
-            { q: 250, u: 'g', t: 'de queijo Brie (pedido Atacadão)' },
-            { q: 200, u: 'g', t: 'de queijo Provolone em cubos ou fatias (Carrefour)' },
-            { q: 150, u: 'g', t: 'de queijo Parmesão fatiado/em lascas (não servir os 360 g inteiros; guardar o restante)' },
-            { q: 200, u: 'g', t: 'de salame fatiado (metade — guardar o restante fechado p/ reposição ou dia 25)' },
-            { q: 300, u: 'g', t: 'de mix de castanhas (metade — guardar o restante fechado)' },
-            { q: 170, u: 'g', t: 'de damasco seco (metade do pacote)' },
-            { q: 100, u: 'g', t: 'de nozes (dos 150 g do Atacadão Vale Sul; guardar o resto p/ reposição)' },
-            { q: 200, u: 'g', t: 'de amendoim torrado (dos 300 g do Atacadão Vale Sul; guardar o resto p/ reposição)' },
-            { q: 2, u: 'unid.', t: 'de pães italianos fatiados (Oba) — com Caponata e Pasta de Gorgonzola' },
-            { q: 1, u: 'tigela peq.', t: 'de uvas + 1 tigela pequena de azeitonas (apenas acompanhamento, não item principal)' }
+            '1 ancho (~1,5 kg — 2º ancho fica para 25/12, se precisar)',
+            'Linguiça cuiabana (1 kg)',
+            'Tulipa (1 kg, já temperada)',
+            'Coxinha da asa (já temperada)',
+            'Pão de alho',
+            'Queijo coalho',
+            'Banana-da-terra (3 unidades para o almoço)',
+            'Vinagrete sem pimentão: cebola picada (pronta em pote desde quarta), tomate (picado na hora), azeite, vinagre e sal'
           ],
           steps: [
-            'Retire Brie (~250 g), Provolone (~200 g), porção de Parmesão (~150 g) e Pasta de Gorgonzola da geladeira às 14h30; mantenha os saldos fechados na geladeira para repor só se esvaziar ou usar no dia 25.',
-            'Monte a tábua principal enxuta com Brie, Provolone, Parmesão fatiado/lascas e 200 g de salame.',
-            'Coloque em potinhos: 300 g mix de castanhas, ~170 g damasco, 100 g nozes e 200 g amendoim torrado; sirva uvas e azeitonas em tigelas pequenas apenas como acompanhamento.',
-            'Sirva a Caponata e a Pasta de Gorgonzola acompanhadas dos 2 pães italianos fatiados na hora.'
+            'Quarta 23/12 (tarde): pique a cebola do vinagrete e guarde em pote fechado (o tomate fica para picar na quinta, na churrasqueira).',
+            'Quarta 23/12 (noite): desça tulipa (1 kg), coxinha da asa (as duas já temperadas) e 1 ancho para a geladeira para descongelar.',
+            'Quinta 24/12 às 9h30: carnes, queijo coalho e pão de alho descem na caixa térmica; 3 bananas-da-terra, tomate, cebola do vinagrete, azeite, vinagre e sal grosso descem na caixa seca.',
+            'Às 12h30: asse na brasa o ancho (~1,5 kg), linguiça cuiabana, tulipa e coxinha da asa (direto para a brasa), pão de alho, queijo coalho e as 3 bananas-da-terra.',
+            'Na hora de servir: pique o tomate na churrasqueira e monte o vinagrete sem pimentão com a cebola, azeite, vinagre e sal.'
+          ]
+        },
+        {
+          id: 'r_farofa', cat: 'acompanhamentos', shortTitle: 'Farofa Natalina',
+          title: 'Farofa Natalina (Única · Separar Porção Sem Banana)',
+          badge: 'Pronta Quarta', temp: 'Reaquecer 10–15m', time: 'Reaquecer 19h00',
+          note: 'Farofa única com 3 bananas-da-terra douradas misturadas (separar uma porção SEM banana antes de misturar). Reaquecimento na brasa (sem fogão): SEM TAMPAR, para não amolecer com o vapor! Frigideira de ferro ou travessa de alumínio aberta na beirada da brasa com um pouco de manteiga, mexendo de vez em quando por 10–15 min.',
+          timers: [
+            { label: 'Reaquecer Farofa (12m)', min: 12 }
+          ],
+          ingredients: [
+            'Farinha de mandioca',
+            'Manteiga',
+            'Bacon',
+            'Cebola',
+            'Castanha-de-caju xerém',
+            'Miúdos do chester pré-cozidos e picados (se vierem dentro do chester)',
+            '3 bananas-da-terra douradas (separar uma porção SEM banana antes de misturar)',
+            'Um pouco de manteiga extra (para reaquecer na brasa na quinta)'
+          ],
+          steps: [
+            'Quarta 23/12 (em casa): se vierem miúdos dentro do chester, pré-cozinhe e pique-os.',
+            'Prepare a farofa única com farinha de mandioca, manteiga, bacon, cebola, castanha-de-caju xerém e os miúdos do chester pré-cozidos e picados (se vierem).',
+            'Antes de misturar a banana, separe uma porção SEM banana em recipiente à parte.',
+            'Doure as 3 bananas-da-terra e misture no restante da farofa.',
+            'Quinta 24/12 às 9h30: leve a farofa pronta (com a porção sem banana separada) na caixa seca, e a manteiga na caixa térmica.',
+            'Às 19h00 (na churrasqueira): coloque em frigideira de ferro ou travessa de alumínio ABERTA (sem tampar, para não amolecer com o vapor) na beirada da brasa, com um pouco de manteiga, mexendo de vez em quando por 10–15 min até voltar soltinha e crocante.'
+          ]
+        },
+        {
+          id: 'r_arroz', cat: 'acompanhamentos', shortTitle: 'Arroz Festivo',
+          title: 'Arroz Festivo (Pronto Quarta · Reaquecer Tampado)',
+          badge: 'Ceia', temp: 'Pronto >60°C centro', time: 'Reaquecer 18h30',
+          note: 'Reaquecimento na brasa (sem fogão): travessa de alumínio descartável (ou panela com tampa), borrifar um pouco de água, nozinhas de manteiga e tampar bem vedado com papel alumínio. Brasa indireta por 20–30 min, mexendo uma vez no meio.',
+          timers: [
+            { label: 'Reaquecer Arroz (25m)', min: 25 }
+          ],
+          ingredients: [
+            'Arroz',
+            'Bacon',
+            'Cebola',
+            'Alho',
+            'Uvas-passas',
+            'Amêndoas laminadas',
+            'Cheiro-verde',
+            'Para reaquecer na quinta: um pouco de água e nozinhas de manteiga'
+          ],
+          steps: [
+            'Quarta 23/12 (em casa): deixe o arroz festivo pronto com arroz, bacon, cebola, alho, uvas-passas, amêndoas laminadas e cheiro-verde.',
+            'Quinta 24/12 às 9h30: leve o arroz pronto na caixa seca (e a manteiga na caixa térmica).',
+            'Às 18h30 (na churrasqueira): coloque o arroz em travessa de alumínio descartável (ou panela com tampa), borrife um pouco de água por cima, espalhe nozinhas de manteiga e tampe bem vedado com papel alumínio.',
+            'Leve à brasa indireta por 20–30 min, mexendo uma vez no meio (o vapor reaquece sem ressecar).',
+            'Confirme com o termômetro: pronto acima de 60°C no centro.'
+          ]
+        },
+        {
+          id: 'r_salpicao', cat: 'acompanhamentos', shortTitle: 'Salpicão',
+          title: 'Salpicão Montado (Quarta) + Batata Palha na Hora',
+          badge: 'Pronto Quarta', temp: 'Servir frio', time: 'Finalizar 20h00',
+          note: 'Já desce montado na caixa térmica; batata palha vai separada na caixa seca e entra por cima apenas às 20h00 ao servir.',
+          timers: [],
+          ingredients: [
+            'Peito de frango cozido e desfiado',
+            'Cenoura ralada',
+            'Salsão',
+            'Maçã verde com limão',
+            'Uvas-passas',
+            'Maionese',
+            'Batata palha (colocar só na quinta, ao servir)'
+          ],
+          steps: [
+            'Quarta 23/12 (em casa): cozinhe e desfie o peito de frango.',
+            'Monte o salpicão misturando frango desfiado, cenoura ralada, salsão, maçã verde com limão, uvas-passas e maionese. Guarde na geladeira.',
+            'Quinta 24/12 às 9h30: salpicão desce na caixa térmica; batata palha desce na caixa seca.',
+            'Às 20h00: coloque a batata palha por cima do salpicão na hora de montar a mesa.'
+          ]
+        },
+        {
+          id: 'r_batata', cat: 'acompanhamentos', shortTitle: 'Batatas Bolinha',
+          title: 'Batatas Bolinha Pré-cozidas e Douradas na Brasa',
+          badge: 'Pronto Quarta', temp: 'Brasa indireta', time: 'Finalizar 18h30',
+          note: 'Finalização na brasa (sem fogão): travessa de alumínio ABERTA na brasa indireta até dourar, virando uma vez.',
+          timers: [],
+          ingredients: [
+            'Batatas bolinha pré-cozidas (firmes)',
+            'Alecrim',
+            'Alho',
+            'Azeite',
+            'Sal grosso',
+            'Pimenta-do-reino'
+          ],
+          steps: [
+            'Quarta 23/12 (em casa): pré-cozinhe as batatas bolinha deixando-as firmes.',
+            'Tempere com alecrim, alho, azeite, sal grosso e pimenta-do-reino.',
+            'Quinta 24/12 às 9h30: leve as batatas já temperadas na caixa seca.',
+            'Às 18h30 (na churrasqueira): coloque em travessa de alumínio aberta na brasa indireta até dourar, virando uma vez.'
+          ]
+        },
+        {
+          id: 'r_caponata', cat: 'entradas', shortTitle: 'Caponata & Pasta',
+          title: 'Caponata de Berinjela + Pasta de Gorgonzola',
+          badge: 'Fazer Quarta', temp: 'Servir frias (15h)', time: 'Montar 15h00',
+          note: 'Caponata sem pimentão, serve fria. Gorgonzola entra todo na pasta (sem pedaço na tábua) e as nozes picadas ficam separadas para finalizar na mesa.',
+          timers: [],
+          ingredients: [
+            'Caponata (sem pimentão): 3 berinjelas, tomate, cebola, alho, azeitonas verdes, azeite, vinagre, orégano e sal',
+            'Pasta de gorgonzola: gorgonzola (todo, sem pedaço na tábua), cream cheese e creme de leite',
+            'Nozes picadas (separadas para finalizar a pasta na mesa)'
+          ],
+          steps: [
+            'Quarta 23/12 (em casa): asse a caponata no forno (3 berinjelas, tomate, cebola, alho, azeitonas verdes, azeite, vinagre, orégano e sal — sem pimentão). Guarde em pote fechado na geladeira (serve fria).',
+            'Prepare a pasta de gorgonzola misturando todo o gorgonzola, cream cheese e creme de leite. Separe nozes picadas para finalizar na mesa.',
+            'Quinta 24/12 às 9h30: caponata e pasta de gorgonzola descem na caixa térmica; nozes picadas descem na caixa seca.',
+            'Às 15h00: sirva na mesa de belisquetes finalizando a pasta com as nozes picadas, acompanhadas de torradas e pão italiano fatiado na hora.'
+          ]
+        },
+        {
+          id: 'r_mesa_tarde', cat: 'entradas', shortTitle: 'Mesa de Belisquetes',
+          title: 'Mesa de Belisquetes (15h00)',
+          badge: 'Porcionada Quarta', temp: 'Frio / Ambiente', time: 'Montar 15h00',
+          note: 'Servir metade e deixar o resto fechado para reposição. Gorgonzola vai todo na pasta (não vai em pedaço na tábua). Torradas entram na mesa junto com o pão italiano fatiado na hora.',
+          timers: [],
+          ingredients: [
+            'Brie',
+            'Parmesão (~350 g no total)',
+            'Salame',
+            'Mix de castanhas',
+            'Nozes',
+            'Damasco',
+            'Uva lavada',
+            'Azeitonas',
+            'Caponata de berinjela e Pasta de gorgonzola (com nozes picadas na mesa)',
+            'Torradas e 2 pães italianos (fatiados na hora)'
+          ],
+          steps: [
+            'Quarta 23/12 (em casa): porcione brie, parmesão (~350 g no total), salame, mix de castanhas, nozes, damasco, uva lavada e azeitonas — metade para servir, metade fechada para reposição.',
+            'Quinta 24/12 às 9h30: queijos, salame, uva, azeitonas, caponata e pasta descem na caixa térmica; mix de castanhas, nozes, damasco, torradas e 2 pães italianos descem na caixa seca.',
+            'Às 15h00: monte a mesa servindo metade e mantendo o resto fechado para reposição; fatie o pão italiano na hora e sirva junto com as torradas, caponata e pasta de gorgonzola.'
           ]
         }
       ];
 
-      /* ================= ROTEIRO STEPS (LINKED TO RECIPES — NO INVENTED TIMES ON WED 23/12) ================= */
+      /* ================= ROTEIRO STEPS ================= */
       var STEPS = [
+        /* QUARTA 23/12 — PREPARO EM CASA */
         {
-          id: 's1', day: '22', dayLabel: 'Ter 22/12', baseMin: 18 * 60, fixed: true,
-          title: 'Tirar o Chester do freezer para descongelar na geladeira',
-          desc: 'Coloque o Chester (~3,5 kg) em uma assadeira na parte de baixo da geladeira para descongelar com segurança até quinta-feira.',
-          tag: 'Antecipar', recipes: ['r_chester']
-        },
-        {
-          id: 's2', day: '23', dayLabel: 'Qua 23/12', baseMin: 8 * 60 + 45, fixed: true,
-          title: 'Pagar boleto do aluguel e avisar a portaria',
-          desc: 'Pague o boleto do aluguel e deixe a portaria avisada sobre a entrega do pedido do Atacadão (janela das 9h às 18h).',
+          id: 's1', day: '23', dayLabel: 'Qua 23/12', timeText: 'Manhã',
+          title: 'Compromissos fora, entrega de mercado (9h–18h) e comprar 2 pães italianos',
+          desc: 'Compromissos fora pela manhã; entrega de mercado em casa entre 9h e 18h; comprar 2 pães italianos.',
           tag: 'Manhã', recipes: []
         },
         {
-          id: 's3', day: '23', dayLabel: 'Qua 23/12', baseMin: 10 * 60 + 10, fixed: true,
-          title: 'Consulta da sogra (levar exames)',
-          desc: 'Compromisso da manhã — levar os exames. Os preparos antecipados começam assim que a entrega do Atacadão chegar.',
-          tag: 'Compromisso', recipes: []
+          id: 's2', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 1',
+          title: 'Caponata de berinjela no forno (sem pimentão)',
+          desc: '3 berinjelas, tomate, cebola, alho, azeitonas verdes, azeite, vinagre, orégano e sal. Pote fechado na geladeira; serve fria.',
+          tag: 'Em Casa', recipes: ['r_caponata']
         },
         {
-          id: 's4', day: '23', dayLabel: 'Qua 23/12', baseMin: 11 * 60, fixed: true, timeText: 'Quando chegar (9h–18h)',
-          title: 'Receber entrega do Atacadão — guardar gelados primeiro',
-          desc: 'Assim que chegar, guarde imediatamente os gelados na geladeira: peito de frango, linguiça cuiabana, queijo coalho, brie, parmesão, salame e pão de alho. Depois confira os demais itens.',
-          tag: 'Entrega', recipes: []
+          id: 's3', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 2',
+          title: 'Montar Salpicão',
+          desc: 'Peito de frango cozido e desfiado, cenoura ralada, salsão, maçã verde com limão, uvas-passas e maionese. Batata palha só na quinta, ao servir.',
+          tag: 'Em Casa', recipes: ['r_salpicao']
         },
         {
-          id: 's5', day: '23', dayLabel: 'Qua 23/12', baseMin: 11 * 60 + 1, fixed: true, timeText: 'Após entrega · 1º',
-          title: 'Preparar Caponata de Berinjela no forno (3 berinjelas)',
-          desc: 'Asse 3 berinjelas grandes, 3 tomates, 2 cebolas, alho, azeitonas, azeite, vinagre e orégano (sem pimentão). Deixe esfriar e guarde na geladeira.',
-          tag: 'Adiantar', timerMin: 45, timerLabel: 'Forno Caponata', recipes: ['r_caponata']
+          id: 's4', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 3',
+          title: 'Farofa única pronta (com 3 bananas-da-terra + porção sem banana)',
+          desc: 'Farinha de mandioca, manteiga, bacon, cebola, castanha-de-caju xerém e os miúdos do chester pré-cozidos e picados (se vierem). Separar uma porção SEM banana antes de misturar as 3 bananas-da-terra douradas.',
+          tag: 'Em Casa', recipes: ['r_farofa']
         },
         {
-          id: 's6', day: '23', dayLabel: 'Qua 23/12', baseMin: 11 * 60 + 2, fixed: true, timeText: 'Após entrega · 2º',
-          title: 'Frango do Salpicão desfiado + Miúdos do Chester',
-          desc: 'Cozinhe 1 kg de peito de frango na pressão (15 min) e desfie. Cozinhe moela e coração do Chester picados por 20 min até amaciarem (guarde o fígado cru para dia 24).',
-          tag: 'Adiantar', timerMin: 20, timerLabel: 'Cozimento Frango/Miúdos', recipes: ['r_salpicao', 'r_farofa']
+          id: 's5', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 4',
+          title: 'Deixar Arroz Festivo pronto',
+          desc: 'Arroz, bacon, cebola, alho, uvas-passas, amêndoas laminadas e cheiro-verde.',
+          tag: 'Em Casa', recipes: ['r_arroz']
         },
         {
-          id: 's7', day: '23', dayLabel: 'Qua 23/12', baseMin: 11 * 60 + 3, fixed: true, timeText: 'Após entrega · 3º',
-          title: 'Pasta de Gorgonzola, Glacê do Tender e Manteiga de Ervas',
-          desc: 'Deixe prontos na geladeira: (1) pasta com 200 g gorgonzola + 300 g cream cheese; (2) glacê do tender com calda de abacaxi, açúcar mascavo, cravo e mostarda Dijon; (3) manteiga de ervas do chester (100 g manteiga, alho, alecrim, tomilho e salsinha).',
-          tag: 'Adiantar', recipes: ['r_caponata', 'r_tender', 'r_chester']
+          id: 's6', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 5',
+          title: 'Pré-cozinhar e temperar Batatas Bolinha',
+          desc: 'Pré-cozidas (firmes) e temperadas com alecrim, alho, azeite, sal grosso e pimenta-do-reino.',
+          tag: 'Em Casa', recipes: ['r_batata']
         },
         {
-          id: 's8', day: '23', dayLabel: 'Qua 23/12', baseMin: 18 * 60, fixed: true,
-          title: 'Conferir insumos da churrasqueira e gelar as 24 Heineken',
-          desc: 'Coloque as 24 Heineken para gelar. Separe carvão (16 kg), papel-alumínio, celofane, barbante, acendedor, forma de alumínio (p/ chester), palitos (p/ abacaxi do tender), tábuas, facas e termômetro.',
+          id: 's7', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 6',
+          title: 'Glacê da Paleta pronto (pote na geladeira)',
+          desc: 'Calda do abacaxi em calda, açúcar mascavo, cravo e mostarda escura (usar menos que Dijon, é mais picante/amarga; provar e compensar no açúcar).',
+          tag: 'Em Casa', recipes: ['r_paleta']
+        },
+        {
+          id: 's8', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 7',
+          title: 'Pasta de Gorgonzola pronta',
+          desc: 'Gorgonzola (todo, sem pedaço na tábua), cream cheese e creme de leite. Separar nozes picadas para finalizar na mesa.',
+          tag: 'Em Casa', recipes: ['r_caponata']
+        },
+        {
+          id: 's9', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 8',
+          title: 'Temperar e amarrar Chester (~3,6 kg)',
+          desc: 'Temperado, manteiga de ervas (manteiga, alho, alecrim, tomilho, cheiro-verde) sob a pele, amarrado, em assadeira na geladeira.',
+          tag: 'Em Casa', recipes: ['r_chester']
+        },
+        {
+          id: 's10', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 9',
+          title: 'Temperar e embrulhar Cupim (~2,5 kg em 3 peças)',
+          desc: 'Temperado com alho, sal grosso, pimenta-do-reino e óleo, já embrulhado em celofane e papel alumínio, na geladeira.',
+          tag: 'Em Casa', recipes: ['r_cupim']
+        },
+        {
+          id: 's11', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 10',
+          title: 'Porcionar Mesa de Belisquetes',
+          desc: 'Brie, parmesão (~350 g no total), salame, mix de castanhas, nozes, damasco, uva lavada e azeitonas. Metade para servir, metade fechada para reposição.',
+          tag: 'Em Casa', recipes: ['r_mesa_tarde']
+        },
+        {
+          id: 's12', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 11',
+          title: 'Adiantar Vinagrete do almoço',
+          desc: 'Cebola picada em pote fechado; tomate pica na quinta, na churrasqueira (sem pimentão).',
+          tag: 'Em Casa', recipes: ['r_almoco']
+        },
+        {
+          id: 's13', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 12',
+          title: 'Gelar bebidas e conferir insumos da churrasqueira',
+          desc: 'Colocar cerveja e refrigerante para gelar (já tem bastante). Conferir carvão (2 sacos de 8 kg), papel alumínio, celofane e barbante.',
           tag: 'Logística', recipes: []
         },
         {
-          id: 's9', day: '24a', dayLabel: 'Qui 24/12', baseMin: 9 * 60, fixed: true,
-          title: 'Montar Salpicão e Pré-cozinhar Batatas Bolinha (2 kg)',
-          desc: 'Finalize o salpicão (3 cenouras, 3 talos de salsão, 2 maçãs verdes, 1 kg frango e maionese; batata palha à parte) para gelar bem. Cozinhe 2 kg de batatas bolinha por 12 min (al dente).',
-          tag: 'Cozinha', timerMin: 12, timerLabel: 'Pré-cozinhar Batatas', recipes: ['r_salpicao', 'r_batata']
+          id: 's14', day: '23', dayLabel: 'Qua 23/12', timeText: 'Noite',
+          title: 'Descongelar carnes do almoço e deixar caixas prontas',
+          desc: 'Descer tulipa (1 kg), coxinha da asa — as duas já temperadas — e 1 ancho para a geladeira para descongelar; deixar caixa térmica e caixa seca prontas para quinta.',
+          tag: 'Noite', recipes: ['r_almoco']
+        },
+
+        /* QUINTA 24/12 — MANHÃ E ALMOÇO NA CHURRASQUEIRA */
+        {
+          id: 's15', day: '24a', dayLabel: 'Qui 24/12', timeText: '09h30',
+          title: 'Descer as caixas uma vez só e montar a estação',
+          desc: 'Descer caixa térmica, caixa seca, carvão e bebidas de uma só vez (sem fogão lá embaixo e sem subir e descer). Conferir checklist na aba Caixas.',
+          tag: 'Estação', recipes: []
         },
         {
-          id: 's10', day: '24a', dayLabel: 'Qui 24/12', baseMin: 10 * 60, fixed: true,
-          title: 'Fazer Vinagrete, temperar Almoço e acender a churrasqueira',
-          desc: 'Prepare o vinagrete (sem pimentão) e tempere tulipa (1 kg) e coração de frango (800 g). Acenda o carvão para ter brasa forte às 11h00.',
-          tag: 'Almoço 6p', timerMin: 30, timerLabel: 'Formar Brasa', recipes: ['r_almoco']
+          id: 's16', day: '24a', dayLabel: 'Qui 24/12', timeText: '10h00',
+          title: 'Acender a churrasqueira',
+          desc: 'Preparar a cama de brasa para iniciar o cupim às 10h30.',
+          tag: 'Brasa', recipes: []
         },
         {
-          id: 's11', day: '24a', dayLabel: 'Qui 24/12', baseMin: 11 * 60, fixed: true,
-          title: 'Cupim na Brasa (Peça única ~2,5 kg — Celofane e Alumínio)',
-          desc: 'Sele 5 min por lado na brasa forte, envolva no celofane com alho, alecrim e tomilho + papel-alumínio e suba ao andar alto. Virar a cada 50 min; meta 95°C internos (sem laqueado).',
-          tag: 'Cupim', timerMin: 50, timerLabel: 'Virar Cupim (50m)', recipes: ['r_cupim']
+          id: 's17', day: '24a', dayLabel: 'Qui 24/12', timeText: '10h30',
+          title: 'Cupim embrulhado na brasa baixa/indireta (3 peças)',
+          desc: 'Girar a cada 50–60 min até 95°C internos. Como são 3 peças menores, cozinham mais rápido que peça única — tirar cada uma conforme o termômetro e descansar embrulhado.',
+          tag: 'Cupim', timerMin: 55, timerLabel: 'Girar Cupim (55m)', recipes: ['r_cupim']
         },
         {
-          id: 's12', day: '24a', dayLabel: 'Qui 24/12', baseMin: 12 * 60 + 30, fixed: true,
-          title: 'Servir Almoço na Brasa (6 pessoas)',
-          desc: '1 ancho (~1,5 kg — 2º fica p/ 25/12), metade da linguiça cuiabana (~500 g — guardar metade p/ 25/12), coração (800 g), tulipa (1 kg), pão de alho, coalho, 3 bananas-da-terra e vinagrete.',
+          id: 's18', day: '24a', dayLabel: 'Qui 24/12', timeText: '12h30',
+          title: 'Almoço para 6 pessoas na brasa',
+          desc: '1 ancho (~1,5 kg), linguiça cuiabana, tulipa e coxinha da asa (já temperadas, direto para a brasa), pão de alho, queijo coalho, banana-da-terra e vinagrete sem pimentão montado na hora. O 2º ancho fica para o almoço de 25/12, se precisar.',
           tag: 'Almoço 6p', recipes: ['r_almoco']
         },
+
+        /* QUINTA 24/12 — TARDE E CEIA NA CHURRASQUEIRA */
         {
-          id: 's13', day: '24b', dayLabel: 'Qui 24/12', baseMin: 15 * 60, fixed: false,
-          title: 'Montar Mesa de Belisquetes Enxuta e Repor Carvão',
-          desc: 'Servir metade e guardar o resto fechado p/ repor só se esvaziar (ou dia 25): brie ~250 g, provolone ~200 g, parmesão ~150 g, salame 200 g, mix 300 g, damasco ~170 g, nozes 100 g, amendoim 200 g, uva/azeitonas em tigelas pequenas, caponata e pasta de gorgonzola com os 2 pães italianos. Reponha carvão.',
+          id: 's19', day: '24b', dayLabel: 'Qui 24/12', timeText: '15h00',
+          title: 'Montar Mesa de Belisquetes',
+          desc: 'Servir metade e manter o resto fechado para reposição: brie, parmesão, salame, mix de castanhas, nozes, damasco, uva, azeitonas, caponata e pasta de gorgonzola (finalizar com nozes picadas) com torradas e pão italiano fatiado na hora.',
           tag: 'Tarde', recipes: ['r_mesa_tarde', 'r_caponata']
         },
         {
-          id: 's14', day: '24b', dayLabel: 'Qui 24/12', baseMin: 16 * 60 + 30, fixed: false,
-          title: 'Chester na Brasa Indireta (Sem Celofane) + Checar Cupim',
-          desc: 'Manteiga de ervas sob a pele do peito, cebola e alho na cavidade, coxas amarradas com barbante, azeite e sal na pele. Andar alto em brasa indireta, peito p/ cima e forma de alumínio embaixo (2h30–3h; meta 74°C peito / 80°C coxa). Checar Cupim (95°C).',
-          tag: 'Chester', timerMin: 165, timerLabel: 'Chester Brasa 2h45', recipes: ['r_chester', 'r_cupim']
+          id: 's20', day: '24b', dayLabel: 'Qui 24/12', timeText: '16h30',
+          title: 'Chester na brasa indireta (aberto, sem celofane)',
+          desc: 'Chester (~3,6 kg) na brasa indireta, aberto, sem celofane, até 74°C no peito e 80°C na coxa.',
+          tag: 'Chester', recipes: ['r_chester']
         },
         {
-          id: 's15', day: '24b', dayLabel: 'Qui 24/12', baseMin: 17 * 60 + 30, fixed: false,
-          title: 'Tender com Osso na Brasa Indireta (Sem Alumínio)',
-          desc: 'Rodelas de abacaxi presas com palitos, pincelando glacê (calda de abacaxi, açúcar mascavo, cravo e mostarda Dijon) a cada 15 min (~1h30 total, máx. 2h; meta 60–65°C internos).',
-          tag: 'Tender', timerMin: 90, timerLabel: 'Tender Glacê 1h30', recipes: ['r_tender']
+          id: 's21', day: '24b', dayLabel: 'Qui 24/12', timeText: '17h00',
+          title: 'Paleta defumada (3,782 kg) na brasa indireta (sem alumínio)',
+          desc: 'Paleta já cozida, sem pacote de alumínio. É só aquecer e dourar: meta 60–65°C no centro.',
+          tag: 'Paleta', recipes: ['r_paleta']
         },
         {
-          id: 's16', day: '24b', dayLabel: 'Qui 24/12', baseMin: 18 * 60, fixed: false,
-          title: 'Acompanhamentos na Cozinha (18h00 – 18h50) + Batatas na Brasa',
-          desc: 'Farofa em 2 versões (200 g manteiga + 200 g bacon + miúdos + castanha-de-caju xerém; 2 bananas-da-terra na Versão 2) e Arroz Festivo (150 g bacon + uva-passa + amêndoas se tiver). Coloque os pacotes de Batatas Bolinha (2 kg) na brasa às 18h50.',
-          tag: 'Cozinha', timerMin: 25, timerLabel: 'Batatas Bolinha (25m)', recipes: ['r_farofa', 'r_arroz', 'r_batata']
+          id: 's22', day: '24b', dayLabel: 'Qui 24/12', timeText: '18h15',
+          title: 'Começar o glacê na paleta (pincelar a cada 15 min)',
+          desc: 'Aquecer o pote de glacê na beirada da brasa só para amolecer antes de pincelar e aplicar na paleta a cada 15 min.',
+          tag: 'Glacê', timerMin: 15, timerLabel: 'Pincelar Paleta (15m)', recipes: ['r_paleta'], jumpReheat: true
         },
         {
-          id: 's17', day: '24b', dayLabel: 'Qui 24/12', baseMin: 19 * 60 + 30, fixed: false,
-          title: 'Carnes fora da brasa (Descanso)',
-          desc: 'Retire Chester (74°C peito / 80°C coxa) e Tender (60–65°C, máx. 2h) para descansar cobertos frouxamente. Cupim (95°C) segue descansando embrulhado no celofane e alumínio.',
-          tag: 'Descanso', timerMin: 20, timerLabel: 'Descanso Carnes (20m)', recipes: ['r_cupim', 'r_chester', 'r_tender']
+          id: 's23', day: '24b', dayLabel: 'Qui 24/12', timeText: '18h30',
+          title: 'Reaquecer o Arroz e finalizar as Batatas Bolinha',
+          desc: 'Arroz: travessa de alumínio descartável tampada bem vedada com papel alumínio, água borrifada e nozinhas de manteiga na brasa indireta por 20–30 min (mexer 1x no meio; >60°C no centro). Batatas: travessa aberta na brasa indireta até dourar, virando uma vez.',
+          tag: 'Reaquecer', timerMin: 25, timerLabel: 'Reaquecer Arroz (25m)', recipes: ['r_arroz', 'r_batata'], jumpReheat: true
         },
         {
-          id: 's18', day: '24b', dayLabel: 'Qui 24/12', baseMin: 20 * 60 + 20, fixed: false,
-          title: 'Fatiar, Montar Travessas e Servir Ceia (20h20 – 21h00)',
-          desc: 'Abra o Cupim, reduza o próprio caldo, fatie contra a fibra e regue; trinche o Chester; fatie o Tender e decore com cerejas em calda; sirva batata palha Yoki ao lado do Salpicão. Feliz Natal!',
-          tag: 'Ceia 14p', recipes: ['r_cupim', 'r_chester', 'r_tender', 'r_salpicao']
+          id: 's24', day: '24b', dayLabel: 'Qui 24/12', timeText: '19h00',
+          title: 'Reaquecer Farofa (aberta) + última pincelada de glacê + dourar Chester',
+          desc: 'Farofa: SEM tampar, frigideira de ferro ou travessa de alumínio aberta na beirada da brasa com um pouco de manteiga, mexendo por 10–15 min. Última pincelada de glacê na paleta e dourar o chester.',
+          tag: 'Finalização', timerMin: 12, timerLabel: 'Reaquecer Farofa (12m)', recipes: ['r_farofa', 'r_paleta', 'r_chester'], jumpReheat: true
+        },
+        {
+          id: 's25', day: '24b', dayLabel: 'Qui 24/12', timeText: '19h30',
+          title: 'Retirar as carnes e descansar 15–20 min cobertas',
+          desc: 'Retire o chester (74°C peito / 80°C coxa) e a paleta (60–65°C centro) para descansar 15–20 min cobertas (cupim já descansando embrulhado).',
+          tag: 'Descanso', timerMin: 15, timerLabel: 'Descanso Carnes (15m)', recipes: ['r_cupim', 'r_chester', 'r_paleta']
+        },
+        {
+          id: 's26', day: '24b', dayLabel: 'Qui 24/12', timeText: '20h00',
+          title: 'Fatiar carnes, montar travessas e batata palha no salpicão',
+          desc: 'Fatie cupim, chester e paleta, monte todas as travessas e coloque a batata palha por cima do salpicão.',
+          tag: 'Montagem', recipes: ['r_cupim', 'r_chester', 'r_paleta', 'r_salpicao']
+        },
+        {
+          id: 's27', day: '24b', dayLabel: 'Qui 24/12', timeText: '20h20–21h',
+          title: 'Servir a Ceia de Natal (14 pessoas)',
+          desc: 'Tudo quente e montado na mesa — Feliz Natal!',
+          tag: 'Ceia 14p', recipes: []
         }
       ];
 
-      /* ================= SHOPPING LIST BY STOP (33 INDIVIDUAL CARDS — NO ALREADY-BOUGHT ITEMS) ================= */
+      /* ================= CHECKLIST DAS CAIXAS (QUARTA + QUINTA 9H30) ================= */
       var DEFAULT_SHOPPING = [
-        /* Parada 1: Oba (Terça 22/12) — 14 cards */
-        { id: 'sh01', sector: 'Oba (Terça 22/12)', name: 'Tomate (7 unidades)', usage: 'Caponata (3 un.) e Vinagrete sem pimentão (4 un.)', done: false, price: '' },
-        { id: 'sh02', sector: 'Oba (Terça 22/12)', name: 'Cenoura (3 unidades)', usage: 'Salpicão Cremoso', done: false, price: '' },
-        { id: 'sh03', sector: 'Oba (Terça 22/12)', name: 'Cebola (6 unidades)', usage: 'Caponata (2), Farofa (2), Chester (1), Arroz (1/2) e Vinagrete (1/2)', done: false, price: '' },
-        { id: 'sh04', sector: 'Oba (Terça 22/12)', name: 'Limão Taiti (2 unidades)', usage: 'Salpicão (maçã verde) e tempero do Almoço', done: false, price: '' },
-        { id: 'sh05', sector: 'Oba (Terça 22/12)', name: 'Banana-da-terra (5 unidades)', usage: 'Almoço na brasa (3 un.) e Farofa Versão 2 (2 un.)', done: false, price: '' },
-        { id: 'sh06', sector: 'Oba (Terça 22/12)', name: 'Maçã verde (2 unidades)', usage: 'Salpicão Cremoso', done: false, price: '' },
-        { id: 'sh07', sector: 'Oba (Terça 22/12)', name: 'Berinjela grande (+1 unidade)', usage: 'Soma às 2 do pedido Atacadão = 3 berinjelas p/ Caponata', done: false, price: '' },
-        { id: 'sh08', sector: 'Oba (Terça 22/12)', name: 'Salsão (1 maço)', usage: 'Salpicão Cremoso (3 talos)', done: false, price: '' },
-        { id: 'sh09', sector: 'Oba (Terça 22/12)', name: 'Alecrim (1 maço)', usage: 'Cupim, Chester e Batatas Bolinha', done: false, price: '' },
-        { id: 'sh10', sector: 'Oba (Terça 22/12)', name: 'Tomilho (1 maço)', usage: 'Cupim e Chester', done: false, price: '' },
-        { id: 'sh11', sector: 'Oba (Terça 22/12)', name: 'Pão italiano (2 unidades)', usage: 'Mesa de belisquetes (com Caponata e Pasta de Gorgonzola)', done: false, price: '' },
-        { id: 'sh12', sector: 'Oba (Terça 22/12)', name: 'Tulipa de frango (1 kg)', usage: 'Almoço na brasa (6 pessoas)', done: false, price: '' },
-        { id: 'sh13', sector: 'Oba (Terça 22/12)', name: 'Manteiga (500 g)', usage: '200 g Farofa, 100 g Chester (ervas), 100 g reserva p/ Batatas, Arroz e finalizações', done: false, price: '' },
-        { id: 'sh14', sector: 'Oba (Terça 22/12)', name: 'Amêndoas laminadas (200 g — se tiver)', usage: 'Opcional p/ Arroz Festivo (senão arroz vai só com uva-passa)', done: false, price: '' },
+        /* Quarta 23/12 — Pendências (2) */
+        { id: 'cx01', sector: 'Quarta 23/12 — Pendências', name: 'Comprar 2 pães italianos', usage: 'Quarta de manhã — para a mesa de belisquetes das 15h', done: false },
+        { id: 'cx02', sector: 'Quarta 23/12 — Pendências', name: 'Receber entrega de mercado em casa (9h–18h)', usage: 'Quarta 23/12', done: false },
 
-        /* Parada 2: Carrefour (Terça 22/12 — Retirada) — 6 cards */
-        { id: 'sh15', sector: 'Carrefour (Terça 22/12 — Retirada)', name: 'Provolone (~200 g)', usage: 'Mesa de belisquetes (tábua)', done: false, price: '' },
-        { id: 'sh16', sector: 'Carrefour (Terça 22/12 — Retirada)', name: 'Gorgonzola (~200 g)', usage: 'Vai todo para a Pasta de Gorgonzola (não vai em pedaço na tábua)', done: false, price: '' },
-        { id: 'sh17', sector: 'Carrefour (Terça 22/12 — Retirada)', name: 'Cream cheese (300 g)', usage: 'Pasta de Gorgonzola', done: false, price: '' },
-        { id: 'sh18', sector: 'Carrefour (Terça 22/12 — Retirada)', name: 'Bacon (~360 g)', usage: '200 g Farofa + 150 g Arroz Festivo (total 350 g)', done: false, price: '' },
-        { id: 'sh19', sector: 'Carrefour (Terça 22/12 — Retirada)', name: 'Coração de frango (800 g)', usage: 'Almoço na brasa (6 pessoas)', done: false, price: '' },
-        { id: 'sh20', sector: 'Carrefour (Terça 22/12 — Retirada)', name: 'Castanha-de-caju xerém (150 g)', usage: 'Farofa em 2 versões', done: false, price: '' },
+        /* Caixa Térmica — Quinta 9h30 (18) */
+        { id: 'cx03', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Chester (~3,6 kg)', usage: 'Temperado com manteiga de ervas sob a pele e amarrado', done: false },
+        { id: 'cx04', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Cupim embrulhado (~2,5 kg em 3 peças)', usage: 'Temperado e já embalado em celofane e papel alumínio', done: false },
+        { id: 'cx05', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Paleta suína cozida e defumada (3,782 kg)', usage: 'Entra 17h00 na brasa indireta sem alumínio', done: false },
+        { id: 'cx06', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Ancho (1 peça ~1,5 kg)', usage: 'Almoço 12h30 (2º ancho fica para 25/12, se precisar)', done: false },
+        { id: 'cx07', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Linguiça cuiabana (1 kg)', usage: 'Almoço 12h30', done: false },
+        { id: 'cx08', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Tulipa de frango (1 kg, já temperada)', usage: 'Almoço 12h30 — direto para a brasa', done: false },
+        { id: 'cx09', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Coxinha da asa (já temperada)', usage: 'Almoço 12h30 — direto para a brasa', done: false },
+        { id: 'cx10', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Queijo coalho', usage: 'Almoço 12h30', done: false },
+        { id: 'cx11', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Pão de alho', usage: 'Almoço 12h30', done: false },
+        { id: 'cx12', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Caponata de berinjela (pote fechado)', usage: 'Mesa das 15h — serve fria (sem pimentão)', done: false },
+        { id: 'cx13', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Pasta de gorgonzola', usage: 'Mesa das 15h (finalizar com nozes picadas na mesa)', done: false },
+        { id: 'cx14', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Salpicão montado', usage: 'Ceia — batata palha só às 20h00', done: false },
+        { id: 'cx15', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Glacê da paleta (pote)', usage: 'Aquecer na beirada da brasa às 18h15', done: false },
+        { id: 'cx16', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Queijos porcionados (Brie e Parmesão ~350 g)', usage: 'Mesa das 15h — metade p/ servir, metade p/ reposição', done: false },
+        { id: 'cx17', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Salame (porcionado)', usage: 'Mesa das 15h — metade p/ servir, metade p/ reposição', done: false },
+        { id: 'cx18', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Uva lavada', usage: 'Mesa das 15h', done: false },
+        { id: 'cx19', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Azeitonas', usage: 'Mesa das 15h', done: false },
+        { id: 'cx20', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Manteiga', usage: 'Para reaquecer arroz (18h30) e farofa (19h00)', done: false },
 
-        /* Parada 3: Atacadão Vale Sul (Terça noite — Secos) — 6 cards */
-        { id: 'sh21', sector: 'Atacadão Vale Sul (Terça noite — Secos)', name: 'Abacaxi em calda (1 lata)', usage: 'Tender com osso (rodelas com palitos + calda no glacê)', done: false, price: '' },
-        { id: 'sh22', sector: 'Atacadão Vale Sul (Terça noite — Secos)', name: 'Cerejas em calda (1 vidro)', usage: 'Decoração do Tender com osso', done: false, price: '' },
-        { id: 'sh23', sector: 'Atacadão Vale Sul (Terça noite — Secos)', name: 'Nozes (150 g)', usage: 'Mesa de belisquetes (servir 100 g; guardar saldo p/ repor)', done: false, price: '' },
-        { id: 'sh24', sector: 'Atacadão Vale Sul (Terça noite — Secos)', name: 'Amendoim torrado (300 g)', usage: 'Mesa de belisquetes (servir 200 g; guardar saldo p/ repor)', done: false, price: '' },
-        { id: 'sh25', sector: 'Atacadão Vale Sul (Terça noite — Secos)', name: 'Açúcar mascavo (se faltar)', usage: 'Glacê do Tender', done: false, price: '' },
-        { id: 'sh26', sector: 'Atacadão Vale Sul (Terça noite — Secos)', name: 'Cravo-da-índia (se faltar)', usage: 'Glacê do Tender com osso', done: false, price: '' },
+        /* Caixa Seca — Quinta 9h30 (22) */
+        { id: 'cx21', sector: 'Caixa Seca (Quinta 9h30)', name: 'Farofa pronta (com banana + porção sem banana)', usage: 'Reaquecer aberta na beirada da brasa às 19h00', done: false },
+        { id: 'cx22', sector: 'Caixa Seca (Quinta 9h30)', name: 'Arroz festivo pronto', usage: 'Reaquecer tampado na brasa indireta às 18h30', done: false },
+        { id: 'cx23', sector: 'Caixa Seca (Quinta 9h30)', name: 'Batatas bolinha pré-cozidas e temperadas', usage: 'Dourar em travessa aberta às 18h30', done: false },
+        { id: 'cx24', sector: 'Caixa Seca (Quinta 9h30)', name: 'Mix de castanhas', usage: 'Mesa das 15h (metade p/ servir, metade fechada)', done: false },
+        { id: 'cx25', sector: 'Caixa Seca (Quinta 9h30)', name: 'Nozes (mesa + nozes picadas p/ pasta)', usage: 'Mesa das 15h e finalização da pasta de gorgonzola', done: false },
+        { id: 'cx26', sector: 'Caixa Seca (Quinta 9h30)', name: 'Damasco', usage: 'Mesa das 15h (metade p/ servir, metade fechada)', done: false },
+        { id: 'cx27', sector: 'Caixa Seca (Quinta 9h30)', name: '2 pães italianos', usage: 'Fatiar na hora às 15h00', done: false },
+        { id: 'cx28', sector: 'Caixa Seca (Quinta 9h30)', name: 'Torradas', usage: 'Compradas — entram na mesa das 15h00', done: false },
+        { id: 'cx29', sector: 'Caixa Seca (Quinta 9h30)', name: 'Banana-da-terra (3 para o almoço)', usage: 'Almoço na brasa às 12h30', done: false },
+        { id: 'cx30', sector: 'Caixa Seca (Quinta 9h30)', name: 'Tomate e cebola do vinagrete', usage: 'Cebola já picada em pote; tomate pica na hora (sem pimentão)', done: false },
+        { id: 'cx31', sector: 'Caixa Seca (Quinta 9h30)', name: 'Batata palha', usage: 'Colocar por cima do salpicão às 20h00', done: false },
+        { id: 'cx32', sector: 'Caixa Seca (Quinta 9h30)', name: 'Azeite', usage: 'Vinagrete e finalizações', done: false },
+        { id: 'cx33', sector: 'Caixa Seca (Quinta 9h30)', name: 'Vinagre', usage: 'Vinagrete do almoço', done: false },
+        { id: 'cx34', sector: 'Caixa Seca (Quinta 9h30)', name: 'Sal grosso', usage: 'Ancho e ajustes na churrasqueira', done: false },
+        { id: 'cx35', sector: 'Caixa Seca (Quinta 9h30)', name: 'Facas', usage: 'Tomate do vinagrete, pão italiano e corte das carnes', done: false },
+        { id: 'cx36', sector: 'Caixa Seca (Quinta 9h30)', name: 'Tábuas', usage: 'Almoço, mesa de belisquetes e corte das carnes', done: false },
+        { id: 'cx37', sector: 'Caixa Seca (Quinta 9h30)', name: 'Travessas', usage: 'Montagem final às 20h00', done: false },
+        { id: 'cx38', sector: 'Caixa Seca (Quinta 9h30)', name: 'Travessas de alumínio descartáveis', usage: 'Reaquecer arroz (tampado), farofa (aberta) e batatas (aberta)', done: false },
+        { id: 'cx39', sector: 'Caixa Seca (Quinta 9h30)', name: 'Termômetro culinário de espeto', usage: 'Cupim 95°C, Chester 74°C/80°C, Paleta 60–65°C, Arroz >60°C', done: false },
+        { id: 'cx40', sector: 'Caixa Seca (Quinta 9h30)', name: 'Papel alumínio', usage: 'Vedar arroz no reaquecimento e cobrir carnes no descanso', done: false },
+        { id: 'cx41', sector: 'Caixa Seca (Quinta 9h30)', name: 'Barbante', usage: 'Reserva na estação', done: false },
+        { id: 'cx42', sector: 'Caixa Seca (Quinta 9h30)', name: 'Acendedor', usage: 'Acender a churrasqueira às 10h00', done: false },
 
-        /* Parada 4: Conferir na Despensa — 7 cards */
-        { id: 'sh27', sector: 'Conferir na Despensa', name: 'Azeite', usage: 'Chester, Cupim, Caponata, Vinagrete, Batatas, Pasta e Almoço', done: false, price: '' },
-        { id: 'sh28', sector: 'Conferir na Despensa', name: 'Vinagre', usage: 'Caponata e Vinagrete', done: false, price: '' },
-        { id: 'sh29', sector: 'Conferir na Despensa', name: 'Óleo', usage: 'Arroz Festivo e refogados', done: false, price: '' },
-        { id: 'sh30', sector: 'Conferir na Despensa', name: 'Sal grosso', usage: 'Cupim (~2,5 kg), Ancho, Almoço e Batatas', done: false, price: '' },
-        { id: 'sh31', sector: 'Conferir na Despensa', name: 'Sal fino', usage: 'Chester (pele), Arroz, Farofa, Salpicão, Caponata e Vinagrete', done: false, price: '' },
-        { id: 'sh32', sector: 'Conferir na Despensa', name: 'Pimenta-do-reino', usage: 'Cupim, Chester, Almoço, Farofa, Salpicão e Pasta', done: false, price: '' },
-        { id: 'sh33', sector: 'Conferir na Despensa', name: 'Orégano', usage: 'Caponata, Azeitonas e tempero da Tulipa', done: false, price: '' }
+        /* À Parte — Carvão e Bebidas (2) */
+        { id: 'cx43', sector: 'À Parte (Carvão e Bebidas)', name: 'Carvão (2 sacos de 8 kg)', usage: '16 kg no total — desce separado', done: false },
+        { id: 'cx44', sector: 'À Parte (Carvão e Bebidas)', name: 'Bebidas geladas (cerveja e refrigerante)', usage: 'Desce separado das caixas', done: false }
       ];
 
       var STOP_ORDER = [
-        'Oba (Terça 22/12)',
-        'Carrefour (Terça 22/12 — Retirada)',
-        'Atacadão Vale Sul (Terça noite — Secos)',
-        'Conferir na Despensa',
-        'Extras'
+        'Quarta 23/12 — Pendências',
+        'Caixa Térmica (Quinta 9h30)',
+        'Caixa Seca (Quinta 9h30)',
+        'À Parte (Carvão e Bebidas)'
       ];
 
       var TIMER_PRESETS = [
-        { label: 'Selar Cupim (5m)', min: 5 },
-        { label: 'Virar Cupim (50m)', min: 50 },
-        { label: 'Cupim 2,5kg (4h30)', min: 270 },
-        { label: 'Chester Brasa 2h45', min: 165 },
-        { label: 'Tender Glacê 1h30', min: 90 },
-        { label: 'Regar Tender 15m', min: 15 },
-        { label: 'Batatas Bolinha (25m)', min: 25 },
+        { label: 'Girar Cupim (55m)', min: 55 },
+        { label: 'Pincelar Paleta (15m)', min: 15 },
+        { label: 'Reaquecer Arroz (25m)', min: 25 },
+        { label: 'Reaquecer Farofa (12m)', min: 12 },
+        { label: 'Descanso Carnes (15m)', min: 15 },
         { label: 'Descanso Carnes (20m)', min: 20 }
       ];
 
@@ -1677,7 +1615,6 @@
         { id: 'rXgkf-VWsnw', title: 'Receita de Cupim na Churrasqueira', channel: 'TV Churrasco', tag: 'Cupim' },
         { id: 'CfntledHkCQ', title: 'Chester na Churrasqueira com Glaze e Farofa', channel: 'Netão Bom Beef', tag: 'Chester' },
         { id: 'f2nao1HPbZ8', title: 'Chester na Churrasqueira (Natal)', channel: 'Doutor Churras', tag: 'Chester' },
-        { id: 'br1FM_r0Qes', title: 'Tender na Churrasqueira', channel: 'Doutor Churrasko', tag: 'Tender' },
         { id: 't1k59uaQNbA', title: 'Farofa de Banana-da-Terra com Bacon', channel: 'Receitas que Amo', tag: 'Farofa' },
         { id: 'XIbvY_or6GE', title: 'Salpicão de Frango Cremoso de Natal', channel: 'Isamara Amâncio', tag: 'Salpicão' },
         { id: 'VKTSugbUhLg', title: 'Caponata de Berinjela Fácil', channel: 'Ana Zambrin', tag: 'Entrada' }
@@ -1691,7 +1628,7 @@
       /* ================= STATE ================= */
       function cloneDefaultShopping() {
         return DEFAULT_SHOPPING.map(function (it) {
-          return { id: it.id, sector: it.sector, name: it.name, usage: it.usage || '', done: !!it.done, price: it.price || '' };
+          return { id: it.id, sector: it.sector, name: it.name, usage: it.usage || '', done: !!it.done };
         });
       }
 
@@ -1701,8 +1638,6 @@
         dayFilter: 'all',
         recipeCat: 'all',
         shopSector: 'all',
-        ceiaOffsetMin: 0,
-        guests: 14,
         doneSteps: {},
         checkedIngs: {},
         checkedMethodSteps: {},
@@ -1720,8 +1655,6 @@
           var parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
             state.theme = parsed.theme === 'dark' ? 'dark' : 'light';
-            state.ceiaOffsetMin = Number(parsed.ceiaOffsetMin) || 0;
-            state.guests = Math.max(2, Math.min(60, Number(parsed.guests) || 14));
             state.doneSteps = parsed.doneSteps && typeof parsed.doneSteps === 'object' ? parsed.doneSteps : {};
             state.checkedIngs = parsed.checkedIngs && typeof parsed.checkedIngs === 'object' ? parsed.checkedIngs : {};
             state.checkedMethodSteps = parsed.checkedMethodSteps && typeof parsed.checkedMethodSteps === 'object' ? parsed.checkedMethodSteps : {};
@@ -1744,8 +1677,6 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             theme: state.theme,
-            ceiaOffsetMin: state.ceiaOffsetMin,
-            guests: state.guests,
             doneSteps: state.doneSteps,
             checkedIngs: state.checkedIngs,
             checkedMethodSteps: state.checkedMethodSteps,
@@ -1766,33 +1697,6 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
-      }
-
-      function formatBRL(num) {
-        var n = Number(num) || 0;
-        var fixed = n.toFixed(2).split('.');
-        var intPart = fixed[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-        return 'R$ ' + intPart + ',' + fixed[1];
-      }
-
-      function formatMinutesClock(totalMin) {
-        var m = ((totalMin % 1440) + 1440) % 1440;
-        var hh = Math.floor(m / 60);
-        var mm = m % 60;
-        return (hh < 10 ? '0' : '') + hh + 'h' + (mm < 10 ? '0' : '') + mm;
-      }
-
-      function getStepTimeLabel(st) {
-        if (st.timeText) return st.timeText;
-        var mins = st.fixed ? st.baseMin : (st.baseMin + state.ceiaOffsetMin);
-        return formatMinutesClock(mins);
-      }
-
-      function formatQty(val, isFixed) {
-        var scaled = isFixed ? val : val * (state.guests / 14);
-        if (scaled >= 100) return String(Math.round(scaled));
-        if (Math.abs(scaled - Math.round(scaled)) < 0.05) return String(Math.round(scaled));
-        return scaled.toFixed(1).replace('.', ',');
       }
 
       var toastTimer = null;
@@ -1961,7 +1865,6 @@
 
         var nextBox = document.getElementById('nextStepBox');
         if (nextStep) {
-          var nClock = getStepTimeLabel(nextStep);
           var nRecipeBtns = '';
           if (nextStep.recipes && nextStep.recipes.length > 0) {
             for (var nr = 0; nr < nextStep.recipes.length; nr++) {
@@ -1972,18 +1875,21 @@
             }
           }
           var nTimerBtn = nextStep.timerMin
-            ? '<button type="button" class="btn btn-sm btn-gold" data-start-timer="' + nextStep.timerMin + '" data-timer-label="' + esc(nextStep.timerLabel || nextStep.title) + '">' + esc(nextStep.timerLabel || ('Timer ' + nextStep.timerMin + 'm')) + '</button>'
+            ? '<button type="button" class="btn btn-sm btn-gold" data-start-timer="' + nextStep.timerMin + '" data-timer-label="' + esc(nextStep.timerLabel || nextStep.title) + '">' + esc(nextStep.timerLabel) + '</button>'
+            : '';
+          var nReheatBtn = nextStep.jumpReheat
+            ? '<button type="button" class="btn btn-sm btn-soft" data-jump-reheat="1">Como reaquecer</button>'
             : '';
 
           nextBox.innerHTML =
             '<div class="next-step-card">' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap">' +
-                '<span class="badge badge-crimson">PRÓXIMA ETAPA &middot; ' + esc(nextStep.dayLabel) + ' &middot; ' + esc(nClock) + '</span>' +
+                '<span class="badge badge-crimson">PRÓXIMA ETAPA &middot; ' + esc(nextStep.dayLabel) + ' &middot; ' + esc(nextStep.timeText) + '</span>' +
                 '<button type="button" class="btn btn-sm" data-toggle-step="' + nextStep.id + '">Marcar concluída</button>' +
               '</div>' +
               '<div style="font-weight:800;font-size:15.5px;margin-bottom:3px">' + esc(nextStep.title) + '</div>' +
               '<div class="muted" style="margin-bottom:9px">' + esc(nextStep.desc) + '</div>' +
-              '<div class="btn-row">' + nRecipeBtns + nTimerBtn + '</div>' +
+              '<div class="btn-row">' + nRecipeBtns + nTimerBtn + nReheatBtn + '</div>' +
             '</div>';
         } else {
           nextBox.innerHTML =
@@ -1997,7 +1903,6 @@
           var st = STEPS[k];
           if (state.dayFilter !== 'all' && st.day !== state.dayFilter) continue;
           var isDone = !!state.doneSteps[st.id];
-          var clock = getStepTimeLabel(st);
           var hasRecipe = st.recipes && st.recipes.length > 0;
           var primaryRecId = hasRecipe ? st.recipes[0] : '';
 
@@ -2015,7 +1920,10 @@
             }
           }
           if (st.timerMin) {
-            actionBtns += '<button type="button" class="btn btn-sm btn-gold" data-start-timer="' + st.timerMin + '" data-timer-label="' + esc(st.timerLabel || st.title) + '">' + esc(st.timerLabel || ('Timer ' + st.timerMin + ' min')) + '</button>';
+            actionBtns += '<button type="button" class="btn btn-sm btn-gold" data-start-timer="' + st.timerMin + '" data-timer-label="' + esc(st.timerLabel || st.title) + '">' + esc(st.timerLabel) + '</button>';
+          }
+          if (st.jumpReheat) {
+            actionBtns += '<button type="button" class="btn btn-sm" data-jump-reheat="1">Como reaquecer</button>';
           }
 
           html +=
@@ -2026,7 +1934,7 @@
               '<div class="step-body">' +
                 '<div class="' + (hasRecipe ? 'step-clickable-area' : '') + '"' + (hasRecipe ? ' data-jump-recipe="' + primaryRecId + '"' : '') + '>' +
                   '<div class="step-meta">' +
-                    '<span class="step-time">' + esc(clock) + '</span>' +
+                    '<span class="step-time">' + esc(st.timeText) + '</span>' +
                     '<span class="badge badge-pine">' + esc(st.dayLabel) + '</span>' +
                     '<span class="badge badge-gold">' + esc(st.tag) + '</span>' +
                   '</div>' +
@@ -2042,14 +1950,6 @@
         }
         document.getElementById('roteiroList').innerHTML = html;
       }
-
-      document.getElementById('ceiaTimeSelect').addEventListener('change', function (e) {
-        state.ceiaOffsetMin = Number(e.target.value) || 0;
-        saveState();
-        renderRoteiro();
-        renderGrillMap();
-        showToast('Horários da ceia e mapa da grelha recalculados');
-      });
 
       document.getElementById('dayFilterChips').addEventListener('click', function (e) {
         var chip = e.target.closest('.chip');
@@ -2077,6 +1977,11 @@
           showToast('Cronômetro iniciado: ' + lbl);
           return;
         }
+        var reheat = e.target.closest('[data-jump-reheat]');
+        if (reheat) {
+          switchTab('ferramentas');
+          return;
+        }
         var jump = e.target.closest('[data-jump-recipe]');
         if (jump) {
           openRecipeFromRoteiro(jump.getAttribute('data-jump-recipe'));
@@ -2088,13 +1993,11 @@
 
       /* ================= TAB 2: RECEITAS ================= */
       function renderRecipes() {
-        document.getElementById('guestsDisplay').textContent = 'Ceia: ' + state.guests + ' pessoas';
         var html = '';
         for (var i = 0; i < RECIPES.length; i++) {
           var r = RECIPES[i];
           if (state.recipeCat !== 'all' && r.cat !== state.recipeCat) continue;
           var isOpen = !!state.openRecipes[r.id];
-          var isFixed = !!r.fixedGuests;
 
           var ingHtml = '';
           for (var j = 0; j < r.ingredients.length; j++) {
@@ -2106,7 +2009,7 @@
                 '<span class="check-btn' + (checked ? ' checked' : '') + '" style="width:22px;height:22px;border-radius:6px;margin-top:1px">' +
                   (checked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : '') +
                 '</span>' +
-                '<span><strong>' + esc(formatQty(ing.q, isFixed)) + ' ' + esc(ing.u) + '</strong> ' + esc(ing.t) + '</span>' +
+                '<span>' + esc(ing) + '</span>' +
               '</li>';
           }
 
@@ -2135,7 +2038,6 @@
           }
 
           var noteBox = r.note ? '<div class="recipe-note">' + esc(r.note) + '</div>' : '';
-          var portionLabel = isFixed ? '6 pessoas (Almoço)' : state.guests + ' pessoas (Ceia)';
 
           html +=
             '<article class="recipe-card' + (isOpen ? ' open' : '') + '" id="rcard_' + r.id + '">' +
@@ -2154,7 +2056,7 @@
               '<div class="recipe-body">' +
                 noteBox +
                 timerRow +
-                '<p class="muted" style="margin:10px 0 4px;font-weight:700">Ingredientes (para ' + portionLabel + ' — toque para marcar):</p>' +
+                '<p class="muted" style="margin:10px 0 4px;font-weight:700">Ingredientes (toque para marcar):</p>' +
                 '<ul class="ing-list">' + ingHtml + '</ul>' +
                 '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 4px">' +
                   '<p class="muted" style="margin:0;font-weight:700">Passo a passo (toque para concluir cada etapa):</p>' +
@@ -2166,24 +2068,6 @@
         }
         document.getElementById('recipesList').innerHTML = html;
       }
-
-      document.getElementById('btnGuestsMinus').addEventListener('click', function () {
-        if (state.guests > 2) {
-          state.guests -= 1;
-          saveState();
-          renderRecipes();
-          renderShopping();
-        }
-      });
-
-      document.getElementById('btnGuestsPlus').addEventListener('click', function () {
-        if (state.guests < 60) {
-          state.guests += 1;
-          saveState();
-          renderRecipes();
-          renderShopping();
-        }
-      });
 
       document.getElementById('recipeCatChips').addEventListener('click', function (e) {
         var chip = e.target.closest('.chip');
@@ -2240,24 +2124,27 @@
         }
       });
 
-      /* ================= TAB 3: COMPRAS POR PARADA ================= */
-      function getCartTotal() {
-        var sum = 0;
-        for (var i = 0; i < state.shopping.length; i++) {
-          var p = parseFloat(String(state.shopping[i].price || '').replace(',', '.'));
-          if (!isNaN(p) && p > 0) sum += p;
-        }
-        return sum;
-      }
-
+      /* ================= TAB 3: CAIXAS & CHECKLIST ================= */
       function updateShopStats() {
         var total = state.shopping.length;
         var done = 0;
-        for (var i = 0; i < total; i++) if (state.shopping[i].done) done++;
-        var sum = getCartTotal();
+        var termTot = 0, termDone = 0;
+        var secaTot = 0, secaDone = 0;
+
+        for (var i = 0; i < total; i++) {
+          var it = state.shopping[i];
+          if (it.done) done++;
+          if (it.sector === 'Caixa Térmica (Quinta 9h30)') {
+            termTot++;
+            if (it.done) termDone++;
+          } else if (it.sector === 'Caixa Seca (Quinta 9h30)') {
+            secaTot++;
+            if (it.done) secaDone++;
+          }
+        }
         document.getElementById('shopCountStat').textContent = done + '/' + total;
-        document.getElementById('shopTotalStat').textContent = formatBRL(sum);
-        document.getElementById('shopPerPersonStat').textContent = formatBRL(state.guests ? sum / state.guests : 0);
+        document.getElementById('shopTermicaStat').textContent = termDone + '/' + termTot;
+        document.getElementById('shopSecaStat').textContent = secaDone + '/' + secaTot;
       }
 
       function getOrderedSectors(groups) {
@@ -2275,7 +2162,7 @@
       function renderShopping() {
         updateShopStats();
         var mmBtn = document.getElementById('btnMarketMode');
-        mmBtn.textContent = 'Modo Mercado: ' + (state.marketMode ? 'ON' : 'OFF');
+        mmBtn.textContent = 'Só pendentes: ' + (state.marketMode ? 'ON' : 'OFF');
         mmBtn.classList.toggle('on', state.marketMode);
 
         var container = document.getElementById('shopContainer');
@@ -2305,7 +2192,7 @@
             '<div class="card" style="text-align:center;padding:22px">' +
               '<strong>Nenhum item para exibir</strong>' +
               '<p class="muted" style="margin:6px 0 0">' +
-                (state.marketMode ? 'Todos os itens desta parada já foram marcados no Modo Mercado.' : 'Ajuste o filtro ou adicione um novo item acima.') +
+                (state.marketMode ? 'Todos os itens deste grupo já foram conferidos!' : 'Ajuste o filtro ou adicione um novo item acima.') +
               '</p>' +
             '</div>';
           return;
@@ -2320,8 +2207,6 @@
 
           for (var j = 0; j < list.length; j++) {
             var it = list[j];
-            var priceNum = parseFloat(String(it.price || '').replace(',', '.'));
-            var priceLabel = (!isNaN(priceNum) && priceNum > 0) ? '<div class="shop-price-tag">' + formatBRL(priceNum) + '</div>' : '';
             var usageLine = it.usage ? '<div class="shop-usage">' + esc(it.usage) + '</div>' : '';
 
             html +=
@@ -2332,12 +2217,7 @@
                 '<div class="shop-main" data-shop-action="toggle" data-id="' + esc(it.id) + '" style="cursor:pointer">' +
                   '<div class="shop-name">' + esc(it.name) + '</div>' +
                   usageLine +
-                  (!state.marketMode ? priceLabel : '') +
                 '</div>' +
-                (state.marketMode
-                  ? '<input type="number" step="0.01" min="0" class="market-price-input" data-shop-price-id="' + esc(it.id) + '" value="' + esc(it.price || '') + '" placeholder="R$" aria-label="Preço do item" />'
-                  : ''
-                ) +
                 '<div class="shop-actions">' +
                   '<button type="button" class="mini-icon-btn" data-shop-action="edit" data-id="' + esc(it.id) + '" title="Editar item" aria-label="Editar item">' +
                     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>' +
@@ -2392,42 +2272,15 @@
         }
       });
 
-      document.getElementById('shopContainer').addEventListener('input', function (e) {
-        var inp = e.target.closest('[data-shop-price-id]');
-        if (!inp) return;
-        var id = inp.getAttribute('data-shop-price-id');
-        for (var i = 0; i < state.shopping.length; i++) {
-          if (state.shopping[i].id === id) {
-            state.shopping[i].price = inp.value;
-            break;
-          }
-        }
-        saveState();
-        updateShopStats();
-      });
-
       function openShopModal(item) {
-        document.getElementById('modalShopEditTitle').textContent = item ? 'Editar item da lista' : 'Adicionar novo item';
+        document.getElementById('modalShopEditTitle').textContent = item ? 'Editar item do checklist' : 'Adicionar novo item';
         document.getElementById('editShopId').value = item ? item.id : '';
         document.getElementById('editShopName').value = item ? item.name : '';
         document.getElementById('editShopUsage').value = item && item.usage ? item.usage : '';
-        document.getElementById('editShopSector').value = item ? item.sector : (state.shopSector !== 'all' ? state.shopSector : 'Oba (Terça 22/12)');
-        document.getElementById('editShopPrice').value = item && item.price ? item.price : '';
-        document.getElementById('editShopKgPrice').value = '';
-        document.getElementById('editShopKgWeight').value = '';
+        document.getElementById('editShopSector').value = item ? item.sector : (state.shopSector !== 'all' ? state.shopSector : 'Caixa Seca (Quinta 9h30)');
         openModal('modalShopEdit');
         setTimeout(function () { document.getElementById('editShopName').focus(); }, 60);
       }
-
-      function updateKgAux() {
-        var p = parseFloat(document.getElementById('editShopKgPrice').value);
-        var w = parseFloat(document.getElementById('editShopKgWeight').value);
-        if (!isNaN(p) && !isNaN(w) && p > 0 && w > 0) {
-          document.getElementById('editShopPrice').value = (p * w).toFixed(2);
-        }
-      }
-      document.getElementById('editShopKgPrice').addEventListener('input', updateKgAux);
-      document.getElementById('editShopKgWeight').addEventListener('input', updateKgAux);
 
       document.getElementById('btnOpenAddShop').addEventListener('click', function () {
         openShopModal(null);
@@ -2438,7 +2291,6 @@
         var name = document.getElementById('editShopName').value.trim();
         var usage = document.getElementById('editShopUsage').value.trim();
         var sector = document.getElementById('editShopSector').value;
-        var price = document.getElementById('editShopPrice').value.trim();
 
         if (!name) {
           showToast('Digite o nome do item');
@@ -2451,19 +2303,17 @@
               state.shopping[i].name = name;
               state.shopping[i].usage = usage;
               state.shopping[i].sector = sector;
-              state.shopping[i].price = price;
               break;
             }
           }
           showToast('Item atualizado');
         } else {
           state.shopping.unshift({
-            id: 'sh_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+            id: 'cx_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
             sector: sector,
             name: name,
             usage: usage,
-            done: false,
-            price: price
+            done: false
           });
           showToast('Item adicionado');
         }
@@ -2493,13 +2343,12 @@
         saveState();
         renderShopping();
         closeModal('modalConfirmReset');
-        showToast('Lista padrão restaurada (33 itens por parada)');
+        showToast('Checklist padrão restaurado');
       });
 
       /* SHARE */
       function buildShareText() {
         var scope = document.getElementById('shareScope').value;
-        var incPrice = document.getElementById('shareIncludePrices').checked;
         var groups = {};
         var count = 0;
 
@@ -2513,13 +2362,13 @@
 
         var order = getOrderedSectors(groups);
         var lines = [];
-        lines.push('LISTA DE COMPRAS POR PARADA — NATAL NA BRASA (24/12/2026)');
-        lines.push('Almoço 6 pessoas | Ceia 14 pessoas (21h00)');
-        lines.push(scope === 'pending' ? 'Filtro: Apenas o que falta comprar' : 'Filtro: Lista completa');
+        lines.push('CHECKLIST DAS CAIXAS — NATAL NA BRASA (24/12/2026)');
+        lines.push('Almoço 6p (12h30) | Ceia 14p (20h20–21h)');
+        lines.push(scope === 'pending' ? 'Filtro: Apenas pendentes' : 'Filtro: Lista completa');
         lines.push('');
 
         if (count === 0) {
-          lines.push('Tudo já foi comprado!');
+          lines.push('Tudo conferido e embalado!');
         } else {
           for (var s = 0; s < order.length; s++) {
             var sec = order[s];
@@ -2528,18 +2377,9 @@
             for (var j = 0; j < arr.length; j++) {
               var item = arr[j];
               var mark = item.done ? '[x] ' : '[ ] ';
-              var pNum = parseFloat(String(item.price || '').replace(',', '.'));
-              var pTxt = (incPrice && !isNaN(pNum) && pNum > 0) ? ' — ' + formatBRL(pNum) : '';
-              lines.push(mark + item.name + pTxt);
+              lines.push(mark + item.name);
             }
             lines.push('');
-          }
-        }
-
-        if (incPrice) {
-          var total = getCartTotal();
-          if (total > 0) {
-            lines.push('Total preenchido: ' + formatBRL(total) + ' (' + formatBRL(total / state.guests) + '/pessoa)');
           }
         }
         return lines.join('\n').trim();
@@ -2555,7 +2395,6 @@
       });
 
       document.getElementById('shareScope').addEventListener('change', refreshSharePreview);
-      document.getElementById('shareIncludePrices').addEventListener('change', refreshSharePreview);
 
       function copyTextReliable(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2588,7 +2427,7 @@
       document.getElementById('btnShareNative').addEventListener('click', function () {
         var txt = buildShareText();
         if (navigator.share) {
-          navigator.share({ title: 'Lista de Compras — Natal na Brasa', text: txt }).catch(function () {});
+          navigator.share({ title: 'Checklist das Caixas — Natal na Brasa', text: txt }).catch(function () {});
         } else {
           copyTextReliable(txt).then(function () {
             showToast('Texto copiado (compartilhamento nativo indisponível)');
@@ -2609,39 +2448,12 @@
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url;
-        a.download = 'lista-compras-natal-2026.txt';
+        a.download = 'checklist-caixas-natal-2026.txt';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
         showToast('Arquivo .txt baixado');
-      });
-
-      /* COMPARATOR */
-      document.getElementById('btnOpenCompare').addEventListener('click', function () {
-        openModal('modalCompare');
-      });
-
-      function runCompare() {
-        var pA = parseFloat(document.getElementById('cmpAPrice').value);
-        var wA = parseFloat(document.getElementById('cmpAWeight').value);
-        var pB = parseFloat(document.getElementById('cmpBPrice').value);
-        var wB = parseFloat(document.getElementById('cmpBWeight').value);
-        var res = document.getElementById('cmpResult');
-        if (!pA || !wA || !pB || !wB || pA <= 0 || wA <= 0 || pB <= 0 || wB <= 0) {
-          res.textContent = 'Preencha preço e gramas/ml das duas opções.';
-          return;
-        }
-        var uA = (pA / wA) * 1000;
-        var uB = (pB / wB) * 1000;
-        var diffPct = Math.abs(uA - uB) / Math.max(uA, uB) * 100;
-        var winner = uA < uB ? 'Opção A é mais barata' : (uB < uA ? 'Opção B é mais barata' : 'Mesmo preço por kg/L');
-        res.innerHTML =
-          '<div>' + winner + (uA !== uB ? ' (' + diffPct.toFixed(1).replace('.', ',') + '% de economia)' : '') + '</div>' +
-          '<div class="muted" style="margin-top:4px;font-weight:600">Opção A: ' + formatBRL(uA) + '/kg &middot; Opção B: ' + formatBRL(uB) + '/kg</div>';
-      }
-      ['cmpAPrice', 'cmpAWeight', 'cmpBPrice', 'cmpBWeight'].forEach(function (id) {
-        document.getElementById(id).addEventListener('input', runCompare);
       });
 
       /* ================= TAB 4: MULTI-TIMERS ================= */
@@ -2842,90 +2654,26 @@
         tickTimers();
       });
 
-      /* ================= TAB 5: COZINHA, MAPA DA GRELHA, NOTAS & VÍDEOS ================= */
+      /* ================= TAB 5: MAPA DA GRELHA, CONVERSOR, NOTAS & VÍDEOS ================= */
       function renderGrillMap() {
-        var off = state.ceiaOffsetMin;
         var rows = [
-          { t: '11h00', h: 'Baixa → Alto', what: 'Selar Cupim (~2,5 kg) 5 min/lado na brasa forte, fechar no celofane + alumínio e subir ao Andar Alto (meta 95°C, sem laqueado).' },
-          { t: '12h30 – 14h30', h: 'Baixa / Média', what: 'Almoço (6p): 1 ancho (~1,5 kg), metade da linguiça cuiabana, coração (800 g), tulipa (1 kg), pão de alho, coalho e 3 bananas-da-terra. Cupim segue no Alto.' },
-          { t: formatMinutesClock(15 * 60 + off) + ' – ' + formatMinutesClock(16 * 60 + 30 + off), h: 'Andar Alto', what: 'Repor carvão (16 kg disponíveis). Cupim completa cocção até 95°C internos (ao atingir 95°C, manter descansando embrulhado fora do fogo).' },
-          { t: formatMinutesClock(16 * 60 + 30 + off) + ' – ' + formatMinutesClock(19 * 60 + 30 + off), h: 'Alto (Indireta)', what: 'Chester SEM celofane, peito para cima, forma de alumínio embaixo (2h30–3h; meta 74°C peito / 80°C coxa).' },
-          { t: formatMinutesClock(17 * 60 + 30 + off) + ' – ' + formatMinutesClock(19 * 60 + 15 + off), h: 'Indireta (Sem Alumínio)', what: 'Tender com osso com rodelas de abacaxi presas em palitos, pincelando glacê a cada 15 min (~1h30, não passar de 2h; meta 60–65°C).' },
-          { t: formatMinutesClock(18 * 60 + 50 + off) + ' – ' + formatMinutesClock(19 * 60 + 25 + off), h: 'Média', what: 'Pacotes de Batatas Bolinha (2 kg) na brasa média enquanto Chester e Tender finalizam.' },
-          { t: formatMinutesClock(19 * 60 + 30 + off) + ' – ' + formatMinutesClock(20 * 60 + 20 + off), h: 'Fora do Fogo', what: 'Cupim descansando embrulhado; Chester e Tender descansando cobertos frouxamente. Servir ' + formatMinutesClock(20 * 60 + 20 + off) + '–' + formatMinutesClock(21 * 60 + off) + '.' }
+          { t: '10h00', h: 'Acendimento', what: 'Acender a churrasqueira.' },
+          { t: '10h30', h: 'Baixa / Indireta', what: 'Cupim embrulhado (~2,5 kg em 3 peças), girando a cada 50–60 min até 95°C internos (tirar cada peça conforme o termômetro e descansar embrulhada).' },
+          { t: '12h30', h: 'Almoço (6p)', what: '1 ancho (~1,5 kg), linguiça cuiabana, tulipa e coxinha da asa (já temperadas, direto para a brasa), pão de alho, queijo coalho e 3 bananas-da-terra.' },
+          { t: '16h30', h: 'Brasa Indireta', what: 'Chester (~3,6 kg), aberto, sem celofane, até 74°C no peito e 80°C na coxa.' },
+          { t: '17h00', h: 'Brasa Indireta', what: 'Paleta suína cozida e defumada (3,782 kg), sem pacote de alumínio. Aquecer e dourar até 60–65°C no centro.' },
+          { t: '18h15', h: 'Beirada + Indireta', what: 'Aquecer o pote de glacê na beirada da brasa e pincelar a paleta a cada 15 min.' },
+          { t: '18h30', h: 'Brasa Indireta', what: 'Reaquecer arroz (travessa tampada com alumínio, 20–30 min, >60°C) e dourar batatas bolinha (travessa aberta, virando uma vez).' },
+          { t: '19h00', h: 'Beirada + Dourar', what: 'Reaquecer farofa (ABERTA na beirada da brasa com manteiga, 10–15 min); última pincelada de glacê na paleta; dourar o chester.' },
+          { t: '19h30', h: 'Fora do Fogo', what: 'Retirar as carnes e descansar 15–20 min cobertas (cupim já descansando embrulhado). Fatiar às 20h00; servir 20h20–21h00.' }
         ];
-        var html = '<table><thead><tr><th>Horário</th><th>Altura</th><th>Na Grelha</th></tr></thead><tbody>';
+        var html = '<table><thead><tr><th>Horário</th><th>Zona</th><th>Na Churrasqueira</th></tr></thead><tbody>';
         for (var i = 0; i < rows.length; i++) {
           html += '<tr><td><strong>' + esc(rows[i].t) + '</strong></td><td><span class="badge badge-gold">' + esc(rows[i].h) + '</span></td><td>' + esc(rows[i].what) + '</td></tr>';
         }
         html += '</tbody></table>';
         document.getElementById('grillMapTable').innerHTML = html;
       }
-
-      function computeCalcValues() {
-        var p = Math.max(2, Number(document.getElementById('calcPessoas').value) || 14);
-        var h = Math.max(2, Number(document.getElementById('calcHoras').value) || 9);
-        return {
-          p: p,
-          h: h,
-          carvaoKg: Math.ceil((h * 1.15) + (p * 0.12)),
-          geloKg: Math.ceil(p * 1.2),
-          cervejaL: Math.ceil(p * 1.2),
-          vinhoGarrafas: Math.ceil(p / 3.5),
-          naoAlcL: Math.ceil(p * 0.9)
-        };
-      }
-
-      function renderCalc() {
-        var c = computeCalcValues();
-        document.getElementById('calcOutput').innerHTML =
-          '<table>' +
-            '<tbody>' +
-              '<tr><td><strong>Carvão vegetal</strong> (' + c.h + 'h de brasa)</td><td><strong>' + c.carvaoKg + ' kg</strong> (16 kg no pedido)</td></tr>' +
-              '<tr><td><strong>Gelo filtrado / cubo</strong></td><td><strong>' + c.geloKg + ' kg</strong></td></tr>' +
-              '<tr><td><strong>Cerveja</strong> (estimativa geral)</td><td><strong>' + c.cervejaL + ' L</strong> (24 Heineken no pedido)</td></tr>' +
-              '<tr><td><strong>Vinho / Espumante</strong> (brinde + ceia)</td><td><strong>' + c.vinhoGarrafas + ' garrafas</strong></td></tr>' +
-              '<tr><td><strong>Água, refrigerante e suco</strong></td><td><strong>' + c.naoAlcL + ' L</strong></td></tr>' +
-            '</tbody>' +
-          '</table>';
-      }
-      document.getElementById('calcPessoas').addEventListener('input', renderCalc);
-      document.getElementById('calcHoras').addEventListener('input', renderCalc);
-
-      document.getElementById('btnPushDrinksToShop').addEventListener('click', function () {
-        var c = computeCalcValues();
-        var toAdd = [
-          { id: 'sh_calc_gelo', sector: 'Extras', name: 'Gelo filtrado em cubo (' + c.geloKg + ' kg)', usage: 'Bebidas para ' + c.p + ' pessoas' },
-          { id: 'sh_calc_vinho', sector: 'Extras', name: 'Vinho e Espumante (' + c.vinhoGarrafas + ' garrafas)', usage: 'Brinde e Ceia' },
-          { id: 'sh_calc_naoalc', sector: 'Extras', name: 'Água, refrigerante e sucos (' + c.naoAlcL + ' L)', usage: 'Não alcoólicos para ' + c.p + ' pessoas' }
-        ];
-        var added = 0;
-        for (var i = 0; i < toAdd.length; i++) {
-          var found = false;
-          for (var j = 0; j < state.shopping.length; j++) {
-            if (state.shopping[j].id === toAdd[i].id) {
-              state.shopping[j].name = toAdd[i].name;
-              state.shopping[j].usage = toAdd[i].usage;
-              found = true;
-              break;
-            }
-          }
-          if (!found) {
-            state.shopping.push({
-              id: toAdd[i].id,
-              sector: toAdd[i].sector,
-              name: toAdd[i].name,
-              usage: toAdd[i].usage,
-              done: false,
-              price: ''
-            });
-            added++;
-          }
-        }
-        saveState();
-        renderShopping();
-        showToast(added > 0 ? added + ' itens extras de gelo/bebidas enviados para Compras' : 'Quantidades extras atualizadas em Compras');
-      });
 
       function renderConv() {
         var val = parseFloat(document.getElementById('convVal').value) || 0;
@@ -2995,7 +2743,6 @@
       /* ================= INIT ================= */
       loadState();
       applyTheme();
-      document.getElementById('ceiaTimeSelect').value = String(state.ceiaOffsetMin);
       notesEl.value = state.hostNotes || '';
       renderRoteiro();
       renderRecipes();
@@ -3003,7 +2750,6 @@
       renderTimerPresets();
       renderTimers();
       renderGrillMap();
-      renderCalc();
       renderConv();
       renderVideos();
       tickTimers();
