@@ -26,6 +26,9 @@
       --gold: #a87b22;
       --gold-bright: #d4a64a;
       --gold-soft: #fbf3e1;
+      --rest-bg: #e8f1f8;
+      --rest-border: #3a7ca5;
+      --rest-text: #1c4e6e;
       --ok: #1b6b45;
       --danger: #a61c28;
       --shadow: 0 2px 10px rgba(22, 68, 52, 0.08);
@@ -51,6 +54,9 @@
       --gold: #dfb358;
       --gold-bright: #f0c975;
       --gold-soft: #2e2615;
+      --rest-bg: #132836;
+      --rest-border: #5aa3cf;
+      --rest-text: #9fd0ec;
       --ok: #3ea873;
       --danger: #e05360;
       --shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
@@ -309,6 +315,7 @@
     .badge-pine { background: var(--pine-soft); color: var(--pine); }
     .badge-crimson { background: var(--crimson-soft); color: var(--crimson); }
     .badge-gold { background: var(--gold-soft); color: var(--gold); }
+    .badge-rest { background: var(--rest-bg); color: var(--rest-text); }
 
     /* Buttons */
     .btn {
@@ -394,8 +401,14 @@
       border-left: 4px solid var(--pine);
     }
 
+    .step-item.rest-card {
+      background: var(--rest-bg);
+      border-color: var(--rest-border);
+      border-left: 4px solid var(--rest-border);
+    }
+
     .step-item.done {
-      opacity: 0.65;
+      opacity: 0.62;
       background: var(--bg-soft);
     }
 
@@ -516,7 +529,7 @@
       margin-right: 4px;
     }
 
-    /* Checklist / Caixas */
+    /* Checklist / Descidas */
     .shop-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .stat-box {
       background: var(--bg-soft);
@@ -579,7 +592,7 @@
 
     .market-mode .shop-item { padding: 13px 12px; }
 
-    /* Reheat boxes */
+    /* Reheat & Ember boxes */
     .reheat-grid {
       display: grid;
       gap: 9px;
@@ -599,6 +612,20 @@
       color: var(--pine);
     }
     [data-theme="dark"] .reheat-item strong { color: var(--gold-bright); }
+
+    /* Visual Grill Schematic */
+    .grill-diagram {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+    .grill-diagram svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
 
     /* Timers */
     .timer-card {
@@ -765,7 +792,7 @@
         </div>
         <div style="min-width:0">
           <h1 class="brand-title">Natal na Brasa</h1>
-          <p class="brand-sub">24/12/2026 &middot; Almoço 6p (12h30) &middot; Ceia 14p (20h20–21h) &middot; Cupim, Chester e Paleta</p>
+          <p class="brand-sub">24/12/2026 &middot; Almoço 6p (13h30) &middot; Ceia 13p (21h00) &middot; 2 Andares</p>
         </div>
       </div>
       <div class="header-actions">
@@ -792,10 +819,10 @@
     <section class="view active" id="view-roteiro">
       <div class="card card-festive">
         <div class="section-head">
-          <h2 class="section-title">Roteiro Final — Plano de Batalha</h2>
-          <span class="badge badge-crimson">Sem fogão na churrasqueira</span>
+          <h2 class="section-title">Cronograma Definitivo — 24/12</h2>
+          <span class="badge badge-crimson">Churrasqueira 2 Andares</span>
         </div>
-        <p class="muted" style="margin:0 0 8px"><strong>Quarta 23/12:</strong> tudo preparado em casa (fogão e forno). <strong>Quinta 24/12:</strong> tudo desce de uma vez nas caixas às 9h30 — só brasa, montagem e reaquecimento na brasa indireta com termômetro de espeto.</p>
+        <p class="muted" style="margin:0 0 8px"><strong>Estratégia:</strong> arroz e farofa prontos de manhã em casa (libera 100% da tarde para descanso e banho), geladeira de casa como base fria (&lt;5 min), 3 carnes convergindo às 19h55–20h00 e acompanhamentos reaquecidos com a grelha livre.</p>
         <div class="progress-wrap">
           <div class="progress-top">
             <span id="roteiroProgressLabel">0 de 0 etapas concluídas</span>
@@ -809,10 +836,11 @@
       <div id="nextStepBox"></div>
 
       <div class="chips" id="dayFilterChips">
-        <button type="button" class="chip active" data-day="all">Todos os dias</button>
-        <button type="button" class="chip" data-day="23">Qua 23/12 (Casa)</button>
-        <button type="button" class="chip" data-day="24a">Qui 24/12 Manhã/Almoço</button>
-        <button type="button" class="chip" data-day="24b">Qui 24/12 Tarde/Ceia</button>
+        <button type="button" class="chip active" data-day="all">Dia inteiro</button>
+        <button type="button" class="chip" data-day="manha">Manhã (Casa)</button>
+        <button type="button" class="chip" data-day="almoco">Almoço (6p)</button>
+        <button type="button" class="chip" data-day="tarde">Tarde &amp; Descanso</button>
+        <button type="button" class="chip" data-day="ceia">Ceia (13p)</button>
       </div>
 
       <div id="roteiroList"></div>
@@ -827,14 +855,14 @@
 
       <div class="card card-gold">
         <div class="section-head">
-          <h2 class="section-title">Receitas &amp; Preparos</h2>
-          <span class="badge badge-pine">Almoço 6p &middot; Ceia 14p</span>
+          <h2 class="section-title">Receitas &amp; Guia Técnico</h2>
+          <span class="badge badge-pine">Almoço 6p &middot; Ceia 13p</span>
         </div>
-        <p class="muted" style="margin:0">Todos os preparos de quarta (em casa) e finalizações/reaquecimento de quinta (na churrasqueira, sem fogão). Ingredientes e passo a passo têm checkboxes salvos automaticamente.</p>
+        <p class="muted" style="margin:0">Posições exatas nos 2 andares, onde espetar o termômetro, descanso e reaquecimento na brasa. Ingredientes e passo a passo com checkboxes salvos.</p>
       </div>
 
       <div class="chips" id="recipeCatChips">
-        <button type="button" class="chip active" data-cat="all">Todas (10)</button>
+        <button type="button" class="chip active" data-cat="all">Todas (9)</button>
         <button type="button" class="chip" data-cat="carnes">Carnes na Brasa</button>
         <button type="button" class="chip" data-cat="acompanhamentos">Acompanhamentos</button>
         <button type="button" class="chip" data-cat="entradas">Entradas &amp; Tarde</button>
@@ -843,14 +871,14 @@
       <div id="recipesList"></div>
     </section>
 
-    <!-- TAB 3: CAIXAS & CHECKLIST (DESCER UMA VEZ SÓ) -->
+    <!-- TAB 3: LOGÍSTICA DE DESCIDAS E BUSCAS -->
     <section class="view" id="view-compras">
       <div class="card card-pine">
         <div class="section-head">
-          <h2 class="section-title">Checklist das Caixas (Quinta 24/12)</h2>
+          <h2 class="section-title">Checklist de Descidas &amp; Buscas</h2>
           <button type="button" class="pill-toggle" id="btnMarketMode">Só pendentes: OFF</button>
         </div>
-        <p class="muted" style="margin:0 0 10px">Tudo desce uma única vez às <strong>9h30</strong> para a área da churrasqueira — ninguém sobe e desce. Inclui a pendência de quarta (comprar 2 pães italianos).</p>
+        <p class="muted" style="margin:0 0 10px">A geladeira do apartamento (&lt;5 min) mantém tudo frio em segurança. Cada item só desce na hora certa de ir para a grelha ou para a mesa.</p>
 
         <div class="shop-summary">
           <div class="stat-box">
@@ -858,12 +886,12 @@
             <div class="stat-val" id="shopCountStat">0/0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Caixa Térmica</div>
-            <div class="stat-val" id="shopTermicaStat">0/0</div>
+            <div class="stat-label">Descida 1 (11h15)</div>
+            <div class="stat-val" id="shopD1Stat">0/0</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Caixa Seca</div>
-            <div class="stat-val" id="shopSecaStat">0/0</div>
+            <div class="stat-label">Descida 2 (16h15)</div>
+            <div class="stat-val" id="shopD2Stat">0/0</div>
           </div>
         </div>
 
@@ -873,7 +901,7 @@
         </div>
 
         <div class="grid-2" style="margin-bottom:8px">
-          <input type="search" id="shopSearch" class="input" placeholder="Buscar item ou caixa..." />
+          <input type="search" id="shopSearch" class="input" placeholder="Buscar item ou descida..." />
           <select id="shopFilter" class="select">
             <option value="all">Mostrar: Todos</option>
             <option value="pending">Só pendentes</option>
@@ -883,14 +911,17 @@
 
         <div class="chips" id="shopSectorChips" style="margin-bottom:8px">
           <button type="button" class="chip active" data-sector="all">Tudo</button>
-          <button type="button" class="chip" data-sector="Quarta 23/12 — Pendências">Quarta 23/12</button>
-          <button type="button" class="chip" data-sector="Caixa Térmica (Quinta 9h30)">Caixa Térmica</button>
-          <button type="button" class="chip" data-sector="Caixa Seca (Quinta 9h30)">Caixa Seca</button>
-          <button type="button" class="chip" data-sector="À Parte (Carvão e Bebidas)">Carvão e Bebidas</button>
+          <button type="button" class="chip" data-sector="Manhã em Casa (09h45)">Manhã Casa</button>
+          <button type="button" class="chip" data-sector="Descida 1 (11h15 — Estrutura e Secos)">Descida 1</button>
+          <button type="button" class="chip" data-sector="Busca 1 (12h05 — Almoço)">Busca 1</button>
+          <button type="button" class="chip" data-sector="Busca 2 (14h25 — Belisquetes)">Busca 2</button>
+          <button type="button" class="chip" data-sector="Descida 2 (16h15 — Carnes da Ceia)">Descida 2</button>
+          <button type="button" class="chip" data-sector="Buscas Finais (19h50 e 20h35)">Buscas Finais</button>
+          <button type="button" class="chip" data-sector="Lembretes Pós-Natal">Pós-Natal</button>
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="muted" style="font-size:12px">Toque no card para marcar como embalado/conferido. Lápis edita, lixeira exclui.</span>
+          <span class="muted" style="font-size:12px">Toque no card para marcar. Lápis edita, lixeira exclui.</span>
           <button type="button" class="btn btn-sm" id="btnResetShop">Restaurar padrão</button>
         </div>
       </div>
@@ -905,7 +936,7 @@
           <h2 class="section-title">Cronômetros da Churrasqueira</h2>
           <button type="button" class="btn btn-sm" id="btnTestBeep">Testar som</button>
         </div>
-        <p class="muted" style="margin:0 0 10px">Dispare alertas simultâneos (girar cupim, pincelar glacê na paleta a cada 15 min, reaquecer arroz/farofa e descanso) com som e vibração.</p>
+        <p class="muted" style="margin:0 0 10px">Dispare alertas simultâneos (selar ancho, girar cupim, pincelar glacê a cada 15 min, reaquecer arroz/farofa e descanso) com som e vibração.</p>
 
         <div class="field">
           <label for="customTimerName">Novo cronômetro personalizado</label>
@@ -934,48 +965,137 @@
       <div id="activeTimersList"></div>
     </section>
 
-    <!-- TAB 5: BRASA, REAQUECIMENTO, MAPA DA GRELHA & FERRAMENTAS -->
+    <!-- TAB 5: PONTO DA BRASA, 2 ANDARES, REAQUECIMENTO & TEMPERATURAS -->
     <section class="view" id="view-ferramentas">
-      <div class="card card-festive" id="cardReaquecimento">
-        <h2 class="section-title" style="margin-bottom:4px">Como Reaquecer na Brasa (Sem Fogão)</h2>
-        <p class="muted" style="margin:0 0 6px">Tudo pronto de quarta em casa; na quinta a finalização é 100% na brasa indireta.</p>
+      <div class="card card-festive" id="cardPontoBrasa">
+        <h2 class="section-title" style="margin-bottom:4px">Como Achar e Manter o Ponto Perfeito da Brasa</h2>
         <div class="reheat-grid">
           <div class="reheat-item">
-            <strong>Arroz Festivo (18h30 &middot; 20–30 min &middot; &gt;60°C no centro)</strong>
-            Travessa de alumínio descartável (ou panela com tampa): borrifar um pouco de água por cima, espalhar nozinhas de manteiga e tampar bem vedado com papel alumínio. Brasa indireta por 20–30 min, mexendo uma vez no meio. O vapor reaquece sem ressecar. Pronto acima de 60°C no centro.
+            <strong>1. Sinal Visual (Quando colocar a primeira carne)</strong>
+            Nunca asse com labareda amarela alta nem fumaça branca/cinza espessa (amarga a carne). Espere ~45–50 min até <strong>70–80% do carvão ter cinza esbranquiçada</strong>, interior <strong>vermelho-alaranjado vivo</strong> e fumaça quase invisível.
           </div>
           <div class="reheat-item">
-            <strong>Farofa Natalina (19h00 &middot; 10–15 min &middot; ABERTA)</strong>
-            <strong>Sem tampar</strong>, para não amolecer com o vapor. Frigideira de ferro ou travessa de alumínio aberta na beirada da brasa, com um pouco de manteiga, mexendo de vez em quando por 10–15 min, até voltar soltinha e crocante.
+            <strong>2. Reposição Limpa (Técnica da Lateral de Ignição)</strong>
+            Nunca jogue carvão preto frio por cima da brasa com carne descoberta. Encoste <strong>4 a 6 pedaços na borda externa</strong> da pilha de brasa a cada 45–50 min; quando acenderem (~15 min, sem fumaça), empurre para o centro.
           </div>
           <div class="reheat-item">
-            <strong>Batatas Bolinha Pré-cozidas (18h30 &middot; ABERTA)</strong>
-            Travessa de alumínio aberta na brasa indireta até dourar, virando uma vez.
+            <strong>3. Se subir labareda</strong>
+            Nunca jogue água (levanta cinza e mata a brasa). Apenas afaste a carne para o lado sem brasa por 30 s ou jogue uma pitada de sal grosso/cinza sobre a chama.
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Teste da Mão (na altura da carne)</th><th>Temp.</th><th>Uso Hoje</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>2 a 3 seg</strong> (Forte — 1º andar dir.)</td><td>230–260°C+</td><td>Selar Ancho (3–4 min/lado) e grelhar Abacaxi (2 min/lado).</td></tr>
+            <tr><td><strong>5 a 6 seg</strong> (Média)</td><td>180–210°C</td><td>Tulipa, coxinha, linguiça, pão de alho, coalho e dourar/glacear.</td></tr>
+            <tr><td><strong>8 a 10 seg</strong> (Mansa — Indireto)</td><td>140–170°C</td><td>Cupim embrulhado, Chester sob tenda, Paleta, Arroz e Farofa.</td></tr>
+            <tr><td><strong>12+ seg</strong> (Estufa — 2º andar canto)</td><td>65–90°C</td><td>Manter pacotes de Cupim já em 95°C quentes até 20h25.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card card-gold" id="cardDoisAndares">
+        <h2 class="section-title" style="margin-bottom:4px">Esquema dos 2 Andares + Tenda de Alumínio (16h35–20h00)</h2>
+        <p class="muted" style="margin:0 0 6px">Carvão apenas no terço esquerdo (1/3). Tenda folgada 6–8 cm acima do Chester com o lado da brasa semiaberto para o ar quente circular por cima.</p>
+        <div class="grill-diagram">
+          <svg viewBox="0 0 600 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema da churrasqueira de dois andares com tenda de alumínio">
+            <!-- Outer masonry frame -->
+            <rect x="12" y="18" width="576" height="265" rx="12" fill="none" stroke="#a87b22" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <!-- Left Direct Zone bg -->
+            <rect x="22" y="28" width="176" height="245" rx="8" fill="#f9e7e9" opacity="0.55"/>
+            <!-- Right Indirect Zone bg -->
+            <rect x="206" y="28" width="372" height="245" rx="8" fill="#e3f0ea" opacity="0.55"/>
+            <!-- Zone Labels -->
+            <text x="110" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#8f1d28">ZONA DIRETA (1/3)</text>
+            <text x="392" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#164434">ZONA INDIRETA (2/3 — SEM CARVÃO EMBAIXO)</text>
+
+            <!-- Foil Tent Dome over Chester on 2nd floor -->
+            <path d="M 222 142 Q 245 58 345 58 Q 445 58 465 142" fill="none" stroke="#5a6660" stroke-width="4" stroke-linecap="round"/>
+            <text x="345" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#1c2420">Tenda de Alumínio (6–8 cm livre)</text>
+
+            <!-- Heat flow arrow -->
+            <path d="M 115 225 C 125 145 170 95 255 92 C 300 90 340 94 375 102" fill="none" stroke="#c93b49" stroke-width="3" stroke-dasharray="5 3"/>
+            <polygon points="375,102 364,95 367,107" fill="#c93b49"/>
+
+            <!-- 2nd Floor Grate -->
+            <line x1="26" y1="145" x2="574" y2="145" stroke="#1c2420" stroke-width="4"/>
+            <text x="32" y="138" font-size="11" font-weight="800" fill="#1c2420">2º ANDAR</text>
+
+            <!-- Chester on 2nd floor -->
+            <rect x="242" y="108" width="204" height="33" rx="8" fill="#d4a64a" stroke="#8f1d28" stroke-width="1.8"/>
+            <text x="344" y="123" text-anchor="middle" font-size="12" font-weight="800" fill="#191308">CHESTER (~3,6 kg) + Forma</text>
+            <text x="344" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="#191308">← Coxas p/ brasa | Peito p/ cima</text>
+
+            <!-- Estufa corner on 2nd floor far right -->
+            <rect x="462" y="102" width="108" height="39" rx="8" fill="#fbf3e1" stroke="#a87b22" stroke-width="1.8" stroke-dasharray="4 2"/>
+            <text x="516" y="119" text-anchor="middle" font-size="10.5" font-weight="800" fill="#a87b22">ESTUFA (65–75°C)</text>
+            <text x="516" y="133" text-anchor="middle" font-size="9.5" font-weight="600" fill="#5a6660">Cupim após 95°C</text>
+
+            <!-- 1st Floor Grate -->
+            <line x1="26" y1="215" x2="574" y2="215" stroke="#1c2420" stroke-width="4"/>
+            <text x="32" y="208" font-size="11" font-weight="800" fill="#1c2420">1º ANDAR</text>
+
+            <!-- Paleta on 1st floor right front -->
+            <rect x="224" y="176" width="186" height="35" rx="8" fill="#8f1d28" stroke="#5a1017" stroke-width="1.5"/>
+            <text x="317" y="192" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">PALETA (3,782 kg)</text>
+            <text x="317" y="205" text-anchor="middle" font-size="9.5" font-weight="600" fill="#f9e7e9">Frente (fácil p/ glacê) · 60–63°C</text>
+
+            <!-- Cupim on 1st floor right back -->
+            <rect x="420" y="176" width="150" height="35" rx="8" fill="#164434" stroke="#0f3024" stroke-width="1.5"/>
+            <text x="495" y="192" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">CUPIM (3 peças)</text>
+            <text x="495" y="205" text-anchor="middle" font-size="9.5" font-weight="600" fill="#e3f0ea">Alumínio + Celofane · 95°C</text>
+
+            <!-- Coals at bottom left -->
+            <rect x="34" y="232" width="152" height="34" rx="10" fill="#c93b49"/>
+            <text x="110" y="248" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">BRASA ACESA</text>
+            <text x="110" y="261" text-anchor="middle" font-size="9.5" font-weight="600" fill="#fff">Repor 4–6 carvões na borda</text>
+
+            <!-- Empty bottom right -->
+            <text x="392" y="253" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5a6660">Fundo vazio (zero labareda)</text>
+          </svg>
+        </div>
+        <div id="grillMapTable"></div>
+      </div>
+
+      <div class="card card-festive" id="cardReaquecimento">
+        <h2 class="section-title" style="margin-bottom:4px">Reaquecimento Final com Grelha Livre (20h00–20h30)</h2>
+        <p class="muted" style="margin:0 0 6px">Chester e Paleta saem às 19h55–20h00 para descansar 20–25 min e liberam toda a churrasqueira.</p>
+        <div class="reheat-grid">
+          <div class="reheat-item">
+            <strong>Arroz Festivo (20h00–20h25 &middot; 2º andar indireto &middot; &gt;74°C no centro)</strong>
+            Sai direto da geladeira (Busca 3 às 19h50). Borrifar 3–4 col. de água + nozinhas de manteiga na travessa descartável e <strong>vedar bem justo com papel alumínio</strong>. Mexer 1× às 20h12 e revedar.
           </div>
           <div class="reheat-item">
-            <strong>Glacê da Paleta (18h15 &middot; Beirada da brasa)</strong>
-            Pote na beirada da brasa só para amolecer antes de pincelar na paleta a cada 15 min.
+            <strong>Farofa Única + Porção Sem Banana (20h15–20h28 &middot; 1º andar ABERTA)</strong>
+            <strong>Sem tampar</strong>, na beirada da brasa com manteiga, mexendo a cada 2 min por 12–15 min até voltar soltinha e crocante.
+          </div>
+          <div class="reheat-item">
+            <strong>Abacaxi Grelhado (20h25–20h30 &middot; 1º andar direto forte)</strong>
+            Secar bem as rodelas no papel-toalha (evita ferver) e grelhar <strong>2 min de cada lado</strong> até marcar.
+          </div>
+          <div class="reheat-item">
+            <strong>Glacê da Paleta (18h45–19h45 &middot; Beirada da brasa)</strong>
+            Pote na beirada mansa só para amolecer antes de pincelar a cada 15 min (5 camadas).
           </div>
         </div>
       </div>
 
-      <div class="card card-gold">
-        <h2 class="section-title" style="margin-bottom:4px">Mapa da Grelha — Quinta 24/12</h2>
-        <p class="muted" style="margin:0 0 6px">Carvão disponível: 2 sacos de 8 kg (16 kg). Horários completos na área da churrasqueira.</p>
-        <div id="grillMapTable"></div>
-      </div>
-
       <div class="card card-festive">
-        <h2 class="section-title" style="margin-bottom:6px">Temperaturas Internas (Termômetro de Espeto)</h2>
+        <h2 class="section-title" style="margin-bottom:6px">Temperaturas Internas (Termômetro da Amazon)</h2>
         <table>
           <thead>
-            <tr><th>Preparo</th><th>Meta Interna</th><th>Observação</th></tr>
+            <tr><th>Corte / Preparo</th><th>Tirar em</th><th>Onde Medir &amp; Descanso</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>Cupim (~2,5 kg, 3 peças)</strong></td><td><strong>95°C internos</strong></td><td>Embrulhado (celofane + alumínio) desde 10h30. Como são 3 peças menores, tirar cada uma conforme o termômetro e descansar embrulhado.</td></tr>
-            <tr><td><strong>Chester (~3,6 kg)</strong></td><td><strong>74°C peito / 80°C coxa</strong></td><td>Brasa indireta desde 16h30, aberto, sem celofane. Dourar às 19h00; descansar 15–20 min coberto às 19h30.</td></tr>
-            <tr><td><strong>Paleta Suína Defumada (3,782 kg)</strong></td><td><strong>60°C a 65°C no centro</strong></td><td>Já cozida. Brasa indireta desde 17h00, sem pacote de alumínio. Glacê a cada 15 min a partir das 18h15.</td></tr>
-            <tr><td><strong>Arroz Festivo (reaquecimento)</strong></td><td><strong>Acima de 60°C no centro</strong></td><td>Travessa tampada bem vedada com papel alumínio na brasa indireta (20–30 min).</td></tr>
+            <tr><td><strong>Tulipa e Coxinha</strong></td><td><strong>80–85°C</strong></td><td>Parte mais carnuda da coxinha sem tocar o osso (carne escura macia e pele crocante).</td></tr>
+            <tr><td><strong>Linguiça (de casa)</strong></td><td><strong>71–74°C</strong></td><td>Inserir pela ponta no sentido do comprimento, sem furar a tripa.</td></tr>
+            <tr><td><strong>Ancho (~1,5 kg)</strong></td><td><strong>51–52°C</strong> (mal/ponto) ou <strong>55°C</strong></td><td>Lateralmente até o centro geométrico. Descansar 10–12 min na tábua (+3–4°C) e fatiar contra a fibra.</td></tr>
+            <tr><td><strong>Cupim (3 peças &lt;1 kg)</strong></td><td><strong>95°C + macio</strong></td><td>Furar pelo papel no centro de cada peça. Ao bater 95°C, mover fechado p/ Estufa (2º andar canto extremo).</td></tr>
+            <tr><td><strong>Chester (~3,6 kg)</strong></td><td><strong>70–71°C peito / 78–82°C coxa</strong></td><td>Peito paralelo à grelha sem tocar osso; coxa entre coxa/sobrecoxa. Descansar 20–25 min <strong>sem abafar</strong> (+3–4°C → 74°C seguros).</td></tr>
+            <tr><td><strong>Paleta (3,782 kg)</strong></td><td><strong>60–63°C</strong></td><td>Centro geométrico da parte mais grossa. Descansar 20–25 min coberta frouxamente (+2–3°C → ~65°C).</td></tr>
+            <tr><td><strong>Arroz (reaquecido)</strong></td><td><strong>&gt;74°C</strong></td><td>Centro da travessa após 25 min no vapor vedado.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1008,7 +1128,7 @@
           <h2 class="section-title">Notas Rápidas do Anfitrião</h2>
           <span class="muted" id="notesStatus">Salvo no celular</span>
         </div>
-        <textarea id="hostNotes" class="input" rows="4" placeholder="Anote lembretes de quarta, recados ou observações do dia 24/12..."></textarea>
+        <textarea id="hostNotes" class="input" rows="4" placeholder="Anote lembretes de hoje, estorno Carrefour 30/12 (pedido 579288525), protocolo Atacadão 04203543, pilates 28/12 às 15h20..."></textarea>
       </div>
 
       <div class="card">
@@ -1031,8 +1151,8 @@
       <span>Receitas</span>
     </button>
     <button type="button" class="nav-btn" data-tab="compras">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-      <span>Caixas</span>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+      <span>Descidas</span>
     </button>
     <button type="button" class="nav-btn" data-tab="cronometro">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><polyline points="12 9 12 13 15 15"></polyline><line x1="9" y1="2" x2="15" y2="2"></line></svg>
@@ -1044,7 +1164,7 @@
     </button>
   </nav>
 
-  <!-- Modal: Add / Edit Box Item -->
+  <!-- Modal: Add / Edit Checklist Item -->
   <div class="modal-backdrop" id="modalShopEdit">
     <div class="modal-box">
       <h3 class="modal-title" id="modalShopEditTitle">Editar item</h3>
@@ -1058,12 +1178,15 @@
         <input type="text" id="editShopUsage" class="input" placeholder="Ex.: Para reaquecer arroz e farofa" />
       </div>
       <div class="field">
-        <label for="editShopSector">Caixa / Grupo</label>
+        <label for="editShopSector">Descida / Grupo</label>
         <select id="editShopSector" class="select">
-          <option value="Quarta 23/12 — Pendências">Quarta 23/12 — Pendências</option>
-          <option value="Caixa Térmica (Quinta 9h30)">Caixa Térmica (Quinta 9h30)</option>
-          <option value="Caixa Seca (Quinta 9h30)">Caixa Seca (Quinta 9h30)</option>
-          <option value="À Parte (Carvão e Bebidas)">À Parte (Carvão e Bebidas)</option>
+          <option value="Manhã em Casa (09h45)">Manhã em Casa (09h45)</option>
+          <option value="Descida 1 (11h15 — Estrutura e Secos)">Descida 1 (11h15 — Estrutura e Secos)</option>
+          <option value="Busca 1 (12h05 — Almoço)">Busca 1 (12h05 — Almoço)</option>
+          <option value="Busca 2 (14h25 — Belisquetes)">Busca 2 (14h25 — Belisquetes)</option>
+          <option value="Descida 2 (16h15 — Carnes da Ceia)">Descida 2 (16h15 — Carnes da Ceia)</option>
+          <option value="Buscas Finais (19h50 e 20h35)">Buscas Finais (19h50 e 20h35)</option>
+          <option value="Lembretes Pós-Natal">Lembretes Pós-Natal</option>
         </select>
       </div>
       <div class="btn-row" style="justify-content:flex-end;margin-top:8px">
@@ -1076,7 +1199,7 @@
   <!-- Modal: Share Checklist -->
   <div class="modal-backdrop" id="modalShare">
     <div class="modal-box">
-      <h3 class="modal-title">Compartilhar Checklist das Caixas</h3>
+      <h3 class="modal-title">Compartilhar Checklist de Descidas</h3>
       <div class="field">
         <label for="shareScope">O que incluir</label>
         <select id="shareScope" class="select">
@@ -1106,7 +1229,7 @@
   <div class="modal-backdrop" id="modalConfirmReset">
     <div class="modal-box">
       <h3 class="modal-title">Restaurar checklist padrão?</h3>
-      <p class="muted" style="margin:0 0 14px">Isso volta todos os itens originais das caixas de quinta (Caixa Térmica, Caixa Seca, Carvão e Bebidas e pendências de quarta) e limpa as marcações atuais.</p>
+      <p class="muted" style="margin:0 0 14px">Isso volta todos os itens originais das descidas, buscas rápidas e lembretes pós-Natal e limpa as marcações atuais.</p>
       <div class="btn-row" style="justify-content:flex-end">
         <button type="button" class="btn" data-close-modal="modalConfirmReset">Cancelar</button>
         <button type="button" class="btn btn-crimson" id="btnConfirmResetShop">Sim, restaurar</button>
@@ -1123,490 +1246,439 @@
     (function () {
       'use strict';
 
-      var STORAGE_KEY = 'natal_na_brasa_2026_v13';
+      var STORAGE_KEY = 'natal_na_brasa_2026_v14';
 
-      /* ================= RECIPES ================= */
+      /* ================= RECIPES (9 PREPAROS — SEM BATATA BOLINHA) ================= */
       var RECIPES = [
         {
           id: 'r_cupim', cat: 'carnes', shortTitle: 'Cupim (3 peças)',
-          title: 'Cupim Embrulhado (~2,5 kg no total — 3 peças)',
-          badge: 'Destaque Ceia', temp: 'Meta: 95°C internos', time: 'Entra 10h30',
-          note: 'O cupim (~2,5 kg no total) veio dividido em 3 peças menores — elas cozinham mais rápido que peça única. Acompanhe no termômetro de espeto e tire cada peça conforme bater 95°C internos.',
+          title: 'Cupim Embrulhado (~2,5 kg em 3 peças <1 kg)',
+          badge: 'Destaque Ceia', temp: 'Meta: 95°C + macio', time: 'Entra 16h35',
+          note: 'Já temperado e no celofane desde 23/12: enrole em 4–5 voltas de alumínio hoje de manhã! Como são 3 peças <1 kg, entram às 16h35 e ficam prontas entre 19h25 e 19h55. Ao bater 95°C, deslize o pacote fechado para o 2º andar no canto extremo direito (estufa natural ~65–75°C) até 20h25.',
           timers: [
             { label: 'Girar Cupim (55m)', min: 55 },
-            { label: 'Descanso Carnes (20m)', min: 20 }
+            { label: 'Checar Cupim (2h50)', min: 170 }
           ],
           ingredients: [
-            'Cupim (~2,5 kg no total, dividido em 3 peças)',
-            'Alho',
-            'Sal grosso',
-            'Pimenta-do-reino',
-            'Óleo',
-            'Celofane e papel alumínio (para embrulhar)'
+            'Cupim (~2,5 kg no total, dividido em 3 peças <1 kg — já temperadas e no celofane)',
+            'Papel alumínio largo (4 a 5 voltas bem vedadas em cada peça hoje de manhã)'
           ],
           steps: [
-            'Quarta 23/12 (em casa): tempere as 3 peças de cupim com alho, sal grosso, pimenta-do-reino e óleo.',
-            'Embrulhe já na quarta em celofane e papel alumínio e deixe na geladeira.',
-            'Quinta 24/12 às 9h30: leve na caixa térmica para a área da churrasqueira.',
-            'Às 10h30: coloque o cupim embrulhado na brasa baixa/indireta, girando a cada 50–60 min.',
-            'Meça com o termômetro de espeto: como são 3 peças menores, retire cada uma conforme atingir 95°C internos e deixe descansar embrulhada.',
-            'Às 20h00: fatie e monte na travessa para servir entre 20h20 e 21h00.'
+            'Manhã em casa (09h45): enrole cada uma das 3 peças (já no celofane) em 4–5 voltas justas de papel alumínio, dobrando bem as pontas para não vazar líquido, e devolva à geladeira.',
+            'Descida 2 (16h15): leve as 3 peças embrulhadas para a churrasqueira.',
+            'Às 16h35: coloque na Zona Indireta (1º andar direita ao fundo — ou 2º andar esquerda ao fundo, ~150–170°C, teste da mão 8–10 s).',
+            'Gire os 3 pacotes às 17h35 e às 18h35.',
+            'A partir das 19h25: meça furando pelo papel até o centro exato de cada peça (comece pela menor).',
+            'Retire cada peça quando marcar 95°C E o espeto atravessar sem resistência (como manteiga), movendo o pacote fechado para o 2º andar no canto extremo direito (estufa natural ~65–75°C, 12+ s na mão).',
+            'Às 20h25: abra os pacotes sobre uma travessa para salvar todo o caldo natural, fatie grosso contra as fibras e regue com o próprio caldo quente.'
           ]
         },
         {
           id: 'r_chester', cat: 'carnes', shortTitle: 'Chester (~3,6 kg)',
-          title: 'Chester na Brasa Indireta (~3,6 kg — Sem Celofane)',
-          badge: 'Ave Natalina', temp: '74°C peito / 80°C coxa', time: 'Entra 16h30',
-          note: 'Assa aberto na brasa indireta, sem celofane. Se vierem miúdos dentro do chester na quarta, separe-os para pré-cozinhar e usar na Farofa.',
+          title: 'Chester na Brasa Indireta (~3,6 kg — Tenda de Alumínio)',
+          badge: 'Ave Natalina', temp: '70–71°C peito / 78–82°C coxa', time: 'Entra 16h35',
+          note: 'Já temperado com manteiga de ervas sob a pele, amarrado e com cebola/limão/ervas na cavidade. Posicione no 2º andar direito com as COXAS voltadas para a brasa e o PEITO para a parede oposta. Tirar o peito a 70–71°C (pasteurização USDA segura + carryover leva a 74°C sem ressecar).',
           timers: [
-            { label: 'Descanso Carnes (15m)', min: 15 },
+            { label: 'Checagem 18h15 (1h40)', min: 100 },
             { label: 'Descanso Carnes (20m)', min: 20 }
           ],
           ingredients: [
-            'Chester (~3,6 kg)',
-            'Manteiga de ervas: manteiga, alho, alecrim, tomilho e cheiro-verde',
-            'Barbante (para amarrar)'
+            'Chester (~3,6 kg — pronto na geladeira com manteiga de ervas, amarrado e aromáticos na cavidade)',
+            'Forma de alumínio descartável (embaixo da ave, para aparar a manteiga e evitar pingos na Paleta)',
+            '2 folhas compridas de papel alumínio emendadas (para a Tenda folgada, 6–8 cm acima da pele)'
           ],
           steps: [
-            'Quarta 23/12 (em casa): tempere o chester (~3,6 kg) e separe os miúdos para a farofa, caso venham dentro da ave.',
-            'Prepare a manteiga de ervas (manteiga, alho, alecrim, tomilho e cheiro-verde) e espalhe sob a pele do chester.',
-            'Amarre o chester com barbante e deixe em assadeira na geladeira.',
-            'Quinta 24/12 às 9h30: leve na caixa térmica para a churrasqueira.',
-            'Às 16h30: coloque o chester na brasa indireta, aberto, sem celofane, até atingir 74°C no peito e 80°C na coxa.',
-            'Às 19h00: dourar o chester. Às 19h30: retirar e descansar 15–20 min coberto.',
-            'Às 20h00: fatiar e montar a travessa.'
+            'Às 16h00: retire o Chester da geladeira em casa e desça às 16h15.',
+            'Às 16h35: posicione no 2º andar (lado direito, sem carvão embaixo), peito para cima dentro da forma descartável, com as coxas voltadas para o lado da brasa e o peito para a parede oposta.',
+            'Erga a Tenda de Alumínio folgada (6–8 cm de espaço livre acima da pele, sem encostar), deixando a lateral voltada para a brasa semiaberta para o calor circular por cima.',
+            'Às 18h15: cheque no termômetro (peito esperado ~45–50°C; se <40°C, reforce o carvão).',
+            'Por volta das 18h45 (quando o peito passar de 55°C): retire a tenda para a pele secar e dourar bem (pincele manteiga da forma se a pele parecer seca).',
+            'Entre 19h55 e 20h00: meça no peito (parte mais alta, paralelo à grelha, sem tocar osso → 70–71°C) e na coxa (entre coxa e sobrecoxa, sem tocar fêmur → 78–82°C).',
+            'Retire e descanse 20–25 min na tábua SEM abafar a pele (preserva a crocância enquanto sobe para ~74°C).',
+            'Às 20h25: retire e descarte cebola, limão e ervas da cavidade, escorra o líquido acumulado e coloque farofa quente na cavidade só para apresentação.'
           ]
         },
         {
           id: 'r_paleta', cat: 'carnes', shortTitle: 'Paleta Defumada',
-          title: 'Paleta Suína Cozida e Defumada (3,782 kg) com Glacê',
-          badge: 'Suíno Natalino', temp: 'Meta: 60–65°C no centro', time: 'Entra 17h00',
-          note: 'A paleta já é cozida e defumada: vai na brasa indireta SEM pacote de alumínio, apenas para aquecer e dourar até 60–65°C no centro. No glacê, use menos mostarda escura do que usaria de Dijon (é mais picante/amarga) — prove e compense no açúcar mascavo.',
+          title: 'Paleta Suína Cozida e Defumada (3,782 kg) + Glacê & Abacaxi',
+          badge: 'Suíno Natalino', temp: 'Tirar a 60–63°C centro', time: 'Entra 17h00',
+          note: 'Já é cozida e defumada — vai sem pacote de alumínio no 1º andar direito (na frente, sob a forma do Chester, que funciona como teto defletor). Glacê com mostarda escura Hemmer já pronto; pincelar a cada 15 min só a partir das 18h45 para não queimar o mascavo.',
           timers: [
             { label: 'Pincelar Paleta (15m)', min: 15 },
-            { label: 'Descanso Carnes (15m)', min: 15 }
+            { label: 'Grelhar Abacaxi (2m)', min: 2 },
+            { label: 'Descanso Carnes (20m)', min: 20 }
           ],
           ingredients: [
-            'Paleta suína cozida e defumada (3,782 kg)',
-            'Glacê: calda do abacaxi em calda',
-            'Glacê: açúcar mascavo',
-            'Glacê: cravo',
-            'Glacê: mostarda escura (usar menos que Dijon; provar e compensar no açúcar)'
+            'Paleta suína cozida e defumada (3,782 kg — tirar da geladeira às 16h00)',
+            'Glacê pronto em pote (calda de abacaxi, açúcar mascavo, cravo e mostarda escura Hemmer)',
+            'Rodelas de abacaxi guardadas (secar no papel-toalha antes de grelhar às 20h25)'
           ],
           steps: [
-            'Quarta 23/12 (em casa): prepare o glacê misturando a calda do abacaxi em calda, açúcar mascavo, cravo e mostarda escura (use menos mostarda escura que Dijon, prove e compense no açúcar mascavo). Guarde em pote na geladeira.',
-            'Quinta 24/12 às 9h30: leve a paleta e o pote de glacê na caixa térmica.',
-            'Às 17h00: coloque a paleta defumada (3,782 kg) na brasa indireta, sem pacote de alumínio — é só aquecer e dourar até 60–65°C no centro.',
-            'Às 18h15: coloque o pote de glacê na beirada da brasa só para amolecer e comece a pincelar a paleta a cada 15 min.',
-            'Às 19h00: faça a última pincelada de glacê.',
-            'Às 19h30: retire a paleta e deixe descansar 15–20 min coberta.',
-            'Às 20h00: fatie e monte a travessa.'
+            'Às 16h00: tire a Paleta da geladeira em casa para quebrar o frio extremo do miolo; desça às 16h15.',
+            'Às 17h00: coloque no 1º andar (lado direito, na frente, abaixo da forma do Chester), sem pacote fechado de alumínio.',
+            'Às 18h15: cheque o centro geométrico da parte mais grossa (esperado ~40–45°C).',
+            'Às 18h45: apoie o pote de glacê na beirada mansa da brasa só para amolecer e pincele toda a paleta a cada 15 minutos (18h45, 19h00, 19h15, 19h30 e 19h45).',
+            'Entre 19h55 e 20h00: retire quando o centro geométrico marcar 60–63°C (o carryover completa até ~65°C).',
+            'Descanse 20–25 min coberta frouxamente com alumínio.',
+            'Às 20h25: seque as rodelas de abacaxi no papel-toalha e grelhe no 1º andar direto forte por 2 min de cada lado. Fatie a paleta e decore a travessa com o abacaxi grelhado.'
           ]
         },
         {
           id: 'r_almoco', cat: 'carnes', shortTitle: 'Almoço (6 pessoas)',
-          title: 'Almoço na Brasa (6 pessoas — 12h30)',
-          badge: 'Almoço 6p', temp: 'Brasa 12h30', time: '12h30',
-          note: 'O segundo ancho fica para o almoço de 25/12, se precisar. Tulipa (1 kg) e coxinha da asa já vêm temperadas — vão direto para a brasa. Vinagrete sem pimentão.',
-          timers: [],
+          title: 'Almoço na Brasa (6 pessoas — 13h30) + Molho de Cebola',
+          badge: 'Almoço 6p', temp: 'Ancho 51–55°C / Aves 80–85°C', time: '12h15 – 13h30',
+          note: '2º ancho fica para 25/12. Conferir hoje cedo se a linguiça de casa está descongelada. Como tomate e pimentão saíram do plano, a cebola fatiada fina vai de molho 10 min em água gelada para perder o ardor e virar um ótimo acompanhamento ácido de churrasco.',
+          timers: [
+            { label: 'Selar Ancho (4m)', min: 4 },
+            { label: 'Descanso Ancho (10m)', min: 10 },
+            { label: 'Cebola Água Gelada (10m)', min: 10 }
+          ],
           ingredients: [
-            '1 ancho (~1,5 kg — 2º ancho fica para 25/12, se precisar)',
-            'Linguiça cuiabana (1 kg)',
-            'Tulipa (1 kg, já temperada)',
-            'Coxinha da asa (já temperada)',
-            'Pão de alho',
-            'Queijo coalho',
-            'Banana-da-terra (3 unidades para o almoço)',
-            'Vinagrete sem pimentão: cebola picada (pronta em pote desde quarta), tomate (picado na hora), azeite, vinagre e sal'
+            '1 ancho inteiro (~1,5 kg — 2º ancho fica p/ 25/12) + sal grosso/parrilla na hora de ir ao fogo',
+            'Tulipa e coxinha da asa (já temperadas)',
+            'Linguiça encontrada em casa (conferir descongelamento)',
+            'Pão de alho e queijo coalho',
+            'Molho de cebola (sem tomate e sem pimentão): cebola fatiada fina, água gelada, vinagre, azeite, sal, pitada de açúcar e cheiro-verde'
           ],
           steps: [
-            'Quarta 23/12 (tarde): pique a cebola do vinagrete e guarde em pote fechado (o tomate fica para picar na quinta, na churrasqueira).',
-            'Quarta 23/12 (noite): desça tulipa (1 kg), coxinha da asa (as duas já temperadas) e 1 ancho para a geladeira para descongelar.',
-            'Quinta 24/12 às 9h30: carnes, queijo coalho e pão de alho descem na caixa térmica; 3 bananas-da-terra, tomate, cebola do vinagrete, azeite, vinagre e sal grosso descem na caixa seca.',
-            'Às 12h30: asse na brasa o ancho (~1,5 kg), linguiça cuiabana, tulipa e coxinha da asa (direto para a brasa), pão de alho, queijo coalho e as 3 bananas-da-terra.',
-            'Na hora de servir: pique o tomate na churrasqueira e monte o vinagrete sem pimentão com a cebola, azeite, vinagre e sal.'
+            'Às 12h05 (Busca 1): traga todas as carnes do almoço, pão de alho, queijo coalho e cebola direto da geladeira (brasa já limpa e formada desde 11h20).',
+            'Às 12h15: coloque tulipa e coxinha da asa na zona média (5–6 s na mão), virando a cada 8–10 min (~35–45 min) até 80–85°C no ponto mais grosso da coxinha sem tocar osso.',
+            'Às 12h30: coloque a linguiça na zona média, virando a cada 5 min SEM furar a tripa, até 71–74°C (medir pela ponta no sentido do comprimento).',
+            'Às 12h30: deixe a cebola fatiada fina de molho em água bem gelada por 10 min (neutraliza o ardor sulfuroso).',
+            'Às 12h45: seque o 1º Ancho com papel-toalha, salgue na hora e sele no 1º andar direto forte (2–3 s) por 3–4 min de cada lado; suba ao 2º andar / indireto até 51–52°C (ao ponto p/ mal) ou 55°C (ao ponto).',
+            'Às 13h10: retire o Ancho para descansar 10–12 min na tábua antes de fatiar contra as fibras. Assar pão de alho e queijo coalho em calor médio.',
+            'Às 13h20: escorra bem a cebola gelada e tempere com vinagre, azeite, sal, pitada de açúcar e cheiro-verde. Servir às 13h30.'
           ]
         },
         {
-          id: 'r_farofa', cat: 'acompanhamentos', shortTitle: 'Farofa Natalina',
-          title: 'Farofa Natalina (Única · Separar Porção Sem Banana)',
-          badge: 'Pronta Quarta', temp: 'Reaquecer 10–15m', time: 'Reaquecer 19h00',
-          note: 'Farofa única com 3 bananas-da-terra douradas misturadas (separar uma porção SEM banana antes de misturar). Reaquecimento na brasa (sem fogão): SEM TAMPAR, para não amolecer com o vapor! Frigideira de ferro ou travessa de alumínio aberta na beirada da brasa com um pouco de manteiga, mexendo de vez em quando por 10–15 min.',
+          id: 'r_farofa', cat: 'acompanhamentos', shortTitle: 'Farofa Única',
+          title: 'Farofa Única (600 g Farinha + Miúdos + 3 Bananas)',
+          badge: 'Fazer Manhã Casa', temp: 'Reaquecer ABERTA (20h15)', time: 'Manhã 09h45 / 20h15',
+          note: 'Atenção à moela: cozinhar 15 min na pressão antes de refogar (evita textura borrachuda). Separar porção SEM banana antes de misturar as 3 bananas-da-terra. Esfriar destampada. À noite, reaquecer ABERTA para voltar crocante.',
           timers: [
+            { label: 'Pressão Miúdos (15m)', min: 15 },
             { label: 'Reaquecer Farofa (12m)', min: 12 }
           ],
           ingredients: [
-            'Farinha de mandioca',
-            'Manteiga',
-            'Bacon',
-            'Cebola',
-            'Castanha-de-caju xerém',
-            'Miúdos do chester pré-cozidos e picados (se vierem dentro do chester)',
-            '3 bananas-da-terra douradas (separar uma porção SEM banana antes de misturar)',
-            'Um pouco de manteiga extra (para reaquecer na brasa na quinta)'
+            '600 g de farinha de mandioca',
+            '250 g de bacon picado (dos 400 g totais)',
+            'Manteiga generosa (+ um pouco extra p/ reaquecer na brasa)',
+            'Cebola picada',
+            'Miúdos do chester (moela/coração cozidos na pressão 15 min + fígado cru p/ refogar rápido)',
+            'Castanha-de-caju',
+            '3 bananas-da-terra douradas na manteiga (separar porção SEM banana antes de misturar)'
           ],
           steps: [
-            'Quarta 23/12 (em casa): se vierem miúdos dentro do chester, pré-cozinhe e pique-os.',
-            'Prepare a farofa única com farinha de mandioca, manteiga, bacon, cebola, castanha-de-caju xerém e os miúdos do chester pré-cozidos e picados (se vierem).',
-            'Antes de misturar a banana, separe uma porção SEM banana em recipiente à parte.',
-            'Doure as 3 bananas-da-terra e misture no restante da farofa.',
-            'Quinta 24/12 às 9h30: leve a farofa pronta (com a porção sem banana separada) na caixa seca, e a manteiga na caixa térmica.',
-            'Às 19h00 (na churrasqueira): coloque em frigideira de ferro ou travessa de alumínio ABERTA (sem tampar, para não amolecer com o vapor) na beirada da brasa, com um pouco de manteiga, mexendo de vez em quando por 10–15 min até voltar soltinha e crocante.'
+            'Manhã em casa (09h45): separe moela (e coração) do fígado. Pique a moela bem miudinho e cozinhe na pressão com água e pitada de sal por 15 min após pegar pressão; escorra.',
+            'Coloque os 250 g de bacon em panela fria no fogo médio-baixo para derreter a gordura devagar sem queimar.',
+            'Suba o fogo, refogue moela pré-cozida e fígado picado por 2–3 min, junte manteiga generosa e cebola até dourar.',
+            'Adicione a castanha-de-caju e os 600 g de farinha aos poucos, tostando em fogo médio por 5 min. Ajuste sal e pimenta.',
+            'Desligue o fogo e SEPARE agora a porção SEM banana em recipiente à parte.',
+            'Doure as 3 bananas-da-terra em cubos na manteiga sem desmanchar e misture delicadamente no restante da farofa. Deixe esfriar destampada antes de tampar (evita vapor que amolece).',
+            'Às 20h15 (na churrasqueira, grelha livre): aqueça em frigideira/travessa ABERTA no 1º andar na beirada da brasa com manteiga, mexendo a cada 2 min por 12–15 min. Usar parte quente na cavidade do Chester só na montagem (20h25).'
           ]
         },
         {
           id: 'r_arroz', cat: 'acompanhamentos', shortTitle: 'Arroz Festivo',
-          title: 'Arroz Festivo (Pronto Quarta · Reaquecer Tampado)',
-          badge: 'Ceia', temp: 'Pronto >60°C centro', time: 'Reaquecer 18h30',
-          note: 'Reaquecimento na brasa (sem fogão): travessa de alumínio descartável (ou panela com tampa), borrifar um pouco de água, nozinhas de manteiga e tampar bem vedado com papel alumínio. Brasa indireta por 20–30 min, mexendo uma vez no meio.',
+          title: 'Arroz Festivo (150 g Bacon + Passas + Amêndoas)',
+          badge: 'Manhã → Geladeira', temp: 'Reaquecer >74°C (20h00)', time: 'Manhã 10h15 / 20h00',
+          note: 'Segurança alimentar (Bacillus cereus): após pronto pela manhã, espalhar em travessa descartável rasa p/ esfriar rápido e guardar na GELADEIRA em casa. Só desce às 19h50 direto para o vapor vedado na brasa.',
           timers: [
             { label: 'Reaquecer Arroz (25m)', min: 25 }
           ],
           ingredients: [
-            'Arroz',
-            'Bacon',
-            'Cebola',
-            'Alho',
-            'Uvas-passas',
-            'Amêndoas laminadas',
+            'Arroz branco',
+            '150 g de bacon picado (dos 400 g totais)',
+            'Cebola e alho',
+            'Uvas-passas (hidratar 10 min em água morna)',
+            'Amêndoas laminadas (tostar 2 min em frigideira seca)',
             'Cheiro-verde',
-            'Para reaquecer na quinta: um pouco de água e nozinhas de manteiga'
+            'Para reaquecer às 20h00: 3–4 col. sopa de água e nozinhas de manteiga'
           ],
           steps: [
-            'Quarta 23/12 (em casa): deixe o arroz festivo pronto com arroz, bacon, cebola, alho, uvas-passas, amêndoas laminadas e cheiro-verde.',
-            'Quinta 24/12 às 9h30: leve o arroz pronto na caixa seca (e a manteiga na caixa térmica).',
-            'Às 18h30 (na churrasqueira): coloque o arroz em travessa de alumínio descartável (ou panela com tampa), borrife um pouco de água por cima, espalhe nozinhas de manteiga e tampe bem vedado com papel alumínio.',
-            'Leve à brasa indireta por 20–30 min, mexendo uma vez no meio (o vapor reaquece sem ressecar).',
-            'Confirme com o termômetro: pronto acima de 60°C no centro.'
+            'Manhã em casa (10h15): doure os 150 g de bacon em panela fria; refogue cebola e alho e cozinhe o arroz com água quente e sal.',
+            'Hidrate as uvas-passas em água morna por 10 min e escorra; toste as amêndoas laminadas em frigideira seca por 2 min (cuidado para não queimar).',
+            'Com o fogo desligado, solte o arroz com garfo e misture passas, amêndoas laminadas e cheiro-verde.',
+            'Transfira imediatamente para uma travessa descartável rasa de alumínio, deixe perder o vapor (~20–30 min), vede com papel alumínio e guarde na GELADEIRA.',
+            'Às 19h50 (Busca 3): traga da geladeira direto para a churrasqueira.',
+            'Às 20h00 (grelha livre): abra o alumínio, borrife 3–4 col. sopa de água, distribua nozinhas de manteiga e vede perfeitamente. Leve ao 2º andar indireto por 25 min, mexendo 1× às 20h12 e revedando. Pronto acima de 74°C no centro.'
           ]
         },
         {
           id: 'r_salpicao', cat: 'acompanhamentos', shortTitle: 'Salpicão',
-          title: 'Salpicão Montado (Quarta) + Batata Palha na Hora',
-          badge: 'Pronto Quarta', temp: 'Servir frio', time: 'Finalizar 20h00',
-          note: 'Já desce montado na caixa térmica; batata palha vai separada na caixa seca e entra por cima apenas às 20h00 ao servir.',
+          title: 'Salpicão Montado (800 g Frango) + Batata Palha na Hora',
+          badge: 'Pronto na Geladeira', temp: 'Servir bem gelado', time: 'Desce 20h35',
+          note: 'Já está pronto na geladeira desde 23/12 (800 g frango, 300 g maionese, cenoura, salsão, maçã verde com limão, ajustado com limão, mostarda e azeite). Fica na geladeira em casa até 20h35!',
           timers: [],
           ingredients: [
-            'Peito de frango cozido e desfiado',
-            'Cenoura ralada',
-            'Salsão',
-            'Maçã verde com limão',
-            'Uvas-passas',
-            'Maionese',
-            'Batata palha (colocar só na quinta, ao servir)'
+            'Salpicão pronto na geladeira (800 g frango, 300 g maionese, cenoura, salsão, maçã verde c/ limão)',
+            'Batata palha (na Descida 1 — colocar só na hora de levar à mesa às 20h35)'
           ],
           steps: [
-            'Quarta 23/12 (em casa): cozinhe e desfie o peito de frango.',
-            'Monte o salpicão misturando frango desfiado, cenoura ralada, salsão, maçã verde com limão, uvas-passas e maionese. Guarde na geladeira.',
-            'Quinta 24/12 às 9h30: salpicão desce na caixa térmica; batata palha desce na caixa seca.',
-            'Às 20h00: coloque a batata palha por cima do salpicão na hora de montar a mesa.'
-          ]
-        },
-        {
-          id: 'r_batata', cat: 'acompanhamentos', shortTitle: 'Batatas Bolinha',
-          title: 'Batatas Bolinha Pré-cozidas e Douradas na Brasa',
-          badge: 'Pronto Quarta', temp: 'Brasa indireta', time: 'Finalizar 18h30',
-          note: 'Finalização na brasa (sem fogão): travessa de alumínio ABERTA na brasa indireta até dourar, virando uma vez.',
-          timers: [],
-          ingredients: [
-            'Batatas bolinha pré-cozidas (firmes)',
-            'Alecrim',
-            'Alho',
-            'Azeite',
-            'Sal grosso',
-            'Pimenta-do-reino'
-          ],
-          steps: [
-            'Quarta 23/12 (em casa): pré-cozinhe as batatas bolinha deixando-as firmes.',
-            'Tempere com alecrim, alho, azeite, sal grosso e pimenta-do-reino.',
-            'Quinta 24/12 às 9h30: leve as batatas já temperadas na caixa seca.',
-            'Às 18h30 (na churrasqueira): coloque em travessa de alumínio aberta na brasa indireta até dourar, virando uma vez.'
+            'Mantenha na geladeira do apartamento durante todo o dia (sem risco de calor).',
+            'Às 20h35 (Busca 4): alguém busca bem gelado em casa.',
+            'Prove gelado antes de servir (o frio reduz a percepção de sal nas papilas gustativas) e ajuste sal ou limão se necessário.',
+            'Cubra com a batata palha apenas no instante de colocar na mesa.'
           ]
         },
         {
           id: 'r_caponata', cat: 'entradas', shortTitle: 'Caponata & Pasta',
-          title: 'Caponata de Berinjela + Pasta de Gorgonzola',
-          badge: 'Fazer Quarta', temp: 'Servir frias (15h)', time: 'Montar 15h00',
-          note: 'Caponata sem pimentão, serve fria. Gorgonzola entra todo na pasta (sem pedaço na tábua) e as nozes picadas ficam separadas para finalizar na mesa.',
+          title: 'Caponata (680 g Berinjela) + Pasta de Gorgonzola',
+          badge: 'Prontos na Geladeira', temp: 'Pasta 20 min fora do frio', time: 'Servir 14h45',
+          note: 'Caponata sem pimentão e sem azeitona; Pasta de gorgonzola (300 g gorgonzola + 225 g cream cheese, sem creme de leite) fica bem firme gelada — tirar da geladeira às 14h25 (~20 min antes) para não quebrar as torradas.',
           timers: [],
           ingredients: [
-            'Caponata (sem pimentão): 3 berinjelas, tomate, cebola, alho, azeitonas verdes, azeite, vinagre, orégano e sal',
-            'Pasta de gorgonzola: gorgonzola (todo, sem pedaço na tábua), cream cheese e creme de leite',
-            'Nozes picadas (separadas para finalizar a pasta na mesa)'
+            'Caponata pronta na geladeira (680 g berinjela, sem pimentão e sem azeitona)',
+            'Pasta de gorgonzola pronta (300 g gorgonzola + 225 g cream cheese, sem creme de leite)',
+            'Nozes picadas (separadas para polvilhar por cima na hora de servir)',
+            'Fio fino de azeite (opcional, se quiser amaciar a pasta)'
           ],
           steps: [
-            'Quarta 23/12 (em casa): asse a caponata no forno (3 berinjelas, tomate, cebola, alho, azeitonas verdes, azeite, vinagre, orégano e sal — sem pimentão). Guarde em pote fechado na geladeira (serve fria).',
-            'Prepare a pasta de gorgonzola misturando todo o gorgonzola, cream cheese e creme de leite. Separe nozes picadas para finalizar na mesa.',
-            'Quinta 24/12 às 9h30: caponata e pasta de gorgonzola descem na caixa térmica; nozes picadas descem na caixa seca.',
-            'Às 15h00: sirva na mesa de belisquetes finalizando a pasta com as nozes picadas, acompanhadas de torradas e pão italiano fatiado na hora.'
+            'Às 14h25 (Busca 2): traga metade da caponata e a pasta de gorgonzola da geladeira.',
+            'Deixe a pasta ~20 min em temperatura ambiente para ganhar cremosidade (pingue um fio fino de azeite por cima se achar firme demais para as torradas).',
+            'Às 14h45: finalize a pasta com as nozes picadas por cima e sirva com torradas e pão italiano fatiado na hora.'
           ]
         },
         {
           id: 'r_mesa_tarde', cat: 'entradas', shortTitle: 'Mesa de Belisquetes',
-          title: 'Mesa de Belisquetes (15h00)',
-          badge: 'Porcionada Quarta', temp: 'Frio / Ambiente', time: 'Montar 15h00',
-          note: 'Servir metade e deixar o resto fechado para reposição. Gorgonzola vai todo na pasta (não vai em pedaço na tábua). Torradas entram na mesa junto com o pão italiano fatiado na hora.',
+          title: 'Mesa de Belisquetes (14h45 — Servir Metade)',
+          badge: 'Montar 14h45', temp: 'Frio / Ambiente', time: '14h45',
+          note: 'Sirva metade e deixe a outra metade fechada na geladeira/casa para reposição ou para o dia 25. Castanhas e torradas saem do pacote só na hora de montar para não murchar.',
           timers: [],
           ingredients: [
-            'Brie',
-            'Parmesão (~350 g no total)',
-            'Salame',
-            'Mix de castanhas',
-            'Nozes',
-            'Damasco',
-            'Uva lavada',
-            'Azeitonas',
-            'Caponata de berinjela e Pasta de gorgonzola (com nozes picadas na mesa)',
-            'Torradas e 2 pães italianos (fatiados na hora)'
+            'Parmesão do Oba (metade p/ servir, metade na geladeira)',
+            'Salame (metade p/ servir, metade na geladeira)',
+            'Uvas lavadas (metade p/ servir, metade na geladeira)',
+            'Caponata de berinjela + Pasta de gorgonzola com nozes picadas',
+            'Mix de castanhas, nozes e damasco (abrir só na hora, metade p/ servir)',
+            'Torradas e pão italiano fatiado na hora'
           ],
           steps: [
-            'Quarta 23/12 (em casa): porcione brie, parmesão (~350 g no total), salame, mix de castanhas, nozes, damasco, uva lavada e azeitonas — metade para servir, metade fechada para reposição.',
-            'Quinta 24/12 às 9h30: queijos, salame, uva, azeitonas, caponata e pasta descem na caixa térmica; mix de castanhas, nozes, damasco, torradas e 2 pães italianos descem na caixa seca.',
-            'Às 15h00: monte a mesa servindo metade e mantendo o resto fechado para reposição; fatie o pão italiano na hora e sirva junto com as torradas, caponata e pasta de gorgonzola.'
+            'Às 14h25 (Busca 2): traga apenas metade dos itens frios da geladeira.',
+            'Às 14h45: abra os pacotes de castanhas e torradas só agora para manter a crocância, fatie o pão italiano na hora e monte a mesa com a caponata e a pasta de gorgonzola com nozes.'
           ]
         }
       ];
 
-      /* ================= ROTEIRO STEPS ================= */
+      /* ================= ROTEIRO STEPS (COM JANELAS DE DESCANSO) ================= */
       var STEPS = [
-        /* QUARTA 23/12 — PREPARO EM CASA */
+        /* MANHÃ EM CASA */
         {
-          id: 's1', day: '23', dayLabel: 'Qua 23/12', timeText: 'Manhã',
-          title: 'Compromissos fora, entrega de mercado (9h–18h) e comprar 2 pães italianos',
-          desc: 'Compromissos fora pela manhã; entrega de mercado em casa entre 9h e 18h; comprar 2 pães italianos.',
-          tag: 'Manhã', recipes: []
+          id: 's01', day: 'manha', dayLabel: 'Manhã · Casa', timeText: '04h00–09h30', rest: true,
+          title: 'DESCANSO 1 — Sono (~5h30)',
+          desc: 'Prioridade total após a madrugada de compras. Não precisa acordar antes das 9h30.',
+          tag: 'Descanso', recipes: []
         },
         {
-          id: 's2', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 1',
-          title: 'Caponata de berinjela no forno (sem pimentão)',
-          desc: '3 berinjelas, tomate, cebola, alho, azeitonas verdes, azeite, vinagre, orégano e sal. Pote fechado na geladeira; serve fria.',
-          tag: 'Em Casa', recipes: ['r_caponata']
-        },
-        {
-          id: 's3', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 2',
-          title: 'Montar Salpicão',
-          desc: 'Peito de frango cozido e desfiado, cenoura ralada, salsão, maçã verde com limão, uvas-passas e maionese. Batata palha só na quinta, ao servir.',
-          tag: 'Em Casa', recipes: ['r_salpicao']
-        },
-        {
-          id: 's4', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 3',
-          title: 'Farofa única pronta (com 3 bananas-da-terra + porção sem banana)',
-          desc: 'Farinha de mandioca, manteiga, bacon, cebola, castanha-de-caju xerém e os miúdos do chester pré-cozidos e picados (se vierem). Separar uma porção SEM banana antes de misturar as 3 bananas-da-terra douradas.',
-          tag: 'Em Casa', recipes: ['r_farofa']
-        },
-        {
-          id: 's5', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 4',
-          title: 'Deixar Arroz Festivo pronto',
-          desc: 'Arroz, bacon, cebola, alho, uvas-passas, amêndoas laminadas e cheiro-verde.',
-          tag: 'Em Casa', recipes: ['r_arroz']
-        },
-        {
-          id: 's6', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 5',
-          title: 'Pré-cozinhar e temperar Batatas Bolinha',
-          desc: 'Pré-cozidas (firmes) e temperadas com alecrim, alho, azeite, sal grosso e pimenta-do-reino.',
-          tag: 'Em Casa', recipes: ['r_batata']
-        },
-        {
-          id: 's7', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 6',
-          title: 'Glacê da Paleta pronto (pote na geladeira)',
-          desc: 'Calda do abacaxi em calda, açúcar mascavo, cravo e mostarda escura (usar menos que Dijon, é mais picante/amarga; provar e compensar no açúcar).',
-          tag: 'Em Casa', recipes: ['r_paleta']
-        },
-        {
-          id: 's8', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 7',
-          title: 'Pasta de Gorgonzola pronta',
-          desc: 'Gorgonzola (todo, sem pedaço na tábua), cream cheese e creme de leite. Separar nozes picadas para finalizar na mesa.',
-          tag: 'Em Casa', recipes: ['r_caponata']
-        },
-        {
-          id: 's9', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 8',
-          title: 'Temperar e amarrar Chester (~3,6 kg)',
-          desc: 'Temperado, manteiga de ervas (manteiga, alho, alecrim, tomilho, cheiro-verde) sob a pele, amarrado, em assadeira na geladeira.',
-          tag: 'Em Casa', recipes: ['r_chester']
-        },
-        {
-          id: 's10', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 9',
-          title: 'Temperar e embrulhar Cupim (~2,5 kg em 3 peças)',
-          desc: 'Temperado com alho, sal grosso, pimenta-do-reino e óleo, já embrulhado em celofane e papel alumínio, na geladeira.',
-          tag: 'Em Casa', recipes: ['r_cupim']
-        },
-        {
-          id: 's11', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 10',
-          title: 'Porcionar Mesa de Belisquetes',
-          desc: 'Brie, parmesão (~350 g no total), salame, mix de castanhas, nozes, damasco, uva lavada e azeitonas. Metade para servir, metade fechada para reposição.',
-          tag: 'Em Casa', recipes: ['r_mesa_tarde']
-        },
-        {
-          id: 's12', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 11',
-          title: 'Adiantar Vinagrete do almoço',
-          desc: 'Cebola picada em pote fechado; tomate pica na quinta, na churrasqueira (sem pimentão).',
-          tag: 'Em Casa', recipes: ['r_almoco']
-        },
-        {
-          id: 's13', day: '23', dayLabel: 'Qua 23/12', timeText: 'Tarde · 12',
-          title: 'Gelar bebidas e conferir insumos da churrasqueira',
-          desc: 'Colocar cerveja e refrigerante para gelar (já tem bastante). Conferir carvão (2 sacos de 8 kg), papel alumínio, celofane e barbante.',
-          tag: 'Logística', recipes: []
-        },
-        {
-          id: 's14', day: '23', dayLabel: 'Qua 23/12', timeText: 'Noite',
-          title: 'Descongelar carnes do almoço e deixar caixas prontas',
-          desc: 'Descer tulipa (1 kg), coxinha da asa — as duas já temperadas — e 1 ancho para a geladeira para descongelar; deixar caixa térmica e caixa seca prontas para quinta.',
-          tag: 'Noite', recipes: ['r_almoco']
+          id: 's02', day: 'manha', dayLabel: 'Manhã · Casa', timeText: '09h45–11h00',
+          title: 'Fogão em casa: Miúdos, Farofa Única, Arroz Festivo + Alumínio no Cupim',
+          desc: 'Pressão na moela/miúdos (15 min); fazer Farofa Única (separar porção sem banana antes das 3 bananas; esfriar destampada); fazer Arroz Festivo (esfriar em travessa rasa e guardar na GELADEIRA); enrolar as 3 peças de Cupim em 4–5 voltas de alumínio; conferir linguiça de casa.',
+          tag: 'Fogão Casa', timerMin: 15, timerLabel: 'Pressão Miúdos (15m)', recipes: ['r_farofa', 'r_arroz', 'r_cupim']
         },
 
-        /* QUINTA 24/12 — MANHÃ E ALMOÇO NA CHURRASQUEIRA */
+        /* ALMOÇO (6 PESSOAS) */
         {
-          id: 's15', day: '24a', dayLabel: 'Qui 24/12', timeText: '09h30',
-          title: 'Descer as caixas uma vez só e montar a estação',
-          desc: 'Descer caixa térmica, caixa seca, carvão e bebidas de uma só vez (sem fogão lá embaixo e sem subir e descer). Conferir checklist na aba Caixas.',
-          tag: 'Estação', recipes: []
+          id: 's03', day: 'almoco', dayLabel: 'Almoço (6p)', timeText: '11h15',
+          title: 'Descida 1 (Estrutura e Secos) + Acender Churrasqueira (11h20)',
+          desc: 'Descer carvão (16 kg), acendedor, alumínio, travessas, tábuas, facas, termômetro, farofa pronta, bebidas e secos dos belisquetes. Montar em 2 Zonas (carvão só no 1/3 esquerdo) e acender às 11h20.',
+          tag: 'Brasa', timerMin: 45, timerLabel: 'Formar Brasa (45m)', recipes: [], jumpBrasa: true
         },
         {
-          id: 's16', day: '24a', dayLabel: 'Qui 24/12', timeText: '10h00',
-          title: 'Acender a churrasqueira',
-          desc: 'Preparar a cama de brasa para iniciar o cupim às 10h30.',
-          tag: 'Brasa', recipes: []
+          id: 's04', day: 'almoco', dayLabel: 'Almoço (6p)', timeText: '12h05',
+          title: 'Busca 1 (<5 min) — Trazer Carnes do Almoço da Geladeira',
+          desc: 'Trazer tulipa, coxinha da asa, linguiça de casa, 1 ancho (~1,5 kg), pão de alho, queijo coalho e cebola. Conferir brasa limpa (70–80% cinza branca, sem fumaça espessa).',
+          tag: 'Logística', recipes: ['r_almoco']
         },
         {
-          id: 's17', day: '24a', dayLabel: 'Qui 24/12', timeText: '10h30',
-          title: 'Cupim embrulhado na brasa baixa/indireta (3 peças)',
-          desc: 'Girar a cada 50–60 min até 95°C internos. Como são 3 peças menores, cozinham mais rápido que peça única — tirar cada uma conforme o termômetro e descansar embrulhado.',
-          tag: 'Cupim', timerMin: 55, timerLabel: 'Girar Cupim (55m)', recipes: ['r_cupim']
+          id: 's05', day: 'almoco', dayLabel: 'Almoço (6p)', timeText: '12h15',
+          title: 'Entram Tulipa e Coxinha da Asa (Zona Média)',
+          desc: 'Teste da mão 5–6 s. Virar a cada 8–10 min (~35–45 min) até 80–85°C na parte mais grossa da coxinha sem tocar osso.',
+          tag: 'Almoço', recipes: ['r_almoco']
         },
         {
-          id: 's18', day: '24a', dayLabel: 'Qui 24/12', timeText: '12h30',
-          title: 'Almoço para 6 pessoas na brasa',
-          desc: '1 ancho (~1,5 kg), linguiça cuiabana, tulipa e coxinha da asa (já temperadas, direto para a brasa), pão de alho, queijo coalho, banana-da-terra e vinagrete sem pimentão montado na hora. O 2º ancho fica para o almoço de 25/12, se precisar.',
+          id: 's06', day: 'almoco', dayLabel: 'Almoço (6p)', timeText: '12h30',
+          title: 'Entra Linguiça (sem furar) + Cebola na Água Gelada',
+          desc: 'Linguiça na zona média até 71–74°C. Colocar a cebola fatiada fina de molho em água bem gelada por 10 min para tirar o ardor.',
+          tag: 'Almoço', timerMin: 10, timerLabel: 'Cebola Água Gelada (10m)', recipes: ['r_almoco']
+        },
+        {
+          id: 's07', day: 'almoco', dayLabel: 'Almoço (6p)', timeText: '12h45',
+          title: 'Entra 1º Ancho (~1,5 kg — Selar Forte + Subir)',
+          desc: 'Secar com papel-toalha, salgar na hora, selar no 1º andar direto (2–3 s) por 3–4 min/lado; subir ao 2º andar/indireto até 51–52°C (ou 55°C ao ponto). 2º ancho fica p/ 25/12.',
+          tag: 'Ancho', timerMin: 4, timerLabel: 'Selar Ancho (4m)', recipes: ['r_almoco']
+        },
+        {
+          id: 's08', day: 'almoco', dayLabel: 'Almoço (6p)', timeText: '13h10',
+          title: 'Descanso do Ancho (10–12 min) + Pão de Alho, Coalho e Molho',
+          desc: 'Retirar o Ancho p/ descansar na tábua. Assar pão de alho e queijo coalho. Às 13h20, escorrer a cebola e temperar com vinagre, azeite, sal, pitada de açúcar e cheiro-verde.',
+          tag: 'Almoço', timerMin: 10, timerLabel: 'Descanso Ancho (10m)', recipes: ['r_almoco']
+        },
+        {
+          id: 's09', day: 'almoco', dayLabel: 'Almoço (6p)', timeText: '13h30–14h20',
+          title: 'SERVIR ALMOÇO (6 pessoas)',
+          desc: 'Fatiar o Ancho contra as fibras e servir tudo quente. Deixar o carvão baixar naturalmente (sem carnes no fogo).',
           tag: 'Almoço 6p', recipes: ['r_almoco']
         },
 
-        /* QUINTA 24/12 — TARDE E CEIA NA CHURRASQUEIRA */
+        /* TARDE & DESCANSO */
         {
-          id: 's19', day: '24b', dayLabel: 'Qui 24/12', timeText: '15h00',
-          title: 'Montar Mesa de Belisquetes',
-          desc: 'Servir metade e manter o resto fechado para reposição: brie, parmesão, salame, mix de castanhas, nozes, damasco, uva, azeitonas, caponata e pasta de gorgonzola (finalizar com nozes picadas) com torradas e pão italiano fatiado na hora.',
-          tag: 'Tarde', recipes: ['r_mesa_tarde', 'r_caponata']
+          id: 's10', day: 'tarde', dayLabel: 'Tarde', timeText: '14h25',
+          title: 'Busca 2 (<5 min) + Montar Mesa de Belisquetes (14h45)',
+          desc: 'Trazer só metade dos frios da geladeira (caponata, pasta de gorgonzola, parmesão do Oba, salame e uvas). Deixar pasta 20 min fora do frio p/ amaciar; abrir castanhas/torradas só às 14h45 + pão italiano fatiado.',
+          tag: 'Belisquetes', recipes: ['r_mesa_tarde', 'r_caponata']
         },
         {
-          id: 's20', day: '24b', dayLabel: 'Qui 24/12', timeText: '16h30',
-          title: 'Chester na brasa indireta (aberto, sem celofane)',
-          desc: 'Chester (~3,6 kg) na brasa indireta, aberto, sem celofane, até 74°C no peito e 80°C na coxa.',
-          tag: 'Chester', recipes: ['r_chester']
+          id: 's11', day: 'tarde', dayLabel: 'Tarde · Casa', timeText: '14h50–16h15', rest: true,
+          title: 'DESCANSO 2 — Pausa Real e Banho (Zero Fogão, Zero Carne no Fogo)',
+          desc: 'Subir para casa, descansar de verdade e tomar banho sem correria. Às 16h00, tirar Paleta e Chester da geladeira para quebrar o frio extremo.',
+          tag: 'Descanso + Banho', recipes: []
+        },
+
+        /* CEIA (13 PESSOAS) */
+        {
+          id: 's12', day: 'ceia', dayLabel: 'Ceia (13p)', timeText: '16h15',
+          title: 'Descida 2 (Carnes da Ceia) + Reforçar Brasa',
+          desc: 'Descer com Cupim (3 peças no alumínio), Chester (~3,6 kg), Paleta (3,782 kg), pote de glacê, abacaxi e manteiga. Reforçar carvão no lado esquerdo (Técnica da Lateral) p/ estabilizar 150–170°C (8–10 s) até 16h35.',
+          tag: 'Ceia', recipes: [], jumpBrasa: true
         },
         {
-          id: 's21', day: '24b', dayLabel: 'Qui 24/12', timeText: '17h00',
-          title: 'Paleta defumada (3,782 kg) na brasa indireta (sem alumínio)',
-          desc: 'Paleta já cozida, sem pacote de alumínio. É só aquecer e dourar: meta 60–65°C no centro.',
+          id: 's13', day: 'ceia', dayLabel: 'Ceia (13p)', timeText: '16h35',
+          title: 'Entram Chester (2º Andar c/ Tenda) e Cupim (3 peças)',
+          desc: '2º Andar Direita: Chester na forma descartável, aberto, sem celofane, peito p/ cima, coxas voltadas p/ a brasa, sob a Tenda de Alumínio (6–8 cm livre). 1º Andar Direita fundo (ou 2º Esquerda fundo): 3 peças de Cupim (girar a cada 50–60 min; meta 95°C).',
+          tag: '2 Andares', timerMin: 55, timerLabel: 'Girar Cupim (55m)', recipes: ['r_chester', 'r_cupim'], jumpBrasa: true
+        },
+        {
+          id: 's14', day: 'ceia', dayLabel: 'Ceia (13p)', timeText: '17h00',
+          title: 'Entra Paleta Defumada (3,782 kg — 1º Andar Frente)',
+          desc: '1º Andar Direita na frente (abaixo da forma do Chester), sem pacote de alumínio. Apenas aquecer e dourar até 60–63°C no centro.',
           tag: 'Paleta', recipes: ['r_paleta']
         },
         {
-          id: 's22', day: '24b', dayLabel: 'Qui 24/12', timeText: '18h15',
-          title: 'Começar o glacê na paleta (pincelar a cada 15 min)',
-          desc: 'Aquecer o pote de glacê na beirada da brasa só para amolecer antes de pincelar e aplicar na paleta a cada 15 min.',
-          tag: 'Glacê', timerMin: 15, timerLabel: 'Pincelar Paleta (15m)', recipes: ['r_paleta'], jumpReheat: true
+          id: 's15', day: 'ceia', dayLabel: 'Ceia (13p)', timeText: '17h05–18h15', rest: true,
+          title: 'DESCANSO 3 — Curtir a Tarde com a Família',
+          desc: 'Janela tranquila! Apenas girar o Cupim às 17h35 e encostar 4–6 carvões na borda externa do fogo a cada ~45 min.',
+          tag: 'Curtir', timerMin: 45, timerLabel: 'Repor Carvão Lateral (45m)', recipes: []
         },
         {
-          id: 's23', day: '24b', dayLabel: 'Qui 24/12', timeText: '18h30',
-          title: 'Reaquecer o Arroz e finalizar as Batatas Bolinha',
-          desc: 'Arroz: travessa de alumínio descartável tampada bem vedada com papel alumínio, água borrifada e nozinhas de manteiga na brasa indireta por 20–30 min (mexer 1x no meio; >60°C no centro). Batatas: travessa aberta na brasa indireta até dourar, virando uma vez.',
-          tag: 'Reaquecer', timerMin: 25, timerLabel: 'Reaquecer Arroz (25m)', recipes: ['r_arroz', 'r_batata'], jumpReheat: true
+          id: 's16', day: 'ceia', dayLabel: 'Ceia (13p)', timeText: '18h15',
+          title: 'Checagem Térmica (Chester e Paleta) + 2º Giro do Cupim',
+          desc: 'Espetar termômetro: esperado peito do Chester ~45–50°C e centro da Paleta ~40–45°C. Se estiver abaixo de 40°C, reforçar brasa. Fazer o 2º giro do Cupim.',
+          tag: 'Termômetro', recipes: ['r_chester', 'r_paleta', 'r_cupim']
         },
         {
-          id: 's24', day: '24b', dayLabel: 'Qui 24/12', timeText: '19h00',
-          title: 'Reaquecer Farofa (aberta) + última pincelada de glacê + dourar Chester',
-          desc: 'Farofa: SEM tampar, frigideira de ferro ou travessa de alumínio aberta na beirada da brasa com um pouco de manteiga, mexendo por 10–15 min. Última pincelada de glacê na paleta e dourar o chester.',
-          tag: 'Finalização', timerMin: 12, timerLabel: 'Reaquecer Farofa (12m)', recipes: ['r_farofa', 'r_paleta', 'r_chester'], jumpReheat: true
+          id: 's17', day: 'ceia', dayLabel: 'Ceia (13p)', timeText: '18h45',
+          title: 'Tirar Tenda do Chester + Começar Glacê na Paleta (a cada 15 min)',
+          desc: 'Retirar a tenda do Chester assim que o peito passar de 55°C para secar e dourar a pele. Apoiar o pote de glacê na beirada da brasa e pincelar a Paleta às 18h45, 19h00, 19h15, 19h30 e 19h45.',
+          tag: 'Glacê', timerMin: 15, timerLabel: 'Pincelar Paleta (15m)', recipes: ['r_paleta', 'r_chester']
         },
         {
-          id: 's25', day: '24b', dayLabel: 'Qui 24/12', timeText: '19h30',
-          title: 'Retirar as carnes e descansar 15–20 min cobertas',
-          desc: 'Retire o chester (74°C peito / 80°C coxa) e a paleta (60–65°C centro) para descansar 15–20 min cobertas (cupim já descansando embrulhado).',
-          tag: 'Descanso', timerMin: 15, timerLabel: 'Descanso Carnes (15m)', recipes: ['r_cupim', 'r_chester', 'r_paleta']
+          id: 's18', day: 'ceia', dayLabel: 'Ceia (13p)', timeText: '19h25–19h55',
+          title: 'Convergência do Cupim (95°C) → Estufa no 2º Andar',
+          desc: 'Medir cada peça do Cupim pelo papel: ao bater 95°C com espeto deslizando sem resistência, mover o pacote fechado para o 2º andar no canto extremo direito (estufa natural ~65–75°C) até 20h25.',
+          tag: 'Cupim 95°C', recipes: ['r_cupim'], jumpBrasa: true
         },
         {
-          id: 's26', day: '24b', dayLabel: 'Qui 24/12', timeText: '20h00',
-          title: 'Fatiar carnes, montar travessas e batata palha no salpicão',
-          desc: 'Fatie cupim, chester e paleta, monte todas as travessas e coloque a batata palha por cima do salpicão.',
-          tag: 'Montagem', recipes: ['r_cupim', 'r_chester', 'r_paleta', 'r_salpicao']
+          id: 's19', day: 'ceia', dayLabel: 'Ceia (13p)', timeText: '19h50',
+          title: 'Busca 3 (<5 min) — Trazer Arroz Festivo da Geladeira',
+          desc: 'Alguém traz o Arroz Festivo (já na travessa descartável) direto da geladeira. O Salpicão fica gelando em casa até 20h35.',
+          tag: 'Logística', recipes: ['r_arroz']
         },
         {
-          id: 's27', day: '24b', dayLabel: 'Qui 24/12', timeText: '20h20–21h',
-          title: 'Servir a Ceia de Natal (14 pessoas)',
-          desc: 'Tudo quente e montado na mesa — Feliz Natal!',
-          tag: 'Ceia 14p', recipes: []
+          id: 's20', day: 'ceia', dayLabel: 'Ceia (13p)', timeText: '19h55–20h00',
+          title: 'Retirar Chester e Paleta (Descanso 20–25 min)',
+          desc: 'Chester sai com peito 70–71°C (sobe p/ 74°C) e coxa 78–82°C — descansar SEM abafar a pele. Paleta sai com centro 60–63°C — descansar coberta frouxamente. Toda a grelha fica livre!',
+          tag: 'Descanso', timerMin: 20, timerLabel: 'Descanso Carnes (20m)', recipes: ['r_chester', 'r_paleta']
+        },
+        {
+          id: 's21', day: 'ceia', dayLabel: 'Ceia (13p)', timeText: '20h00–20h25',
+          title: 'Reaquecer Arroz (Tampado, 2º Andar) + Farofa Aberta (20h15)',
+          desc: '20h00: borrifar 3–4 col. água + manteiga no Arroz, vedar alumínio bem justo no 2º andar indireto (mexer 1× às 20h12; pronto >74°C). 20h15: reaquecer Farofa ABERTA no 1º andar na beirada com manteiga por 12–15 min.',
+          tag: 'Reaquecer', timerMin: 25, timerLabel: 'Reaquecer Arroz (25m)', recipes: ['r_arroz', 'r_farofa'], jumpReheat: true
+        },
+        {
+          id: 's22', day: 'ceia', dayLabel: 'Ceia (13p)', timeText: '20h25–20h40',
+          title: 'Grelhar Abacaxi (20h25) + Busca 4 (Salpicão 20h35) + Corte e Montagem',
+          desc: 'Secar abacaxi e grelhar 2 min/lado no 1º andar direto. Retirar aromáticos do Chester, escorrer caldo e pôr farofa quente na cavidade; abrir Cupim sobre travessa e fatiar contra a fibra regando com o caldo; fatiar Paleta (c/ abacaxi) e Chester. 20h35: trazer Salpicão gelado, provar sal e pôr batata palha.',
+          tag: 'Montagem', timerMin: 2, timerLabel: 'Grelhar Abacaxi (2m)', recipes: ['r_cupim', 'r_chester', 'r_paleta', 'r_salpicao']
+        },
+        {
+          id: 's23', day: 'ceia', dayLabel: 'Ceia (13p)', timeText: '20h45–21h00',
+          title: 'SERVIR A CEIA DE NATAL (13 pessoas)',
+          desc: 'Carnes acima de 65°C, arroz >74°C, farofa crocante e salpicão bem gelado — Feliz Natal!',
+          tag: 'Ceia 13p', recipes: []
         }
       ];
 
-      /* ================= CHECKLIST DAS CAIXAS (QUARTA + QUINTA 9H30) ================= */
+      /* ================= CHECKLIST DE DESCIDAS E BUSCAS (SEM CAIXA TÉRMICA) ================= */
       var DEFAULT_SHOPPING = [
-        /* Quarta 23/12 — Pendências (2) */
-        { id: 'cx01', sector: 'Quarta 23/12 — Pendências', name: 'Comprar 2 pães italianos', usage: 'Quarta de manhã — para a mesa de belisquetes das 15h', done: false },
-        { id: 'cx02', sector: 'Quarta 23/12 — Pendências', name: 'Receber entrega de mercado em casa (9h–18h)', usage: 'Quarta 23/12', done: false },
+        /* Manhã em Casa (09h45) */
+        { id: 'd01', sector: 'Manhã em Casa (09h45)', name: 'Enrolar 3 peças de Cupim em 4–5 voltas de papel alumínio', usage: 'Estão só no celofane na geladeira — vedar bem e devolver p/ geladeira', done: false },
+        { id: 'd02', sector: 'Manhã em Casa (09h45)', name: 'Conferir se a linguiça de casa está descongelada', usage: 'Para o almoço das 12h30', done: false },
+        { id: 'd03', sector: 'Manhã em Casa (09h45)', name: 'Pressão na moela/miúdos (15 min) + fazer Farofa Única', usage: '600 g farinha, 250 g bacon, 3 bananas (separar porção sem banana; esfriar destampada)', done: false },
+        { id: 'd04', sector: 'Manhã em Casa (09h45)', name: 'Fazer Arroz Festivo e guardar na geladeira', usage: '150 g bacon, passas, amêndoas, cheiro-verde → esfriar em travessa descartável rasa', done: false },
 
-        /* Caixa Térmica — Quinta 9h30 (18) */
-        { id: 'cx03', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Chester (~3,6 kg)', usage: 'Temperado com manteiga de ervas sob a pele e amarrado', done: false },
-        { id: 'cx04', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Cupim embrulhado (~2,5 kg em 3 peças)', usage: 'Temperado e já embalado em celofane e papel alumínio', done: false },
-        { id: 'cx05', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Paleta suína cozida e defumada (3,782 kg)', usage: 'Entra 17h00 na brasa indireta sem alumínio', done: false },
-        { id: 'cx06', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Ancho (1 peça ~1,5 kg)', usage: 'Almoço 12h30 (2º ancho fica para 25/12, se precisar)', done: false },
-        { id: 'cx07', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Linguiça cuiabana (1 kg)', usage: 'Almoço 12h30', done: false },
-        { id: 'cx08', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Tulipa de frango (1 kg, já temperada)', usage: 'Almoço 12h30 — direto para a brasa', done: false },
-        { id: 'cx09', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Coxinha da asa (já temperada)', usage: 'Almoço 12h30 — direto para a brasa', done: false },
-        { id: 'cx10', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Queijo coalho', usage: 'Almoço 12h30', done: false },
-        { id: 'cx11', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Pão de alho', usage: 'Almoço 12h30', done: false },
-        { id: 'cx12', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Caponata de berinjela (pote fechado)', usage: 'Mesa das 15h — serve fria (sem pimentão)', done: false },
-        { id: 'cx13', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Pasta de gorgonzola', usage: 'Mesa das 15h (finalizar com nozes picadas na mesa)', done: false },
-        { id: 'cx14', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Salpicão montado', usage: 'Ceia — batata palha só às 20h00', done: false },
-        { id: 'cx15', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Glacê da paleta (pote)', usage: 'Aquecer na beirada da brasa às 18h15', done: false },
-        { id: 'cx16', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Queijos porcionados (Brie e Parmesão ~350 g)', usage: 'Mesa das 15h — metade p/ servir, metade p/ reposição', done: false },
-        { id: 'cx17', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Salame (porcionado)', usage: 'Mesa das 15h — metade p/ servir, metade p/ reposição', done: false },
-        { id: 'cx18', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Uva lavada', usage: 'Mesa das 15h', done: false },
-        { id: 'cx19', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Azeitonas', usage: 'Mesa das 15h', done: false },
-        { id: 'cx20', sector: 'Caixa Térmica (Quinta 9h30)', name: 'Manteiga', usage: 'Para reaquecer arroz (18h30) e farofa (19h00)', done: false },
+        /* Descida 1 (11h15 — Estrutura e Secos) */
+        { id: 'd05', sector: 'Descida 1 (11h15 — Estrutura e Secos)', name: 'Carvão (2 sacos de 8 kg = 16 kg) + Acendedor', usage: 'Acender às 11h20 só no 1/3 esquerdo', done: false },
+        { id: 'd06', sector: 'Descida 1 (11h15 — Estrutura e Secos)', name: 'Termômetro de espeto da Amazon', usage: 'Fundamental p/ Ancho, Cupim 95°C, Chester 70–71°C, Paleta 60–63°C e Arroz >74°C', done: false },
+        { id: 'd07', sector: 'Descida 1 (11h15 — Estrutura e Secos)', name: 'Papel alumínio + Travessas descartáveis + Forma p/ Chester', usage: 'Tenda de alumínio, aparar gordura do Chester e reaquecer arroz/farofa', done: false },
+        { id: 'd08', sector: 'Descida 1 (11h15 — Estrutura e Secos)', name: 'Facas, pegador, pincel, tábuas, travessas e papel-toalha', usage: 'Secar ancho/abacaxi, pincelar glacê e fatiar', done: false },
+        { id: 'd09', sector: 'Descida 1 (11h15 — Estrutura e Secos)', name: 'Farofa pronta (principal c/ banana + porção sem banana)', usage: 'Seca e estável — reaquece aberta às 20h15', done: false },
+        { id: 'd10', sector: 'Descida 1 (11h15 — Estrutura e Secos)', name: 'Secos dos Belisquetes: castanhas, nozes (inteiras + picadas), damasco, torradas e pão italiano', usage: 'Abrir castanhas e torradas só às 14h45 p/ não murchar', done: false },
+        { id: 'd11', sector: 'Descida 1 (11h15 — Estrutura e Secos)', name: 'Batata palha (para o Salpicão às 20h35)', usage: 'Manter fechada até a hora da ceia', done: false },
+        { id: 'd12', sector: 'Descida 1 (11h15 — Estrutura e Secos)', name: 'Temperos na estação: sal grosso, sal fino, azeite, vinagre, pitada de açúcar e cheiro-verde', usage: 'Ancho e molho de cebola do almoço', done: false },
+        { id: 'd13', sector: 'Descida 1 (11h15 — Estrutura e Secos)', name: 'Bebidas do almoço/tarde', usage: 'Cerveja e refrigerante', done: false },
 
-        /* Caixa Seca — Quinta 9h30 (22) */
-        { id: 'cx21', sector: 'Caixa Seca (Quinta 9h30)', name: 'Farofa pronta (com banana + porção sem banana)', usage: 'Reaquecer aberta na beirada da brasa às 19h00', done: false },
-        { id: 'cx22', sector: 'Caixa Seca (Quinta 9h30)', name: 'Arroz festivo pronto', usage: 'Reaquecer tampado na brasa indireta às 18h30', done: false },
-        { id: 'cx23', sector: 'Caixa Seca (Quinta 9h30)', name: 'Batatas bolinha pré-cozidas e temperadas', usage: 'Dourar em travessa aberta às 18h30', done: false },
-        { id: 'cx24', sector: 'Caixa Seca (Quinta 9h30)', name: 'Mix de castanhas', usage: 'Mesa das 15h (metade p/ servir, metade fechada)', done: false },
-        { id: 'cx25', sector: 'Caixa Seca (Quinta 9h30)', name: 'Nozes (mesa + nozes picadas p/ pasta)', usage: 'Mesa das 15h e finalização da pasta de gorgonzola', done: false },
-        { id: 'cx26', sector: 'Caixa Seca (Quinta 9h30)', name: 'Damasco', usage: 'Mesa das 15h (metade p/ servir, metade fechada)', done: false },
-        { id: 'cx27', sector: 'Caixa Seca (Quinta 9h30)', name: '2 pães italianos', usage: 'Fatiar na hora às 15h00', done: false },
-        { id: 'cx28', sector: 'Caixa Seca (Quinta 9h30)', name: 'Torradas', usage: 'Compradas — entram na mesa das 15h00', done: false },
-        { id: 'cx29', sector: 'Caixa Seca (Quinta 9h30)', name: 'Banana-da-terra (3 para o almoço)', usage: 'Almoço na brasa às 12h30', done: false },
-        { id: 'cx30', sector: 'Caixa Seca (Quinta 9h30)', name: 'Tomate e cebola do vinagrete', usage: 'Cebola já picada em pote; tomate pica na hora (sem pimentão)', done: false },
-        { id: 'cx31', sector: 'Caixa Seca (Quinta 9h30)', name: 'Batata palha', usage: 'Colocar por cima do salpicão às 20h00', done: false },
-        { id: 'cx32', sector: 'Caixa Seca (Quinta 9h30)', name: 'Azeite', usage: 'Vinagrete e finalizações', done: false },
-        { id: 'cx33', sector: 'Caixa Seca (Quinta 9h30)', name: 'Vinagre', usage: 'Vinagrete do almoço', done: false },
-        { id: 'cx34', sector: 'Caixa Seca (Quinta 9h30)', name: 'Sal grosso', usage: 'Ancho e ajustes na churrasqueira', done: false },
-        { id: 'cx35', sector: 'Caixa Seca (Quinta 9h30)', name: 'Facas', usage: 'Tomate do vinagrete, pão italiano e corte das carnes', done: false },
-        { id: 'cx36', sector: 'Caixa Seca (Quinta 9h30)', name: 'Tábuas', usage: 'Almoço, mesa de belisquetes e corte das carnes', done: false },
-        { id: 'cx37', sector: 'Caixa Seca (Quinta 9h30)', name: 'Travessas', usage: 'Montagem final às 20h00', done: false },
-        { id: 'cx38', sector: 'Caixa Seca (Quinta 9h30)', name: 'Travessas de alumínio descartáveis', usage: 'Reaquecer arroz (tampado), farofa (aberta) e batatas (aberta)', done: false },
-        { id: 'cx39', sector: 'Caixa Seca (Quinta 9h30)', name: 'Termômetro culinário de espeto', usage: 'Cupim 95°C, Chester 74°C/80°C, Paleta 60–65°C, Arroz >60°C', done: false },
-        { id: 'cx40', sector: 'Caixa Seca (Quinta 9h30)', name: 'Papel alumínio', usage: 'Vedar arroz no reaquecimento e cobrir carnes no descanso', done: false },
-        { id: 'cx41', sector: 'Caixa Seca (Quinta 9h30)', name: 'Barbante', usage: 'Reserva na estação', done: false },
-        { id: 'cx42', sector: 'Caixa Seca (Quinta 9h30)', name: 'Acendedor', usage: 'Acender a churrasqueira às 10h00', done: false },
+        /* Busca 1 (12h05 — Almoço) */
+        { id: 'd14', sector: 'Busca 1 (12h05 — Almoço)', name: 'Tulipa e coxinha da asa (já temperadas)', usage: 'Entram às 12h15 (meta 80–85°C)', done: false },
+        { id: 'd15', sector: 'Busca 1 (12h05 — Almoço)', name: 'Linguiça de casa', usage: 'Entra às 12h30 sem furar (meta 71–74°C)', done: false },
+        { id: 'd16', sector: 'Busca 1 (12h05 — Almoço)', name: '1 Ancho inteiro (~1,5 kg)', usage: 'Entra às 12h45 (2º ancho fica na geladeira p/ 25/12)', done: false },
+        { id: 'd17', sector: 'Busca 1 (12h05 — Almoço)', name: 'Pão de alho e queijo coalho', usage: 'Entram às 13h10', done: false },
+        { id: 'd18', sector: 'Busca 1 (12h05 — Almoço)', name: 'Cebola fatiada fina + água bem gelada/gelo', usage: '10 min de molho às 12h30 p/ molho ácido sem ardor', done: false },
 
-        /* À Parte — Carvão e Bebidas (2) */
-        { id: 'cx43', sector: 'À Parte (Carvão e Bebidas)', name: 'Carvão (2 sacos de 8 kg)', usage: '16 kg no total — desce separado', done: false },
-        { id: 'cx44', sector: 'À Parte (Carvão e Bebidas)', name: 'Bebidas geladas (cerveja e refrigerante)', usage: 'Desce separado das caixas', done: false }
+        /* Busca 2 (14h25 — Belisquetes Frios) */
+        { id: 'd19', sector: 'Busca 2 (14h25 — Belisquetes)', name: 'Metade da Caponata (680 g berinjela, sem pimentão/azeitona)', usage: '2ª metade fica na geladeira', done: false },
+        { id: 'd20', sector: 'Busca 2 (14h25 — Belisquetes)', name: 'Pasta de gorgonzola (300 g + 225 g cream cheese)', usage: 'Tirar 20 min antes das 14h45 p/ amaciar; polvilhar nozes na hora', done: false },
+        { id: 'd21', sector: 'Busca 2 (14h25 — Belisquetes)', name: 'Metade de Parmesão do Oba, Salame e Uvas', usage: 'Outra metade fica fechada em casa p/ reposição ou dia 25', done: false },
+
+        /* Descida 2 (16h15 — Carnes da Ceia) */
+        { id: 'd22', sector: 'Descida 2 (16h15 — Carnes da Ceia)', name: 'Cupim (3 peças já no celofane + alumínio)', usage: 'Entra às 16h35 (meta 95°C → Estufa 2º andar)', done: false },
+        { id: 'd23', sector: 'Descida 2 (16h15 — Carnes da Ceia)', name: 'Chester (~3,6 kg na assadeira)', usage: 'Tirar da geladeira às 16h00; entra às 16h35 no 2º andar sob Tenda', done: false },
+        { id: 'd24', sector: 'Descida 2 (16h15 — Carnes da Ceia)', name: 'Paleta suína cozida e defumada (3,782 kg)', usage: 'Tirar da geladeira às 16h00; entra às 17h00 no 1º andar frente', done: false },
+        { id: 'd25', sector: 'Descida 2 (16h15 — Carnes da Ceia)', name: 'Pote de glacê da paleta (com mostarda escura Hemmer)', usage: 'Amolecer na beirada da brasa às 18h45 e pincelar a cada 15 min', done: false },
+        { id: 'd26', sector: 'Descida 2 (16h15 — Carnes da Ceia)', name: 'Rodelas de abacaxi', usage: 'Secar no papel-toalha e grelhar 2 min/lado às 20h25', done: false },
+        { id: 'd27', sector: 'Descida 2 (16h15 — Carnes da Ceia)', name: 'Manteiga + bebidas da noite', usage: 'Manteiga para reaquecer Arroz (20h00) e Farofa (20h15)', done: false },
+
+        /* Buscas Finais (19h50 e 20h35) */
+        { id: 'd28', sector: 'Buscas Finais (19h50 e 20h35)', name: '19h50 — Arroz Festivo (da geladeira, na travessa descartável)', usage: 'Vai direto p/ o vapor vedado no 2º andar às 20h00 (>74°C)', done: false },
+        { id: 'd29', sector: 'Buscas Finais (19h50 e 20h35)', name: '20h35 — Salpicão bem gelado (da geladeira direto p/ mesa)', usage: 'Provar sal gelado e cobrir com batata palha só na hora', done: false },
+
+        /* Lembretes Pós-Natal */
+        { id: 'd30', sector: 'Lembretes Pós-Natal', name: 'Segunda 28/12 (15h20–16h00): Pilates reagendado', usage: 'Sessão de 40 min', done: false },
+        { id: 'd31', sector: 'Lembretes Pós-Natal', name: 'Quarta 30/12: Conferir estorno Carrefour + Protocolo Atacadão', usage: 'Carrefour pedido 579288525 (fatura fecha 30/12) | Atacadão protocolo 04203543 (pedido 1684871585468-01)', done: false }
       ];
 
       var STOP_ORDER = [
-        'Quarta 23/12 — Pendências',
-        'Caixa Térmica (Quinta 9h30)',
-        'Caixa Seca (Quinta 9h30)',
-        'À Parte (Carvão e Bebidas)'
+        'Manhã em Casa (09h45)',
+        'Descida 1 (11h15 — Estrutura e Secos)',
+        'Busca 1 (12h05 — Almoço)',
+        'Busca 2 (14h25 — Belisquetes)',
+        'Descida 2 (16h15 — Carnes da Ceia)',
+        'Buscas Finais (19h50 e 20h35)',
+        'Lembretes Pós-Natal'
       ];
 
       var TIMER_PRESETS = [
+        { label: 'Pressão Miúdos (15m)', min: 15 },
+        { label: 'Formar Brasa (45m)', min: 45 },
+        { label: 'Selar Ancho (4m)', min: 4 },
+        { label: 'Descanso Ancho (10m)', min: 10 },
         { label: 'Girar Cupim (55m)', min: 55 },
+        { label: 'Repor Carvão (45m)', min: 45 },
         { label: 'Pincelar Paleta (15m)', min: 15 },
+        { label: 'Descanso Carnes (20m)', min: 20 },
         { label: 'Reaquecer Arroz (25m)', min: 25 },
         { label: 'Reaquecer Farofa (12m)', min: 12 },
-        { label: 'Descanso Carnes (15m)', min: 15 },
-        { label: 'Descanso Carnes (20m)', min: 20 }
+        { label: 'Grelhar Abacaxi (2m)', min: 2 }
       ];
 
       var VIDEOS = [
@@ -1877,24 +1949,24 @@
           var nTimerBtn = nextStep.timerMin
             ? '<button type="button" class="btn btn-sm btn-gold" data-start-timer="' + nextStep.timerMin + '" data-timer-label="' + esc(nextStep.timerLabel || nextStep.title) + '">' + esc(nextStep.timerLabel) + '</button>'
             : '';
-          var nReheatBtn = nextStep.jumpReheat
-            ? '<button type="button" class="btn btn-sm btn-soft" data-jump-reheat="1">Como reaquecer</button>'
-            : '';
+          var nGuideBtn = nextStep.jumpReheat
+            ? '<button type="button" class="btn btn-sm btn-soft" data-jump-brasa="cardReaquecimento">Como reaquecer</button>'
+            : (nextStep.jumpBrasa ? '<button type="button" class="btn btn-sm btn-soft" data-jump-brasa="cardDoisAndares">Mapa 2 Andares</button>' : '');
 
           nextBox.innerHTML =
             '<div class="next-step-card">' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap">' +
-                '<span class="badge badge-crimson">PRÓXIMA ETAPA &middot; ' + esc(nextStep.dayLabel) + ' &middot; ' + esc(nextStep.timeText) + '</span>' +
+                '<span class="badge badge-crimson">PRÓXIMA ETAPA &middot; ' + esc(nextStep.timeText) + '</span>' +
                 '<button type="button" class="btn btn-sm" data-toggle-step="' + nextStep.id + '">Marcar concluída</button>' +
               '</div>' +
               '<div style="font-weight:800;font-size:15.5px;margin-bottom:3px">' + esc(nextStep.title) + '</div>' +
               '<div class="muted" style="margin-bottom:9px">' + esc(nextStep.desc) + '</div>' +
-              '<div class="btn-row">' + nRecipeBtns + nTimerBtn + nReheatBtn + '</div>' +
+              '<div class="btn-row">' + nRecipeBtns + nTimerBtn + nGuideBtn + '</div>' +
             '</div>';
         } else {
           nextBox.innerHTML =
             '<div class="next-step-card" style="text-align:center">' +
-              '<strong>Todas as etapas concluídas! Bom Natal e bom churrasco!</strong>' +
+              '<strong>Todas as etapas concluídas! Feliz Natal e bom churrasco!</strong>' +
             '</div>';
         }
 
@@ -1923,11 +1995,16 @@
             actionBtns += '<button type="button" class="btn btn-sm btn-gold" data-start-timer="' + st.timerMin + '" data-timer-label="' + esc(st.timerLabel || st.title) + '">' + esc(st.timerLabel) + '</button>';
           }
           if (st.jumpReheat) {
-            actionBtns += '<button type="button" class="btn btn-sm" data-jump-reheat="1">Como reaquecer</button>';
+            actionBtns += '<button type="button" class="btn btn-sm" data-jump-brasa="cardReaquecimento">Como reaquecer</button>';
+          } else if (st.jumpBrasa) {
+            actionBtns += '<button type="button" class="btn btn-sm" data-jump-brasa="cardDoisAndares">Mapa 2 Andares</button>';
           }
 
+          var cardClasses = 'step-item' + (isDone ? ' done' : '') + (st.rest ? ' rest-card' : (hasRecipe ? ' clickable-card' : ''));
+          var tagBadge = st.rest ? 'badge-rest' : 'badge-gold';
+
           html +=
-            '<article class="step-item' + (isDone ? ' done' : '') + (hasRecipe ? ' clickable-card' : '') + '">' +
+            '<article class="' + cardClasses + '">' +
               '<button type="button" class="check-btn' + (isDone ? ' checked' : '') + '" data-toggle-step="' + st.id + '" aria-label="Marcar etapa">' +
                 (isDone ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : '') +
               '</button>' +
@@ -1936,7 +2013,7 @@
                   '<div class="step-meta">' +
                     '<span class="step-time">' + esc(st.timeText) + '</span>' +
                     '<span class="badge badge-pine">' + esc(st.dayLabel) + '</span>' +
-                    '<span class="badge badge-gold">' + esc(st.tag) + '</span>' +
+                    '<span class="badge ' + tagBadge + '">' + esc(st.tag) + '</span>' +
                   '</div>' +
                   '<h3 class="step-title">' +
                     '<span>' + esc(st.title) + '</span>' +
@@ -1977,9 +2054,14 @@
           showToast('Cronômetro iniciado: ' + lbl);
           return;
         }
-        var reheat = e.target.closest('[data-jump-reheat]');
-        if (reheat) {
-          switchTab('ferramentas');
+        var brasaTarget = e.target.closest('[data-jump-brasa]');
+        if (brasaTarget) {
+          var targetId = brasaTarget.getAttribute('data-jump-brasa');
+          switchTab('ferramentas', true);
+          setTimeout(function () {
+            var el = document.getElementById(targetId);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 40);
           return;
         }
         var jump = e.target.closest('[data-jump-recipe]');
@@ -2056,7 +2138,7 @@
               '<div class="recipe-body">' +
                 noteBox +
                 timerRow +
-                '<p class="muted" style="margin:10px 0 4px;font-weight:700">Ingredientes (toque para marcar):</p>' +
+                '<p class="muted" style="margin:10px 0 4px;font-weight:700">Ingredientes / Insumos (toque para marcar):</p>' +
                 '<ul class="ing-list">' + ingHtml + '</ul>' +
                 '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 4px">' +
                   '<p class="muted" style="margin:0;font-weight:700">Passo a passo (toque para concluir cada etapa):</p>' +
@@ -2124,27 +2206,27 @@
         }
       });
 
-      /* ================= TAB 3: CAIXAS & CHECKLIST ================= */
+      /* ================= TAB 3: DESCIDAS & BUSCAS ================= */
       function updateShopStats() {
         var total = state.shopping.length;
         var done = 0;
-        var termTot = 0, termDone = 0;
-        var secaTot = 0, secaDone = 0;
+        var d1Tot = 0, d1Done = 0;
+        var d2Tot = 0, d2Done = 0;
 
         for (var i = 0; i < total; i++) {
           var it = state.shopping[i];
           if (it.done) done++;
-          if (it.sector === 'Caixa Térmica (Quinta 9h30)') {
-            termTot++;
-            if (it.done) termDone++;
-          } else if (it.sector === 'Caixa Seca (Quinta 9h30)') {
-            secaTot++;
-            if (it.done) secaDone++;
+          if (it.sector === 'Descida 1 (11h15 — Estrutura e Secos)') {
+            d1Tot++;
+            if (it.done) d1Done++;
+          } else if (it.sector === 'Descida 2 (16h15 — Carnes da Ceia)') {
+            d2Tot++;
+            if (it.done) d2Done++;
           }
         }
         document.getElementById('shopCountStat').textContent = done + '/' + total;
-        document.getElementById('shopTermicaStat').textContent = termDone + '/' + termTot;
-        document.getElementById('shopSecaStat').textContent = secaDone + '/' + secaTot;
+        document.getElementById('shopD1Stat').textContent = d1Done + '/' + d1Tot;
+        document.getElementById('shopD2Stat').textContent = d2Done + '/' + d2Tot;
       }
 
       function getOrderedSectors(groups) {
@@ -2277,7 +2359,7 @@
         document.getElementById('editShopId').value = item ? item.id : '';
         document.getElementById('editShopName').value = item ? item.name : '';
         document.getElementById('editShopUsage').value = item && item.usage ? item.usage : '';
-        document.getElementById('editShopSector').value = item ? item.sector : (state.shopSector !== 'all' ? state.shopSector : 'Caixa Seca (Quinta 9h30)');
+        document.getElementById('editShopSector').value = item ? item.sector : (state.shopSector !== 'all' ? state.shopSector : 'Descida 1 (11h15 — Estrutura e Secos)');
         openModal('modalShopEdit');
         setTimeout(function () { document.getElementById('editShopName').focus(); }, 60);
       }
@@ -2309,7 +2391,7 @@
           showToast('Item atualizado');
         } else {
           state.shopping.unshift({
-            id: 'cx_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+            id: 'd_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
             sector: sector,
             name: name,
             usage: usage,
@@ -2362,13 +2444,13 @@
 
         var order = getOrderedSectors(groups);
         var lines = [];
-        lines.push('CHECKLIST DAS CAIXAS — NATAL NA BRASA (24/12/2026)');
-        lines.push('Almoço 6p (12h30) | Ceia 14p (20h20–21h)');
+        lines.push('CHECKLIST DE DESCIDAS — NATAL NA BRASA (24/12/2026)');
+        lines.push('Almoço 6p (13h30) | Ceia 13p (20h45–21h)');
         lines.push(scope === 'pending' ? 'Filtro: Apenas pendentes' : 'Filtro: Lista completa');
         lines.push('');
 
         if (count === 0) {
-          lines.push('Tudo conferido e embalado!');
+          lines.push('Tudo conferido!');
         } else {
           for (var s = 0; s < order.length; s++) {
             var sec = order[s];
@@ -2427,7 +2509,7 @@
       document.getElementById('btnShareNative').addEventListener('click', function () {
         var txt = buildShareText();
         if (navigator.share) {
-          navigator.share({ title: 'Checklist das Caixas — Natal na Brasa', text: txt }).catch(function () {});
+          navigator.share({ title: 'Checklist — Natal na Brasa', text: txt }).catch(function () {});
         } else {
           copyTextReliable(txt).then(function () {
             showToast('Texto copiado (compartilhamento nativo indisponível)');
@@ -2448,7 +2530,7 @@
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url;
-        a.download = 'checklist-caixas-natal-2026.txt';
+        a.download = 'descidas-natal-na-brasa-2026.txt';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -2657,17 +2739,16 @@
       /* ================= TAB 5: MAPA DA GRELHA, CONVERSOR, NOTAS & VÍDEOS ================= */
       function renderGrillMap() {
         var rows = [
-          { t: '10h00', h: 'Acendimento', what: 'Acender a churrasqueira.' },
-          { t: '10h30', h: 'Baixa / Indireta', what: 'Cupim embrulhado (~2,5 kg em 3 peças), girando a cada 50–60 min até 95°C internos (tirar cada peça conforme o termômetro e descansar embrulhada).' },
-          { t: '12h30', h: 'Almoço (6p)', what: '1 ancho (~1,5 kg), linguiça cuiabana, tulipa e coxinha da asa (já temperadas, direto para a brasa), pão de alho, queijo coalho e 3 bananas-da-terra.' },
-          { t: '16h30', h: 'Brasa Indireta', what: 'Chester (~3,6 kg), aberto, sem celofane, até 74°C no peito e 80°C na coxa.' },
-          { t: '17h00', h: 'Brasa Indireta', what: 'Paleta suína cozida e defumada (3,782 kg), sem pacote de alumínio. Aquecer e dourar até 60–65°C no centro.' },
-          { t: '18h15', h: 'Beirada + Indireta', what: 'Aquecer o pote de glacê na beirada da brasa e pincelar a paleta a cada 15 min.' },
-          { t: '18h30', h: 'Brasa Indireta', what: 'Reaquecer arroz (travessa tampada com alumínio, 20–30 min, >60°C) e dourar batatas bolinha (travessa aberta, virando uma vez).' },
-          { t: '19h00', h: 'Beirada + Dourar', what: 'Reaquecer farofa (ABERTA na beirada da brasa com manteiga, 10–15 min); última pincelada de glacê na paleta; dourar o chester.' },
-          { t: '19h30', h: 'Fora do Fogo', what: 'Retirar as carnes e descansar 15–20 min cobertas (cupim já descansando embrulhado). Fatiar às 20h00; servir 20h20–21h00.' }
+          { t: '11h20', h: '1/3 Esquerdo', what: 'Acender carvão (2 sacos de 8 kg disponíveis). Aguardar brasa limpa (~45 min).' },
+          { t: '12h15–13h20', h: 'Almoço (6p)', what: '12h15 Tulipa e Coxinha (média); 12h30 Linguiça; 12h45 Ancho (selar 1º andar direto → subir); 13h10 Pão de alho e Coalho.' },
+          { t: '16h35', h: '2º + 1º Indireto', what: '2º Andar Direita: Chester (~3,6 kg) na forma sob Tenda de Alumínio (coxas p/ brasa). 1º Andar Direita fundo (ou 2º Esq. fundo): Cupim (3 peças).' },
+          { t: '17h00', h: '1º Andar Frente', what: 'Entra Paleta (3,782 kg) sem alumínio, abaixo da forma do Chester.' },
+          { t: '18h45', h: 'Sem Tenda + Glacê', what: 'Retirar tenda do Chester (peito ≥55°C). Pincelar glacê na Paleta a cada 15 min (5× até 19h45).' },
+          { t: '19h25–19h55', h: 'Estufa 2º Andar', what: 'Peças de Cupim que baterem 95°C vão fechadas p/ o canto extremo direito do 2º andar (~65–75°C).' },
+          { t: '19h55–20h00', h: 'Fora do Fogo', what: 'Retirar Chester (peito 70–71°C) e Paleta (60–63°C) p/ descansar 20–25 min. Grelha 100% livre!' },
+          { t: '20h00–20h30', h: 'Acompanhamentos', what: '20h00 Arroz tampado (2º andar indireto, 25 min → >74°C); 20h15 Farofa aberta (1º andar beirada, 12–15 min); 20h25 Abacaxi (1º andar direto, 2 min/lado).' }
         ];
-        var html = '<table><thead><tr><th>Horário</th><th>Zona</th><th>Na Churrasqueira</th></tr></thead><tbody>';
+        var html = '<table><thead><tr><th>Horário</th><th>Andar / Zona</th><th>Na Churrasqueira</th></tr></thead><tbody>';
         for (var i = 0; i < rows.length; i++) {
           html += '<tr><td><strong>' + esc(rows[i].t) + '</strong></td><td><span class="badge badge-gold">' + esc(rows[i].h) + '</span></td><td>' + esc(rows[i].what) + '</td></tr>';
         }
